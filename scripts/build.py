@@ -275,6 +275,11 @@ PAGES["office-registers.html"] = dict(
   "Narrow down by teacher or by department with the filter lists.",
 ])}
 {shot("office-registers.png", "The office registers overview with status, teacher and department filters")}
+<h2>Fix a past register</h2>
+{steps([
+  "Open <strong>Edit a past register</strong> on the right.",
+  "Pick the teacher and the date, then choose <strong>Open register to edit</strong> and make the correction.",
+])}
 {tip("Departments show their head (for example Piano, head: Szandra), which helps you chase the right person.")}
 """)
 
@@ -302,8 +307,18 @@ PAGES["office-onboarding.html"] = dict(
   "Choose <strong>Onboarding</strong> in the office menu.",
   "The counters at the top show how many people are at each stage: <strong>Not invited</strong>, <strong>Invited</strong>, <strong>Link expired</strong>, <strong>Signed up</strong> and <strong>Logged in</strong>.",
   "Filter the list by stage or by who (teachers or families) to see exactly who needs a nudge.",
-  "Invite people from here; anyone whose invite link has expired can be sent a fresh one.",
 ])}
+<h2>Invite a teacher or parent</h2>
+{steps([
+  "Open <strong>Invite a teacher or parent</strong> on the right and pick <strong>Teacher</strong> or <strong>Parent</strong>.",
+  "Enter their name and email address, then choose <strong>Create invite link</strong>.",
+  "Copy the link and send it to them yourself. Each link works once and expires after 7 days; creating a new link for the same address stops the old one.",
+])}
+<h2>Chase an invite</h2>
+<ul>
+  <li><strong>Invites sent</strong> lists each invite as <strong>Waiting</strong>, <strong>Expired</strong>, <strong>Joined</strong> or <strong>Cancelled</strong>.</li>
+  <li>Use <strong>New link</strong> or <strong>Invite again</strong> for anyone who needs a fresh link, or <strong>Cancel invite</strong> to withdraw one.</li>
+</ul>
 {shot("office-onboarding.png", "The onboarding screen with stage counters and filters")}
 {tip("A person counts as <strong>Logged in</strong> once they have actually signed in, so you know their account works.")}
 """)
@@ -345,7 +360,7 @@ PAGES["office-reports.html"] = dict(
 <p class="lede">The office Reports screen shows how the whole school's end-of-year reports are coming along.</p>
 {steps([
   "Choose <strong>Reports</strong> in the office menu.",
-  "See the stage of the round (<strong>Off</strong>, <strong>Writing</strong>, <strong>Published</strong>) and the total written.",
+  "See the stage of the round and the total written. The <strong>Off / Writing / Published</strong> switch controls the round: Writing while teachers write, Published when reports go out to parents.",
   "Each teacher has their own count, so you can see who needs a reminder.",
   "Open <strong>Read reports</strong> to read what has been written.",
 ])}
