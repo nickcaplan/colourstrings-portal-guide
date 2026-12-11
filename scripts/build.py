@@ -95,7 +95,7 @@ PAGES["index.html"] = dict(
     body=f"""
 <h1>Welcome to the Portal guide</h1>
 <p class="lede">This guide shows you how to use the Colourstrings Music School portal, screen by screen: taking registers, reporting absences, messaging families, writing reports and more.</p>
-<aside class="status">This guide describes the portal you can sign into today. Every name, lesson and message in it (and in this guide) is invented sample data, and the screens may change as the portal grows. Features still being built are listed under <strong>Not live yet</strong>, so you never mistake them for something you can use now. {VERSION}</aside>
+<aside class="status">This guide describes the portal you can sign into today. Every name, lesson and message in it (and in this guide) is made up for illustration, and the screens may change as the portal grows. Features still being built are listed under <strong>Not live yet</strong>, so you never mistake them for something you can use now. {VERSION}</aside>
 <h2>Pick who you are</h2>
 <div class="cards">
   <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
