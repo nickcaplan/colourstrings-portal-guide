@@ -3,7 +3,7 @@
 import html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "Matches the Colourstrings Portal test build of 11 December 2026."
+VERSION = "This guide matches the portal as of 11 December 2026."
 
 NAV = [
     ("Start here", [
@@ -85,7 +85,7 @@ def tip(text):
     return f'<aside class="tip"><strong>Good to know:</strong> {text}</aside>'
 
 def warn(text):
-    return f'<aside class="warn"><strong>Not on the test build:</strong> {text}</aside>'
+    return f'<aside class="warn"><strong>Not yet:</strong> {text}</aside>'
 
 PAGES = {}
 
@@ -95,7 +95,7 @@ PAGES["index.html"] = dict(
     body=f"""
 <h1>Welcome to the Portal guide</h1>
 <p class="lede">This guide shows you how to use the Colourstrings Music School portal, screen by screen: taking registers, reporting absences, messaging families, writing reports and more.</p>
-<aside class="status">The portal is in testing. Every name, lesson and message you see in it (and in this guide) is invented demo data, and the screens may change as the portal grows. {VERSION}</aside>
+<aside class="status">The portal is new and still growing. Every name, lesson and message you see in it (and in this guide) is an invented example, and the screens may change as it grows. {VERSION}</aside>
 <h2>Pick who you are</h2>
 <div class="cards">
   <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
@@ -131,7 +131,7 @@ PAGES["getting-started.html"] = dict(
 <ul>
   <li><strong>Your view</strong> &mdash; if you have more than one role (for example a teacher who also works in the office), switch between your views here. You only see this if you have more than one role.</li>
   <li><strong>Profile</strong> &mdash; your details and password.</li>
-  <li><strong>Switch person</strong> &mdash; on the test build this jumps between demo people without signing out.</li>
+  <li><strong>Switch person</strong> &mdash; while the portal is being prepared, this jumps between the sample people without signing out.</li>
   <li><strong>Sign out</strong> &mdash; always sign out on a shared computer.</li>
 </ul>
 <h2>Dark mode and notifications</h2>
@@ -193,7 +193,7 @@ PAGES["teacher-notes.html"] = dict(
   "A message box opens addressed to that pupil's household. Write your message and send.",
 ])}
 {tip("You never need to know or type a parent's email address &mdash; the portal addresses the message to the household for you. For wider messages, see <a href='teacher-messages.html'>Messages</a>.")}
-{warn("On the test build, messages are recorded in the office activity log but no real email is sent yet.")}
+{warn("Messages are recorded in the office activity log, but no email is sent yet.")}
 """)
 
 PAGES["teacher-timetable.html"] = dict(
@@ -246,7 +246,7 @@ PAGES["teacher-messages.html"] = dict(
   <li>Drafts stay on your device until you send, so you can come back to a half-written message.</li>
   <li>Sent messages appear in your Messages list, addressed to the households &mdash; you never handle email addresses.</li>
 </ul>
-{warn("On the test build, messages are recorded in the office activity log but no real email is sent yet.")}
+{warn("Messages are recorded in the office activity log, but no email is sent yet.")}
 """)
 
 PAGES["office-dashboard.html"] = dict(
@@ -435,7 +435,7 @@ PAGES["parent-messages.html"] = dict(
   "Pick the teacher in the <strong>To</strong> list &mdash; the teachers of your children's classes are there.",
   "Add a subject and your message, then <strong>Send</strong>.",
 ])}
-{warn("On the test build, messages stay inside the portal and no real email is sent yet.")}
+{warn("Messages stay inside the portal for now; no email is sent yet.")}
 """)
 
 PAGES["not-yet-live.html"] = dict(
@@ -443,13 +443,14 @@ PAGES["not-yet-live.html"] = dict(
     desc="What the portal does not do yet, so you are not looking for buttons that are not there.",
     body=f"""
 <h1>Not live yet</h1>
-<p class="lede">The portal is being built piece by piece. These things are coming but are not in the current test build, so you will not find buttons for them.</p>
+<p class="lede">The portal is being built piece by piece. These things are coming but are not in the portal yet, so you will not find buttons for them.</p>
 <ul>
-  <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no real email is sent yet.</li>
-  <li><strong>Real accounts and data.</strong> Everyone and everything in the test build is invented. Real pupils, real sign-ins and imports come later.</li>
+  <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
+  <li><strong>Real accounts and data.</strong> Everyone and everything you see in the portal today is an invented example. Real pupils, real sign-ins and imports come later.</li>
   <li><strong>Invoices and payments.</strong> Fees and invoicing are not in the portal yet.</li>
   <li><strong>A guided tour.</strong> A &ldquo;Take a tour&rdquo; option in the account menu is on its way.</li>
   <li><strong>Staff-to-staff messages.</strong> Teachers and the office cannot message each other yet &mdash; only teachers, office and families.</li>
+  <li><strong>Person pages.</strong> Tapping a pupil or teacher name to open their own page is being built.</li>
 </ul>
 <p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>
 {tip("Something you expected is not on this list and not in the guide? Tell the office and they will pass it on.")}

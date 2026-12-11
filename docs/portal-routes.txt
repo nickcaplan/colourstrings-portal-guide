@@ -19,3 +19,7 @@
 /parents/reports
 /parents/messages
 /parents/profile
+# In a preview build, not on the hosted test site yet:
+/staff/pupils/<id>
+/staff/teachers/<id>
+/parents/teachers/<id>

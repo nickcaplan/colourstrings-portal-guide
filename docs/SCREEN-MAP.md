@@ -52,3 +52,11 @@ When a portal release changes one of these screens, update its guide page and re
 ## Known not live (documented on not-yet-live.html)
 
 Real email sending; real accounts and data; invoices/finance; in-app guided tour; staff-to-staff messaging.
+
+## In preview, not on the hosted test build (builder branch portal-feedback-all, local commits through 03e99ee, 11 Dec 2026)
+
+| Portal screen / route | Guide page | Status |
+| --- | --- | --- |
+| Pupil page (`/staff/pupils/<id>`) | not-yet-live.html | preview only, do not document until deployed and re-verified |
+| Teacher page (`/staff/teachers/<id>`, `/parents/teachers/<id>`) | not-yet-live.html | preview only, do not document until deployed and re-verified |
+| Desktop layout refresh, picker without Done, Reports landing expanded, name-as-heading Home | teacher-register.html, teacher-reports.html, teacher-messages.html (when live) | preview only; re-walk these screens when the preview deploys and update the pages then |
