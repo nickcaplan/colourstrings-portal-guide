@@ -3,7 +3,7 @@
 import html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "This guide matches the portal as of 11 December 2026."
+VERSION = "This guide describes the live portal as hosted on 11 December 2026. Everything in it is invented sample data."
 
 NAV = [
     ("Start here", [
@@ -95,7 +95,7 @@ PAGES["index.html"] = dict(
     body=f"""
 <h1>Welcome to the Portal guide</h1>
 <p class="lede">This guide shows you how to use the Colourstrings Music School portal, screen by screen: taking registers, reporting absences, messaging families, writing reports and more.</p>
-<aside class="status">The portal is new and still growing. Every name, lesson and message you see in it (and in this guide) is an invented example, and the screens may change as it grows. {VERSION}</aside>
+<aside class="status">This guide describes the portal you can sign into today. Every name, lesson and message in it (and in this guide) is invented sample data, and the screens may change as the portal grows. Features still being built are listed under <strong>Not live yet</strong>, so you never mistake them for something you can use now. {VERSION}</aside>
 <h2>Pick who you are</h2>
 <div class="cards">
   <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
@@ -461,7 +461,7 @@ PAGES["not-yet-live.html"] = dict(
 <p class="lede">The portal is being built piece by piece. These things are coming but are not in the portal yet, so you will not find buttons for them.</p>
 <ul>
   <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
-  <li><strong>Real accounts and data.</strong> Everyone and everything you see in the portal today is an invented example. Real pupils, real sign-ins and imports come later.</li>
+  <li><strong>Real accounts and data.</strong> Everyone and everything you see in the hosted portal today is invented sample data. Real pupils, real sign-ins and imports come later.</li>
   <li><strong>Invoices and payments.</strong> Fees and invoicing are not in the portal yet.</li>
   <li><strong>A guided tour.</strong> A &ldquo;Take a tour&rdquo; option in the account menu is on its way.</li>
   <li><strong>Staff-to-staff messages.</strong> Teachers and the office cannot message each other yet &mdash; only teachers, office and families.</li>
