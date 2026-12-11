@@ -106,7 +106,9 @@ mark { background: #fff1a8; border-radius: 3px; padding: 0 1px; }
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
   #nav-toggle { display: block; }
-  #nav-search { width: 100%; max-width: 150px; }
+  #nav-search { flex: 1; min-width: 0; }
+  .brand span { display: none; }
+  .topbar { gap: 10px; padding: 10px 12px; }
   #sidebar {
     display: none; position: fixed; inset: 55px 0 0 0; z-index: 20;
     background: var(--bg); max-height: none; border-right: 0; padding: 18px 22px 80px;
