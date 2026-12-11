@@ -1,0 +1,54 @@
+# Screen map — portal screens to guide pages
+
+Every portal screen below was walked in a real browser on the test build on **11 December 2026**.
+When a portal release changes one of these screens, update its guide page and re-shoot its screenshots (see `RELEASE-CHECKLIST.md`).
+
+## Shell (both apps)
+
+| Portal screen / route | Guide page | Verified |
+| --- | --- | --- |
+| Sign-in (`/staff/`, `/parents/` signed out) | getting-started.html | 11 Dec 2026 |
+| Account menu: Your view, Profile, Switch person, Sign out | getting-started.html | 11 Dec 2026 |
+| Dark mode toggle, notifications bell | getting-started.html | 11 Dec 2026 |
+| Profile (`/staff/profile`, `/parents/profile`) | getting-started.html | 11 Dec 2026 |
+
+## Staff — teacher view
+
+| Portal screen / route | Guide page | Verified |
+| --- | --- | --- |
+| Teacher home (`/staff/`) | teacher-register.html (intro) | 11 Dec 2026 |
+| Register day view (`/staff/register`, `/staff/register/<date>`) | teacher-register.html | 11 Dec 2026 |
+| Status picker (Present/Late/Absent/Cancelled/N/A) | teacher-register.html | 11 Dec 2026 |
+| All present for the day; Add/Cancel a lesson | teacher-register.html | 11 Dec 2026 |
+| Lesson note dialog (visible-to-parents switch) | teacher-notes.html | 11 Dec 2026 |
+| Email household from register row | teacher-notes.html | 11 Dec 2026 |
+| Timetable (`/staff/timetable`) | teacher-timetable.html | 11 Dec 2026 |
+| Reports (`/staff/reports`) | teacher-reports.html | 11 Dec 2026 |
+| Messages + New message + recipient picker (`/staff/messages`) | teacher-messages.html | 11 Dec 2026 |
+
+## Staff — office view
+
+| Portal screen / route | Guide page | Verified |
+| --- | --- | --- |
+| Office home (`/staff/`) | office-dashboard.html | 11 Dec 2026 |
+| Registers overview (`/staff/registers`) | office-registers.html | 11 Dec 2026 |
+| Activity log (`/staff/activity`) | office-activity.html | 11 Dec 2026 |
+| People and roles (`/staff/people`) | office-people.html | 11 Dec 2026 |
+| Onboarding and invites (`/staff/onboarding`, `/staff/invites`) | office-onboarding.html | 11 Dec 2026 |
+| Rooms (`/staff/rooms`) | office-rooms.html | 11 Dec 2026 |
+| Reports progress (`/staff/reports`) | office-reports.html | 11 Dec 2026 |
+
+## Parents app
+
+| Portal screen / route | Guide page | Verified |
+| --- | --- | --- |
+| Parent home (`/parents/`) | parent-home.html | 11 Dec 2026 |
+| Report an absence dialog | parent-home.html | 11 Dec 2026 |
+| Timetable (`/parents/timetable`) | parent-timetable.html | 11 Dec 2026 |
+| Register / attendance (`/parents/register`) | parent-register.html | 11 Dec 2026 |
+| Reports (`/parents/reports`) | parent-reports.html | 11 Dec 2026 |
+| Messages + New message (`/parents/messages`) | parent-messages.html | 11 Dec 2026 |
+
+## Known not live (documented on not-yet-live.html)
+
+Real email sending; real accounts and data; invoices/finance; in-app guided tour; staff-to-staff messaging.

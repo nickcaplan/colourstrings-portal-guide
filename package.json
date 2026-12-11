@@ -1,0 +1,9 @@
+{
+  "name": "colourstrings-portal-guide",
+  "private": true,
+  "description": "User guide site for the Colourstrings Music School portal",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "node scripts/check-coverage.mjs"
+  }
+}

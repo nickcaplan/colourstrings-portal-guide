@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""Builds the static guide pages into the repo root. Edit content here, run: python3 scripts/build.py"""
+import html, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VERSION = "Matches the Colourstrings Portal test build of 11 December 2026."
+
+NAV = [
+    ("Start here", [
+        ("index.html", "Welcome"),
+        ("getting-started.html", "Signing in and your account"),
+        ("not-yet-live.html", "Not live yet"),
+    ]),
+    ("For teachers", [
+        ("teacher-register.html", "Take a register"),
+        ("teacher-notes.html", "Lesson notes and emailing parents"),
+        ("teacher-timetable.html", "Your timetable"),
+        ("teacher-reports.html", "End-of-year reports"),
+        ("teacher-messages.html", "Messages"),
+    ]),
+    ("For the office", [
+        ("office-dashboard.html", "The office dashboard"),
+        ("office-registers.html", "Registers overview"),
+        ("office-people.html", "People and roles"),
+        ("office-onboarding.html", "Onboarding and invites"),
+        ("office-rooms.html", "Rooms"),
+        ("office-activity.html", "Activity log"),
+        ("office-reports.html", "Reports progress"),
+    ]),
+    ("For parents", [
+        ("parent-home.html", "Home and reporting an absence"),
+        ("parent-timetable.html", "Timetable"),
+        ("parent-register.html", "Attendance"),
+        ("parent-reports.html", "Reports"),
+        ("parent-messages.html", "Messages"),
+    ]),
+]
+
+def nav_html(current):
+    out = []
+    for group, items in NAV:
+        out.append(f'<p class="nav-group">{html.escape(group)}</p><ul>')
+        for href, label in items:
+            cls = ' class="current"' if href == current else ''
+            out.append(f'<li><a href="{href}"{cls}>{html.escape(label)}</a></li>')
+        out.append('</ul>')
+    return "\n".join(out)
+
+PAGE = """<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Colourstrings Portal guide</title>
+<meta name="description" content="{desc}">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
+  <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide">
+</header>
+<div class="shell">
+  <nav id="sidebar" aria-label="Guide sections">
+{nav}
+  </nav>
+  <main>
+{body}
+    <footer class="page-footer">{version}</footer>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
+"""
+
+def shot(src, alt):
+    return f'<figure><img src="assets/shots/{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+
+def steps(items):
+    return "<ol class=\"steps\">\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ol>"
+
+def tip(text):
+    return f'<aside class="tip"><strong>Good to know:</strong> {text}</aside>'
+
+def warn(text):
+    return f'<aside class="warn"><strong>Not on the test build:</strong> {text}</aside>'
+
+PAGES = {}
+
+PAGES["index.html"] = dict(
+    title="Welcome",
+    desc="The user guide for the Colourstrings Music School staff and parent portal.",
+    body=f"""
+<h1>Welcome to the Portal guide</h1>
+<p class="lede">This guide shows you how to use the Colourstrings Music School portal, screen by screen: taking registers, reporting absences, messaging families, writing reports and more.</p>
+<aside class="status">The portal is in testing. Every name, lesson and message you see in it (and in this guide) is invented demo data, and the screens may change as the portal grows. {VERSION}</aside>
+<h2>Pick who you are</h2>
+<div class="cards">
+  <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
+  <a class="card" href="office-dashboard.html"><h3>The office</h3><p>Registers across the school, people and roles, onboarding, rooms and the activity log.</p></a>
+  <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
+</div>
+<h2>How this guide works</h2>
+{steps([
+  "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
+  "Follow the numbered steps. Screenshots show exactly what you should see.",
+  "Anything that is not live yet is listed on the <a href='not-yet-live.html'>Not live yet</a> page, so you never wonder whether you are missing a button.",
+])}
+{tip('New to the portal? Start with <a href="getting-started.html">Signing in and your account</a>.')}
+""")
+
+PAGES["getting-started.html"] = dict(
+    title="Signing in and your account",
+    desc="How to sign in, switch roles, use dark mode and sign out.",
+    body=f"""
+<h1>Signing in and your account</h1>
+<p class="lede">Staff and parents sign in on separate addresses. Your email and password are the same on any device.</p>
+<h2>Sign in</h2>
+{steps([
+  "Go to your portal address. Teachers and office staff use the <strong>staff</strong> address; parents and carers use the <strong>parents</strong> address. The office will send you the right one.",
+  "Enter your email address and password, then choose <strong>Sign in</strong>.",
+  "Choose <strong>Show</strong> next to the password box if you want to check what you typed.",
+  "If you cannot remember your password, choose <strong>Forgot password?</strong> and follow the instructions.",
+])}
+{shot("parent-signin.png", "The parent sign-in screen with email and password boxes")}
+<h2>Your account menu</h2>
+<p>Your name sits at the top right. Choose it to open your account menu.</p>
+{shot("account-menu.png", "The account menu showing Your view, Profile, Switch person and Sign out")}
+<ul>
+  <li><strong>Your view</strong> &mdash; if you have more than one role (for example a teacher who also works in the office), switch between your views here. You only see this if you have more than one role.</li>
+  <li><strong>Profile</strong> &mdash; your details and password.</li>
+  <li><strong>Switch person</strong> &mdash; on the test build this jumps between demo people without signing out.</li>
+  <li><strong>Sign out</strong> &mdash; always sign out on a shared computer.</li>
+</ul>
+<h2>Dark mode and notifications</h2>
+<ul>
+  <li>The moon button at the top right switches between light and dark. The portal remembers your choice.</li>
+  <li>Staff see a bell with notifications, for example when a parent reports an absence.</li>
+</ul>
+""")
+
+PAGES["teacher-register.html"] = dict(
+    title="Take a register",
+    desc="How teachers mark present, late, absent, cancelled and N/A, and finish a day's register.",
+    body=f"""
+<h1>Take a register</h1>
+<p class="lede">Your register lists every lesson you teach that day, in time order. Mark each pupil as you go, or all at once.</p>
+<h2>Open the register</h2>
+{steps([
+  "Sign in to the staff portal and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
+  "Use the date chips at the top to move between days. <strong>Earlier</strong> shows days you still need to finish; future days are marked <strong>Future</strong>.",
+])}
+{shot("teacher-register.png", "A teacher's register for Saturday 12th December, with a row per lesson")}
+<h2>Mark a pupil</h2>
+{steps([
+  "Choose the status button on the pupil's row (it starts as <strong>Not marked</strong>).",
+  "Pick a status: <strong>Present</strong>, <strong>Late</strong>, <strong>Absent</strong>, <strong>Cancelled&hellip;</strong> (the lesson is not happening) or <strong>N/A</strong>.",
+  "The row updates straight away. To change a mark, choose the status button again and pick the new one.",
+])}
+{shot("register-status.png", "The status choices for a lesson: Present, Late, Absent, Cancelled and N/A")}
+<h2>Mark everyone present at once</h2>
+{steps([
+  "Choose <strong>All present for the day</strong> at the top right.",
+  "Only lessons that are not marked yet are set to Present &mdash; anything you already marked stays as it is.",
+])}
+<h2>Add or cancel a lesson</h2>
+<ul>
+  <li><strong>Add a lesson</strong> records an extra lesson on that day.</li>
+  <li><strong>Cancel a lesson</strong> marks a lesson as not happening, with a reason parents can see.</li>
+</ul>
+{tip("Group lessons (like choirs) appear as one row showing how many pupils are in the group. Open the row to mark each pupil.")}
+""")
+
+PAGES["teacher-notes.html"] = dict(
+    title="Lesson notes and emailing parents",
+    desc="How to write a lesson note for a pupil and email their parents from the register.",
+    body=f"""
+<h1>Lesson notes and emailing parents</h1>
+<p class="lede">Every lesson row has a <strong>Note</strong> and an <strong>Email</strong> button, so you can write up the lesson or contact home without leaving the register.</p>
+<h2>Write a lesson note</h2>
+{steps([
+  "On the pupil's row, choose <strong>Note</strong>.",
+  "Write what you covered and what they should practise.",
+  "Leave <strong>Visible to parents in their portal</strong> on if parents should read it, or switch it off for a private note.",
+  "Choose <strong>Save note</strong>.",
+])}
+{shot("note-dialog.png", "The lesson note box with the Visible to parents switch")}
+<h2>Email a pupil's parents</h2>
+{steps([
+  "On the pupil's row, choose <strong>Email</strong>.",
+  "A message box opens addressed to that pupil's household. Write your message and send.",
+])}
+{tip("You never need to know or type a parent's email address &mdash; the portal addresses the message to the household for you. For wider messages, see <a href='teacher-messages.html'>Messages</a>.")}
+{warn("On the test build, messages are recorded in the office activity log but no real email is sent yet.")}
+""")
+
+PAGES["teacher-timetable.html"] = dict(
+    title="Your timetable",
+    desc="How teachers see their classes, lesson dates and rooms.",
+    body=f"""
+<h1>Your timetable</h1>
+<p class="lede">Timetable shows your weekly classes on the left and your lesson dates for the term on the right, with rooms.</p>
+{steps([
+  "Choose <strong>Timetable</strong> in the menu.",
+  "The <strong>Classes</strong> list shows every class and lesson you teach, in time order. Choose one for its details.",
+  "The <strong>Lesson dates</strong> table shows each teaching date, its times, the room and the status. <strong>Lesson day</strong> marks today; <strong>Past</strong> marks days gone by.",
+  "A room shown as <em>expected</em> is the usual room and may still change. Term breaks appear in the list with a note.",
+])}
+{shot("teacher-timetable.png", "A teacher timetable with classes on the left and lesson dates on the right")}
+""")
+
+PAGES["teacher-reports.html"] = dict(
+    title="End-of-year reports",
+    desc="How teachers write and edit end-of-year reports for their pupils.",
+    body=f"""
+<h1>End-of-year reports</h1>
+<p class="lede">Reports lists every pupil you teach and whether their report is written, so you can work through them one by one.</p>
+{steps([
+  "Choose <strong>Reports</strong> in the menu.",
+  "Open the report round (for example <strong>End of year reports 2026</strong>) to see your pupil list and how many you have written.",
+  "Choose <strong>Write report</strong> next to a pupil, write your report and save.",
+  "Come back any time with <strong>Edit report</strong> until reports are published.",
+])}
+{shot("teacher-reports.png", "The expanded reports list with Write report and Edit report buttons")}
+{tip("The heading keeps a running count (for example 4 of 24 written), so you always know how much is left.")}
+""")
+
+PAGES["teacher-messages.html"] = dict(
+    title="Messages",
+    desc="How teachers send messages to picked pupils or whole groups of families.",
+    body=f"""
+<h1>Messages</h1>
+<p class="lede">Messages is for more than one household: a whole class, picked pupils, or every family in your department.</p>
+<h2>Send a message</h2>
+{steps([
+  "Choose <strong>Messages</strong> in the menu, then <strong>New message</strong>.",
+  "Choose <strong>Select recipients</strong> and tick who should get it: picked pupils, or a whole group such as all your department's families.",
+  "Add a subject and write your message. Use the toolbar for bold, italic, lists and links.",
+  "Choose <strong>Send</strong>.",
+])}
+{shot("message-composer.png", "The new message box with recipients, subject, message and formatting toolbar")}
+{shot("recipient-picker.png", "The recipient picker with Selected pupils and All Piano families")}
+<ul>
+  <li>Drafts stay on your device until you send, so you can come back to a half-written message.</li>
+  <li>Sent messages appear in your Messages list, addressed to the households &mdash; you never handle email addresses.</li>
+</ul>
+{warn("On the test build, messages are recorded in the office activity log but no real email is sent yet.")}
+""")
+
+PAGES["office-dashboard.html"] = dict(
+    title="The office dashboard",
+    desc="What the office home screen shows: registers to finish, absences, cancellations and emails.",
+    body=f"""
+<h1>The office dashboard</h1>
+<p class="lede">The office home page answers &ldquo;what needs my attention today?&rdquo; at a glance.</p>
+{steps([
+  "Sign in to the staff portal. If you also teach, switch to the <strong>Office</strong> view from your account menu.",
+  "The four cards at the top count today's registers done, absences reported by parents, cancelled dates and emails logged.",
+  "Below, <strong>Registers still to finish</strong> lists each teacher and how far they have got. Choose <strong>Open registers</strong> to jump to the registers overview.",
+])}
+{shot("office-home.png", "The office dashboard with stat cards and registers still to finish")}
+""")
+
+PAGES["office-registers.html"] = dict(
+    title="Registers overview",
+    desc="How the office watches every register across the school, live.",
+    body=f"""
+<h1>Registers overview</h1>
+<p class="lede">Registers shows every class register for the day across the whole school, updating live as teachers mark.</p>
+{steps([
+  "Choose <strong>Registers</strong> in the office menu.",
+  "Use the status filters &mdash; <strong>Live</strong>, <strong>All</strong>, <strong>Incomplete</strong>, <strong>Complete</strong> &mdash; to focus on what is still open.",
+  "Narrow down by teacher or by department with the filter lists.",
+])}
+{shot("office-registers.png", "The office registers overview with status, teacher and department filters")}
+{tip("Departments show their head (for example Piano, head: Szandra), which helps you chase the right person.")}
+""")
+
+PAGES["office-people.html"] = dict(
+    title="People and roles",
+    desc="How the office sees and edits the roles each person holds.",
+    body=f"""
+<h1>People and roles</h1>
+<p class="lede">People lists everyone on the portal and the roles they hold: Teacher, Office, Director, Parent and Head of Department titles.</p>
+{steps([
+  "Choose <strong>People</strong> in the office menu.",
+  "Each row shows the person's roles as pills &mdash; one person can hold several at once, like a teacher who is also a parent.",
+  "Choose <strong>Edit roles</strong> to change what someone can do.",
+])}
+{shot("office-people.png", "The people list with role pills and Edit roles buttons")}
+""")
+
+PAGES["office-onboarding.html"] = dict(
+    title="Onboarding and invites",
+    desc="How the office invites teachers and families and tracks who has signed up.",
+    body=f"""
+<h1>Onboarding and invites</h1>
+<p class="lede">Onboarding tracks every teacher and family from <em>not invited</em> to <em>logged in</em>, so nobody gets missed.</p>
+{steps([
+  "Choose <strong>Onboarding</strong> in the office menu.",
+  "The counters at the top show how many people are at each stage: <strong>Not invited</strong>, <strong>Invited</strong>, <strong>Link expired</strong>, <strong>Signed up</strong> and <strong>Logged in</strong>.",
+  "Filter the list by stage or by who (teachers or families) to see exactly who needs a nudge.",
+  "Invite people from here; anyone whose invite link has expired can be sent a fresh one.",
+])}
+{shot("office-onboarding.png", "The onboarding screen with stage counters and filters")}
+{tip("A person counts as <strong>Logged in</strong> once they have actually signed in, so you know their account works.")}
+""")
+
+PAGES["office-rooms.html"] = dict(
+    title="Rooms",
+    desc="How the office sets the room for every lesson each week.",
+    body=f"""
+<h1>Rooms</h1>
+<p class="lede">Rooms sets where every lesson happens, week by week. Teachers and parents then see the room on their timetables.</p>
+{steps([
+  "Choose <strong>Rooms</strong> in the office menu.",
+  "Pick the lesson date at the top.",
+  "Each teacher and group is listed with its room. Open a group to put one class in a different room when needed.",
+  "Choose <strong>Save rooms</strong> when you are done.",
+])}
+{shot("office-rooms.png", "The rooms screen with dates, teachers and Save rooms")}
+""")
+
+PAGES["office-activity.html"] = dict(
+    title="Activity log",
+    desc="How the office sees who did what across the portal.",
+    body=f"""
+<h1>Activity log</h1>
+<p class="lede">Activity is the portal's paper trail: registers, cancellations, absences, notes, room changes, messages, invites and more, newest first.</p>
+{steps([
+  "Choose <strong>Activity</strong> in the office menu.",
+  "Filter by <strong>type</strong> (registers, emails, invites and so on), by <strong>who</strong> (office, teachers, parents) and by date.",
+  "Each entry says what happened, who did it and when.",
+])}
+{shot("office-activity.png", "The activity log filters for type, who and dates")}
+""")
+
+PAGES["office-reports.html"] = dict(
+    title="Reports progress",
+    desc="How the office tracks end-of-year reports across every teacher.",
+    body=f"""
+<h1>Reports progress</h1>
+<p class="lede">The office Reports screen shows how the whole school's end-of-year reports are coming along.</p>
+{steps([
+  "Choose <strong>Reports</strong> in the office menu.",
+  "See the stage of the round (<strong>Off</strong>, <strong>Writing</strong>, <strong>Published</strong>) and the total written.",
+  "Each teacher has their own count, so you can see who needs a reminder.",
+  "Open <strong>Read reports</strong> to read what has been written.",
+])}
+{shot("office-reports.png", "The office reports screen with per-teacher progress")}
+""")
+
+PAGES["parent-home.html"] = dict(
+    title="Home and reporting an absence",
+    desc="How parents see next lessons and report an absence.",
+    body=f"""
+<h1>Home and reporting an absence</h1>
+<p class="lede">Home shows your children's next lessons and is the quickest place to tell the school someone will be away.</p>
+<h2>See next lessons</h2>
+{steps([
+  "Sign in to the parents portal. Home opens on its own.",
+  "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across the tabs.",
+])}
+{shot("parent-home.png", "The parent home page with next lessons and child chips")}
+<h2>Report an absence</h2>
+{steps([
+  "Choose <strong>Report an absence</strong>.",
+  "Tick the child (or children) who will be away.",
+  "Tick every date they will miss.",
+  "Add a reason if you like, then choose <strong>Send absence report</strong>.",
+])}
+{shot("absence-dialog.png", "The report an absence box with child and date tick boxes")}
+{tip("The teacher and the office are told straight away, and the absence appears on your home page under Coming up.")}
+""")
+
+PAGES["parent-timetable.html"] = dict(
+    title="Timetable",
+    desc="How parents see lesson dates, teachers and rooms for the term.",
+    body=f"""
+<h1>Timetable</h1>
+<p class="lede">Timetable shows every class your children take and all their lesson dates for the term, with teachers and rooms.</p>
+{steps([
+  "Choose <strong>Timetable</strong> in the menu.",
+  "The <strong>Classes</strong> list shows each child's classes; use the child chips to focus on one child.",
+  "The table lists each date with the lesson, the teacher and the room. <strong>Lesson day</strong> is today; rooms marked <em>expected</em> are the usual rooms and may still change.",
+])}
+{shot("parent-timetable.png", "The parent timetable with classes and a table of lesson dates")}
+""")
+
+PAGES["parent-register.html"] = dict(
+    title="Attendance",
+    desc="How parents see their child's attendance, term by term.",
+    body=f"""
+<h1>Attendance</h1>
+<p class="lede">Register shows your child's attendance record for each class: every date, its status, and the term's totals.</p>
+{steps([
+  "Choose <strong>Register</strong> in the menu.",
+  "Pick a term at the top (Autumn, Spring, Summer or the whole year).",
+  "Each class shows its totals: lessons, attended, late, absent and the attendance percentage.",
+  "The list below shows every date. <strong>Pending</strong> means the teacher has not confirmed that day's register yet; <strong>Cancelled</strong> dates show the reason.",
+])}
+{shot("parent-register.png", "A child's register with totals and a date-by-date list")}
+""")
+
+PAGES["parent-reports.html"] = dict(
+    title="Reports",
+    desc="How parents read their children's end-of-year reports.",
+    body=f"""
+<h1>Reports</h1>
+<p class="lede">Reports collects every report the school has published for your children, year by year.</p>
+{steps([
+  "Choose <strong>Reports</strong> in the menu.",
+  "Reports are grouped by year. Each one names the child, the class and the teacher.",
+  "Use the child chips to read one child's reports at a time.",
+])}
+{shot("parent-reports.png", "The parent reports page grouped by year")}
+""")
+
+PAGES["parent-messages.html"] = dict(
+    title="Messages",
+    desc="How parents message a teacher and reply to school messages.",
+    body=f"""
+<h1>Messages</h1>
+<p class="lede">Messages keeps your conversations with teachers and the office in one place, about the right child.</p>
+<h2>Reply to a message</h2>
+{steps([
+  "Choose <strong>Messages</strong> in the menu. Each thread shows who it is from and which child it is about.",
+  "Choose <strong>Reply</strong> under the thread, write your reply and send.",
+])}
+<h2>Start a new message</h2>
+{steps([
+  "Choose <strong>New message</strong>.",
+  "Pick the teacher in the <strong>To</strong> list &mdash; the teachers of your children's classes are there.",
+  "Add a subject and your message, then <strong>Send</strong>.",
+])}
+{warn("On the test build, messages stay inside the portal and no real email is sent yet.")}
+""")
+
+PAGES["not-yet-live.html"] = dict(
+    title="Not live yet",
+    desc="What the portal does not do yet, so you are not looking for buttons that are not there.",
+    body=f"""
+<h1>Not live yet</h1>
+<p class="lede">The portal is being built piece by piece. These things are coming but are not in the current test build, so you will not find buttons for them.</p>
+<ul>
+  <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no real email is sent yet.</li>
+  <li><strong>Real accounts and data.</strong> Everyone and everything in the test build is invented. Real pupils, real sign-ins and imports come later.</li>
+  <li><strong>Invoices and payments.</strong> Fees and invoicing are not in the portal yet.</li>
+  <li><strong>A guided tour.</strong> A &ldquo;Take a tour&rdquo; option in the account menu is on its way.</li>
+  <li><strong>Staff-to-staff messages.</strong> Teachers and the office cannot message each other yet &mdash; only teachers, office and families.</li>
+</ul>
+<p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>
+{tip("Something you expected is not on this list and not in the guide? Tell the office and they will pass it on.")}
+""")
+
+def main():
+    for name, page in PAGES.items():
+        out = PAGE.format(
+            title=html.escape(page["title"]),
+            desc=html.escape(page["desc"]),
+            nav=nav_html(name),
+            body=page["body"],
+            version=VERSION,
+        )
+        (ROOT / name).write_text(out, encoding="utf-8")
+    print(f"wrote {len(PAGES)} pages")
+
+if __name__ == "__main__":
+    main()
