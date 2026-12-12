@@ -10,12 +10,14 @@
 - **Only verified, live behaviour is documented.** Each page was written against the test build walked in a real browser on 11 Dec 2026. Unreleased features are listed on `not-yet-live.html` without instructions, so the guide never promises screens that do not exist.
 - **Sync mechanism.** `docs/SCREEN-MAP.md` + `docs/portal-routes.txt` + `scripts/check-coverage.mjs` (CI). The check fails when a portal route has no guide page; it does not couple the two repos and blocks nothing in the portal repo.
 
-## 12 December 2026 — screenshot view toggle and no-login links
+## 12 December 2026 — guide aligned to the no-login preview
+
+- **Role-first instructions.** Nick confirmed the sign-in links "serve no purpose right now". Task pages now start from the explore page role choice; signing in is documented only as coming at school go-live, with no method promised. The "Take a tour" menu item shipped on the hosted prototype, so it is documented in Getting started and removed from Not live yet. The account-menu screenshot was recaptured from the live preview (sample name/email cropped out per repo rule); the other screenshots still show the 11 December capture set. Not live yet distinguishes the sample parent invoices and office finance screens from real billing and payments.
+- **Screenshot view toggle and no-login links.** (earlier the same day)
 
 - **Mobile/Desktop toggle on every screenshot.** Nick: "give the screenshots a mobile / desktop toggle so people can click between them". Each figure now has a Mobile/Desktop pill; the default view follows the reader's device (phone width shows the mobile capture, wider screens the desktop one), and the toggle overrides it per figure. Replaces the "Show desktop screenshot" expander on phones. Full-size links now sit under whichever view is showing.
 - **Guide links point at the no-login explore page.** Nick hit a sign-in wall from the guide's staff/parents portal links and said they "serve no purpose right now". The homepage, every footer and the signing-in page now link to the guest experience (the staging explore page) instead of the sign-in pages. Portal authentication itself is unchanged.
 
 ## Open
 
-- The portal's in-app "Take a tour" is being built; when it ships, the guide's getting-started page should link it.
 - Invoices/finance pages arrive when the portal's finance workflows ship.

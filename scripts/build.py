@@ -7,12 +7,12 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "This guide describes the live portal as hosted on 11 December 2026. Everything in it is invented sample data."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Screenshots may show an earlier version. All examples are fictional."
 
 NAV = [
     ("Start here", [
         ("index.html", "Welcome"),
-        ("getting-started.html", "Signing in and your account"),
+        ("getting-started.html", "Getting started"),
         ("not-yet-live.html", "Not live yet"),
     ]),
     ("For teachers", [
@@ -169,7 +169,7 @@ PAGES["index.html"] = dict(
     body=f"""
 <h1>Welcome to the Portal guide</h1>
 <p class="lede">This guide shows you how to use the Colourstrings Music School portal, screen by screen: taking registers, reporting absences, messaging families, writing reports and more.</p>
-<aside class="status">This guide describes the portal you can sign into today. Every name, lesson and message in it (and in this guide) is made up for illustration, and the screens may change as the portal grows. Features still being built are listed under <strong>Not live yet</strong>, so you never mistake them for something you can use now. {VERSION}</aside>
+<aside class="status">This guide describes the portal prototype you can explore today without signing in. Screens may change as the portal grows. Features still being built are listed under <strong>Not live yet</strong>, so you never mistake them for something you can use now. {VERSION}</aside>
 <h2>Pick who you are</h2>
 <div class="cards">
   <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
@@ -184,38 +184,38 @@ PAGES["index.html"] = dict(
   "Follow the numbered steps. Screenshots show exactly what you should see.",
   "Anything that is not live yet is listed on the <a href='not-yet-live.html'>Not live yet</a> page, so you never wonder whether you are missing a button.",
 ])}
-{tip('New to the portal? Start with <a href="getting-started.html">Signing in and your account</a>.')}
+{tip('New to the portal? Start with <a href="getting-started.html">Getting started</a>.')}
 """)
 
 PAGES["getting-started.html"] = dict(
-    title="Signing in and your account",
-    desc="How to sign in, switch roles, use dark mode and sign out.",
+    title="Getting started",
+    desc="How to explore the portal today, use the account menu and dark mode, and what changes when the school goes live.",
     body=f"""
-<h1>Signing in and your account</h1>
-<p class="lede">Staff and parents sign in on separate addresses. Your email and password are the same on any device.</p>
-<h2>Sign in</h2>
+<h1>Getting started</h1>
+<p class="lede">Today the portal is a preview you can explore without signing in. When the school goes live, everyone will sign in with their own account.</p>
+<h2>Explore the portal</h2>
 {steps([
-  "Go to your portal address: the staff portal for teachers and office staff, the parents portal for parents and carers.",
-  "Enter your email address and password, then choose <strong>Sign in</strong>.",
-  "Choose <strong>Show</strong> next to the password box if you want to check what you typed.",
-  "If you cannot remember your password, choose <strong>Forgot password?</strong> and follow the instructions.",
+  "Open the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong> or <strong>Parent</strong>.",
+  "Tap around freely: every name, lesson and message is made up for illustration.",
+  "To look around as someone else, open the account menu (your name, top right) and choose <strong>Choose a role</strong> to come back to the chooser.",
 ])}
-{shot("parent-signin.png", "The parent sign-in screen with email and password boxes")}
-{tip('No account yet? You can <a href="https://staging.colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a> with made-up sample data.')}
 <h2>Your account menu</h2>
-<p>Your name sits at the top right. Choose it to open your account menu.</p>
-{shot("account-menu.png", "The account menu showing Your view, Profile and Switch person")}
+<p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
+{shot("account-menu.png", "The account menu showing Switch person, the view choices, Take a tour, User guide and Choose a role")}
 <ul>
-  <li><strong>Your view</strong> &mdash; if you have more than one role (for example a teacher who also works in the office), switch between your views here. You only see this if you have more than one role.</li>
-  <li><strong>Profile</strong> &mdash; your details and password.</li>
-  <li><strong>Switch person</strong> &mdash; while the portal is being prepared, this jumps between the sample people without signing out.</li>
-  <li><strong>Sign out</strong> &mdash; always sign out on a shared computer.</li>
+  <li><strong>Switch person</strong> &mdash; in the staff and office previews, jump between the sample people.</li>
+  <li><strong>Staff / Parents / Office</strong> &mdash; under <strong>View</strong>, jump between the three previews.</li>
+  <li><strong>Take a tour</strong> &mdash; a quick guided look at the controls. Nothing you press changes a record.</li>
+  <li><strong>User guide</strong> &mdash; opens this guide.</li>
+  <li><strong>Choose a role</strong> &mdash; back to the chooser, to look around as someone else.</li>
 </ul>
 <h2>Dark mode and notifications</h2>
 <ul>
   <li>The moon button at the top right switches between light and dark. The portal remembers your choice.</li>
   <li>Staff see a bell with notifications, for example when a parent reports an absence.</li>
 </ul>
+<h2>When the school goes live: signing in</h2>
+<p>Today there is nothing to sign into. When the portal goes live for the school, teachers, office staff, parents and carers will each sign in with their own account, and this guide will walk through it step by step. Until then, everything you can open is the made-up preview.</p>
 """)
 
 PAGES["teacher-register.html"] = dict(
@@ -226,7 +226,7 @@ PAGES["teacher-register.html"] = dict(
 <p class="lede">Your register lists every lesson you teach that day, in time order. Mark each pupil as you go, or all at once.</p>
 <h2>Open the register</h2>
 {steps([
-  "Sign in to the staff portal and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
+  "Open the portal as a teacher (choose <strong>Teacher</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>) and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
   "Use the date chips at the top to move between days. <strong>Earlier</strong> shows days you still need to finish; future days are marked <strong>Future</strong>.",
 ])}
 {shot("teacher-register.png", "A teacher's register for Saturday 12th December, with a row per lesson")}
@@ -333,7 +333,7 @@ PAGES["office-dashboard.html"] = dict(
 <h1>The office dashboard</h1>
 <p class="lede">The office home page answers &ldquo;what needs my attention today?&rdquo; at a glance.</p>
 {steps([
-  "Sign in to the staff portal. If you also teach, switch to the <strong>Office</strong> view from your account menu.",
+  "Open the portal as the office (choose <strong>Office</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>). The dashboard opens straight away.",
   "The four cards at the top count today's registers done, absences reported by parents, cancelled dates and emails logged.",
   "Below, <strong>Registers still to finish</strong> lists each teacher and how far they have got. Choose <strong>Open registers</strong> to jump to the registers overview.",
 ])}
@@ -397,7 +397,7 @@ PAGES["office-onboarding.html"] = dict(
   <li>Use <strong>New link</strong> or <strong>Invite again</strong> for anyone who needs a fresh link, or <strong>Cancel invite</strong> to withdraw one.</li>
 </ul>
 {shot("office-onboarding.png", "The onboarding screen with stage counters and filters")}
-{tip("A person counts as <strong>Logged in</strong> once they have actually signed in, so you know their account works.")}
+{tip("Once the school goes live and people have their own accounts, a person counts as <strong>Logged in</strong> once they have signed in, so you know their account works.")}
 """)
 
 PAGES["office-rooms.html"] = dict(
@@ -452,7 +452,7 @@ PAGES["parent-home.html"] = dict(
 <p class="lede">Home shows your children's next lessons and is the quickest place to tell the school someone will be away.</p>
 <h2>See next lessons</h2>
 {steps([
-  "Sign in to the parents portal. Home opens on its own.",
+  "Open the portal as a parent (choose <strong>Parent</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>). Home opens on its own.",
   "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across the tabs.",
 ])}
 {shot("parent-home.png", "The parent home page with next lessons and child chips")}
@@ -539,9 +539,8 @@ PAGES["not-yet-live.html"] = dict(
 <ul>
   <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
   <li><strong>Real accounts and data.</strong> Everyone and everything you see in the hosted portal today is invented sample data. Real pupils, real sign-ins and imports come later.</li>
-  <li><strong>Invoices and payments.</strong> Fees and invoicing are not in the portal yet.</li>
-  <li><strong>A guided tour.</strong> A &ldquo;Take a tour&rdquo; option in the account menu is on its way.</li>
-  <li><strong>Staff-to-staff messages.</strong> Teachers and the office cannot message each other yet &mdash; only teachers, office and families.</li>
+  <li><strong>Real billing and payments.</strong> Parents can see sample invoices and payment status. The office can explore sample balances and finance reports. No real invoices are issued and no payments are taken in the prototype.</li>
+  <li><strong>Teacher-to-teacher messages.</strong> Teachers cannot message one another in the hosted prototype yet.</li>
   <li><strong>Person pages.</strong> Tapping a pupil or teacher name to open their own page is being built.</li>
 </ul>
 <p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>

@@ -7,10 +7,10 @@ When a portal release changes one of these screens, update its guide page and re
 
 | Portal screen / route | Guide page | Verified |
 | --- | --- | --- |
-| Sign-in (`/staff/`, `/parents/` signed out) | getting-started.html | 11 Dec 2026 |
-| Account menu: Your view, Profile, Switch person, Sign out | getting-started.html | 11 Dec 2026 |
+| Explore preview (`/explore/`, no sign-in) | getting-started.html | 12 Dec 2026 |
+| Account menu: Switch person, View, Take a tour, User guide, Choose a role | getting-started.html | 12 Dec 2026 |
 | Dark mode toggle, notifications bell | getting-started.html | 11 Dec 2026 |
-| Profile (`/staff/profile`, `/parents/profile`) | getting-started.html | 11 Dec 2026 |
+| Profile (`/staff/profile`, `/parents/profile`) — not reachable in the no-login preview | not covered for now | 11 Dec 2026 |
 
 ## Staff — teacher view
 
