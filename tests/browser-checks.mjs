@@ -133,6 +133,18 @@ try {
   check("mobile shows the dark logo after reload", await brandIs(page, "dark"));
   await page.tap("#theme-toggle");
   check("mobile switches back to the light logo", await brandIs(page, "light"));
+  await page.goto(new URL('teacher-register.html', baseURL).href);
+  const figure = page.locator('.guide-shot').first();
+  await figure.scrollIntoViewIfNeeded();
+  const activeImage = (container, variant) => container.locator(`img[src$="--${variant}.webp"]:visible`).evaluate(async img => {
+    await img.decode();
+    return img.naturalWidth > 0 && img.getBoundingClientRect().width > 0;
+  });
+  check("phone shows its light screenshot first", await activeImage(figure.locator('.shot-mobile'), 'mobile-light') && !(await figure.locator('.shot-desktop').isVisible()));
+  await figure.locator('summary').tap();
+  check("phone can expand the desktop screenshot", await activeImage(figure.locator('details'), 'desktop-light'));
+  await page.tap('#theme-toggle');
+  check("theme switch picks dark phone and desktop captures", await activeImage(figure.locator('.shot-mobile'), 'mobile-dark') && await activeImage(figure.locator('details'), 'desktop-dark'));
   await ctx.close();
 
   // --- 3. Dark default follows the device (fresh profile, no stored choice)
@@ -157,6 +169,10 @@ try {
   await pk.click("#theme-toggle");
   await pk.reload({ waitUntil: "load" });
   check("desktop shows the dark logo after reload", await brandIs(pk, "dark"));
+  await pk.goto(new URL('teacher-register.html', baseURL).href);
+  const desktopShot = pk.locator('.guide-shot').first();
+  await desktopShot.scrollIntoViewIfNeeded();
+  check("desktop shows its dark capture and not the phone alternate", await activeImage(desktopShot.locator('.shot-desktop'), 'desktop-dark') && !(await desktopShot.locator('.shot-mobile').isVisible()));
   await ctxDesk.close();
 } catch (e) {
   console.error("ERROR", e.message);

@@ -124,8 +124,24 @@ try {{
 </html>
 """
 
+# Only select variants captured against the same Portal release as this guide.
+SHOT_SET = "current"
+
 def shot(src, alt):
-    return f'<figure><img src="assets/shots/{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+    stem = pathlib.Path(src).stem
+    files = {f"{layout}-{mode}": f"assets/shots/{SHOT_SET}/{stem}--{layout}-{mode}.webp"
+             for layout in ("mobile", "desktop") for mode in ("light", "dark")}
+    if not all((ROOT / name).is_file() for name in files.values()):
+        return f'<figure><img src="assets/shots/{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+    desc = html.escape(alt, quote=True)
+    def pair(layout):
+        return "".join(f'<img class="shot-{mode}" src="{files[f"{layout}-{mode}"]}" alt="{desc}" loading="lazy">'
+                       for mode in ("light", "dark"))
+    return (f'<figure class="guide-shot"><div class="shot-mobile">{pair("mobile")}'
+            '<details class="shot-alternative"><summary>Show desktop screenshot</summary>'
+            f'{pair("desktop")}<a class="shot-light" href="{files["desktop-light"]}">Open full-size desktop screenshot</a>'
+            f'<a class="shot-dark" href="{files["desktop-dark"]}">Open full-size desktop screenshot</a></details>'
+            f'</div><div class="shot-desktop">{pair("desktop")}</div></figure>')
 
 def steps(items):
     return "<ol class=\"steps\">\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ol>"
@@ -178,7 +194,7 @@ PAGES["getting-started.html"] = dict(
 {shot("parent-signin.png", "The parent sign-in screen with email and password boxes")}
 <h2>Your account menu</h2>
 <p>Your name sits at the top right. Choose it to open your account menu.</p>
-{shot("account-menu.png", "The account menu showing Your view, Profile, Switch person and Sign out")}
+{shot("account-menu.png", "The account menu showing Your view, Profile and Switch person")}
 <ul>
   <li><strong>Your view</strong> &mdash; if you have more than one role (for example a teacher who also works in the office), switch between your views here. You only see this if you have more than one role.</li>
   <li><strong>Profile</strong> &mdash; your details and password.</li>
