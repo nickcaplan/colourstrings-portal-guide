@@ -14,10 +14,15 @@ Read `README.md` first, then `docs/decisions.md`.
 ## Checks before saying done
 
 - `npm test` (the route coverage check) is green.
-- Open the changed pages at desktop (1440px) and phone (360px) widths, light mode, and look at them.
-- Check every image loads and every internal link resolves (CI checks the links too).
-- After pushing, verify the live Pages site, not just the local files.
+- `npm run test:browser` is green (Playwright: real touch swipe through the mobile menu, theme toggle icons both modes, desktop layout). CI runs the same suite; install once with `npm install && npx playwright install chromium`.
+- Open the changed pages at desktop (1440px) and phone (360px) widths, in light AND dark mode, and look at them.
+- CSS/JS changes must ride the asset stamp (`?v=` in `scripts/build.py`); never reference `assets/styles.css` or `assets/app.js` without it, or phones can mix a new page with an old stylesheet.
+- After pushing, verify the live Pages site, not just the local files. Verify again with the browser suite against the live URL: `BASE_URL=https://nickcaplan.github.io/colourstrings-portal-guide/ npm run test:browser`.
 
 ## Deploy
 
 Push to `main`. GitHub Pages (deploy from branch, repo root) republishes automatically. No build minutes are used.
+
+## Guide ↔ portal versions
+
+`main` always matches the currently hosted portal. When the next portal version is only on a preview build, stage its guide changes on the `next-version` branch (see `docs/RELEASE-CHECKLIST.md`, "Working ahead of a release") and merge only when that portal version ships. The live site must never describe preview-only steps as available.

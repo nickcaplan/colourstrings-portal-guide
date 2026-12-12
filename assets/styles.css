@@ -67,8 +67,12 @@ a { color: var(--accent); }
 }
 #theme-toggle {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-  border-radius: 10px; font-size: 1.05rem; padding: 5px 11px; cursor: pointer;
+  border-radius: 10px; padding: 6px 10px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
 }
+#theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] #theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] #theme-toggle .icon-sun { display: inline; }
 body.nav-open { overflow: hidden; }
 
 .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }

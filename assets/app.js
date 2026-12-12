@@ -23,7 +23,6 @@
   if (themeBtn) {
     var applyTheme = function (t) {
       document.documentElement.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? '\u2600\uFE0F' : '\u263E';
       themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     };
     applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
