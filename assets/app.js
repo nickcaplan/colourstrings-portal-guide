@@ -4,9 +4,19 @@
   var sidebar = document.getElementById('sidebar');
   var search = document.getElementById('nav-search');
 
+  var header = document.querySelector('.topbar');
+  function syncHeader() {
+    if (header) document.documentElement.style.setProperty('--guide-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+  }
+  syncHeader();
+  if (header && window.ResizeObserver) new ResizeObserver(syncHeader).observe(header, { box: "border-box" });
+  window.addEventListener('resize', syncHeader);
+
   if (toggle && sidebar) {
     toggle.addEventListener('click', function () {
+      syncHeader();
       var open = sidebar.classList.toggle('open');
+      if (open) sidebar.scrollTop = 0;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.classList.toggle('nav-open', open);
     });
