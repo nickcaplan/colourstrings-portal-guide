@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Builds the static guide pages into the repo root. Edit content here, run: python3 scripts/build.py"""
-import html, pathlib
+import html, pathlib, subprocess, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+try:
+    STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
+except Exception:
+    STAMP = str(int(time.time()))
 VERSION = "This guide describes the live portal as hosted on 11 December 2026. Everything in it is invented sample data."
 
 NAV = [
@@ -53,7 +57,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Colourstrings Portal guide</title>
 <meta name="description" content="{desc}">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v={stamp}">
 <script>
 try {{
   var t = localStorage.getItem('guide-theme');
@@ -67,7 +71,10 @@ try {{
   <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
   <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
   <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide">
-  <button id="theme-toggle" aria-label="Switch to dark mode">&#263E;</button>
+  <button id="theme-toggle" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
 </header>
 <div class="shell">
   <nav id="sidebar" aria-label="Guide sections">
@@ -78,7 +85,7 @@ try {{
     <footer class="page-footer">{version}</footer>
   </main>
 </div>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v={stamp}"></script>
 </body>
 </html>
 """
@@ -482,6 +489,7 @@ PAGES["not-yet-live.html"] = dict(
 def main():
     for name, page in PAGES.items():
         out = PAGE.format(
+            stamp=STAMP,
             title=html.escape(page["title"]),
             desc=html.escape(page["desc"]),
             nav=nav_html(name),

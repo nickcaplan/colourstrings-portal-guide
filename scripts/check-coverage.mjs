@@ -34,14 +34,14 @@ const pages = fs.readdirSync(root).filter(f => f.endsWith(".html"));
 for (const p of pages) {
   const html = fs.readFileSync(path.join(root, p), "utf8");
   for (const m of html.matchAll(/href="([^"#]+)"/g)) {
-    const href = m[1];
+    const href = m[1].split("?")[0];
     if (/^https?:/.test(href)) continue;
-    if (!fs.existsSync(path.join(root, href))) fail.push(`${p}: broken link ${href}`);
+    if (!fs.existsSync(path.join(root, href))) fail.push(`${p}: broken link ${m[1]}`);
   }
   for (const m of html.matchAll(/src="([^"]+)"/g)) {
-    const src = m[1];
+    const src = m[1].split("?")[0];
     if (/^https?:/.test(src)) continue;
-    if (!fs.existsSync(path.join(root, src))) fail.push(`${p}: missing image ${src}`);
+    if (!fs.existsSync(path.join(root, src))) fail.push(`${p}: missing image ${m[1]}`);
   }
 }
 
