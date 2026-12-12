@@ -136,6 +136,15 @@ PAGES["getting-started.html"] = dict(
   <li><strong>Sign out</strong> &mdash; always sign out on a shared computer.</li>
 </ul>
 <p>If you hold more than one role (for example a teacher who also works in the office), your name at the top right lets you switch between your views.</p>
+<h2>Take a tour</h2>
+<p>New to the portal? Your account menu has <strong>Take a tour</strong>: a short guided look at the controls, one card at a time.</p>
+{steps([
+  "Choose your name at the top right, then <strong>Take a tour</strong>.",
+  "Each card points at one control and tells you what it does. Some cards invite you to try the control &mdash; nothing you press on the tour sends a message or changes a record.",
+  "Move on with <strong>Next</strong>, go back with <strong>Back</strong>, or leave any time with <strong>Skip tour</strong>. The last card ends with <strong>Done</strong>.",
+  "Run it again whenever you like from the same menu.",
+])}
+{tip("The tour matches your view: teachers see their sections, the office sees theirs (including Finance), and parents see theirs (including Report an absence).")}
 <h2>Messages, dark mode and notifications</h2>
 <ul>
   <li>The speech bubble at the top opens <strong>Messages</strong>. A number on it counts unread messages.</li>
@@ -560,7 +569,6 @@ PAGES["not-yet-live.html"] = dict(
   <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
   <li><strong>Real accounts and data.</strong> Everyone and everything you see in the hosted portal today is invented sample data. Real pupils, real sign-ins and imports come later.</li>
   <li><strong>More finance tools.</strong> <a href='office-finance.html'>Finance</a> shows balances, reminders, deposits, extras, staff invoices and bursaries, but creating invoices and taking payments in the portal comes later.</li>
-  <li><strong>A guided tour.</strong> A &ldquo;Take a tour&rdquo; option in the account menu is on its way.</li>
   <li><strong>Staff-to-staff messages.</strong> Teachers and the office cannot message each other yet &mdash; only teachers, office and families.</li>
 </ul>
 <p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>
