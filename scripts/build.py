@@ -101,7 +101,7 @@ try {{
 <body>
 <header class="topbar">
   <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
-  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
+  <a class="brand" href="index.html"><img class="brand-light" src="assets/logo.jpg" alt="Colourstrings Music School"><img class="brand-dark" src="assets/logo-dark.png" alt="Colourstrings Music School"><span>Portal guide</span></a>
   <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
 <div id="search-suggestions" role="listbox" aria-label="Matching pages" hidden></div>
   <button id="theme-toggle" aria-label="Switch to dark mode">

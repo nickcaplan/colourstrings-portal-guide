@@ -53,6 +53,8 @@ a { color: var(--accent); }
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand img { height: 34px; width: auto; border-radius: 6px; }
+.brand .brand-dark, [data-theme="dark"] .brand .brand-light { display: none; }
+[data-theme="dark"] .brand .brand-dark { display: block; }
 .brand span { font-family: Georgia, serif; font-size: 1.15rem; }
 #nav-search {
   margin-left: auto; padding: 8px 14px; width: 220px;

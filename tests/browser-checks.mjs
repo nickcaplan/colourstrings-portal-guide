@@ -128,6 +128,11 @@ try {
     pLinks.includes("https://colourstrings-portal.pages.dev/staff/") && pLinks.includes("https://colourstrings-portal.pages.dev/parents/"),
     pLinks.join(", "));
 
+  await page.reload({ waitUntil: "load" });
+  const brandIs = (view, mode) => view.locator(`.brand-${mode}`).evaluate((el, mode) => el.complete && el.naturalWidth > 0 && el.getBoundingClientRect().width > 0 && el.parentElement.querySelector(`.brand-${mode === "dark" ? "light" : "dark"}`).getBoundingClientRect().width === 0, mode);
+  check("mobile shows the dark logo after reload", await brandIs(page, "dark"));
+  await page.tap("#theme-toggle");
+  check("mobile switches back to the light logo", await brandIs(page, "light"));
   await ctx.close();
 
   // --- 3. Dark default follows the device (fresh profile, no stored choice)
@@ -148,6 +153,10 @@ try {
   await pk.waitForTimeout(150);
   const hits = await pk.$$eval("#sidebar a", as => as.filter(a => getComputedStyle(a).display !== "none" && a.closest("li").offsetParent !== null).length);
   check("search filters the menu", hits > 0 && hits < 6, `${hits} visible entries`);
+  check("desktop loads the light logo", await brandIs(pk, "light"));
+  await pk.click("#theme-toggle");
+  await pk.reload({ waitUntil: "load" });
+  check("desktop shows the dark logo after reload", await brandIs(pk, "dark"));
   await ctxDesk.close();
 } catch (e) {
   console.error("ERROR", e.message);
