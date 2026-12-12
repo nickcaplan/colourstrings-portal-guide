@@ -55,8 +55,20 @@ try {
   const page = await ctx.newPage();
   await page.goto(baseURL, { waitUntil: "load" });
 
+  // Simulate a taller header on a phone (including a change while the menu is open).
+  const headerClear = () => page.evaluate(() => {
+    const header = document.querySelector('.topbar').getBoundingClientRect();
+    const nav = document.querySelector('#sidebar').getBoundingClientRect();
+    const first = document.querySelector('#sidebar a').getBoundingClientRect();
+    return nav.top >= header.bottom && first.top >= header.bottom && first.bottom <= nav.bottom;
+  });
+  await page.addStyleTag({ content: '.topbar { padding-block: 33px !important; }' });
   await page.tap("#nav-toggle");
   await page.waitForTimeout(200);
+  check("first menu item fully clears a taller header", await headerClear());
+  await page.addStyleTag({ content: '.topbar { padding-block: 39px !important; }' });
+  await page.waitForTimeout(100);
+  check("menu follows a header that grows while open", await headerClear());
   check("menu opens on tap", await page.$eval("#sidebar", el => el.classList.contains("open") && getComputedStyle(el).display !== "none"));
   check("page behind is scroll-locked while open", await page.$eval("body", el => getComputedStyle(el).overflow === "hidden"));
 
@@ -68,8 +80,12 @@ try {
 
   // swipe again if needed, then the last Parents link must be reachable and tappable
   const last = page.locator('#sidebar a', { hasText: "Messages" }).last();
-  if (!(await last.isVisible())) { await touchSwipe(page, 200, 700, 150); await page.waitForTimeout(250); }
-  check("last menu item visible after swiping", await last.isVisible(), await last.textContent());
+  const lastInPanel = () => last.evaluate(el => {
+    const r = el.getBoundingClientRect(), panel = el.closest('nav').getBoundingClientRect();
+    return r.top >= panel.top && r.bottom <= panel.bottom && r.bottom <= innerHeight;
+  });
+  if (!(await lastInPanel())) { await touchSwipe(page, 200, 700, 150); await page.waitForTimeout(250); }
+  check("last menu item wholly visible after swiping", await lastInPanel(), await last.textContent());
   await last.tap();
   await page.waitForTimeout(400);
   check("tapping a menu page navigates", page.url().includes("parent-messages.html"), page.url());
