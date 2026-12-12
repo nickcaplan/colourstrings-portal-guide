@@ -13,19 +13,29 @@
   window.addEventListener('resize', syncHeader);
 
   if (toggle && sidebar) {
-    toggle.addEventListener('click', function () {
-      syncHeader();
-      var open = sidebar.classList.toggle('open');
+    function setMenu(open) {
+      if (open) syncHeader();
+      sidebar.classList.toggle('open', open);
       if (open) sidebar.scrollTop = 0;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close the guide menu' : 'Open the guide menu');
       document.body.classList.toggle('nav-open', open);
+    }
+    toggle.addEventListener('click', function () {
+      setMenu(!sidebar.classList.contains('open'));
     });
     sidebar.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        sidebar.classList.remove('open');
-        document.body.classList.remove('nav-open');
-        toggle.setAttribute('aria-expanded', 'false');
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !e.defaultPrevented && sidebar.classList.contains('open')) {
+        setMenu(false);
+        toggle.focus();
       }
+    });
+    var mobile = window.matchMedia('(max-width: 860px)');
+    if (mobile.addEventListener) mobile.addEventListener('change', function () {
+      if (!mobile.matches) setMenu(false);
     });
   }
 
