@@ -8,5 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - name: Route coverage and link check
         run: node scripts/check-coverage.mjs
+      - name: Install dependencies and test browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Browser checks (mobile touch menu, theme icons, desktop)
+        run: node tests/browser-checks.mjs
