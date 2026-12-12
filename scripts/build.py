@@ -118,7 +118,7 @@ try {{
   </nav>
   <main>
 {body}
-    <footer class="page-footer">{version}<br>Portal: <a href="https://colourstrings-portal.pages.dev/staff/">staff</a> &middot; <a href="https://colourstrings-portal.pages.dev/parents/">parents and carers</a></footer>
+    <footer class="page-footer">{version}<br>Portal: <a href="https://staging.colourstrings-portal.pages.dev/explore/">explore without signing in</a></footer>
   </main>
 </div>
 <script src="assets/search-index.js?v={stamp}"></script>
@@ -170,8 +170,8 @@ PAGES["index.html"] = dict(
   <a class="card" href="office-dashboard.html"><h3>The office</h3><p>Registers across the school, people and roles, onboarding, rooms and the activity log.</p></a>
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
-<h2>Open the portal</h2>
-<p>Teachers and office staff use the <a href="https://colourstrings-portal.pages.dev/staff/">staff portal</a>; parents and carers use the <a href="https://colourstrings-portal.pages.dev/parents/">parents portal</a>.</p>
+<h2>Try the portal</h2>
+<p>You can <a href="https://staging.colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: look around as a teacher, the office or a parent, all with made-up sample data.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -189,12 +189,13 @@ PAGES["getting-started.html"] = dict(
 <p class="lede">Staff and parents sign in on separate addresses. Your email and password are the same on any device.</p>
 <h2>Sign in</h2>
 {steps([
-  "Go to your portal address: the <a href='https://colourstrings-portal.pages.dev/staff/'>staff portal</a> for teachers and office staff, the <a href='https://colourstrings-portal.pages.dev/parents/'>parents portal</a> for parents and carers.",
+  "Go to your portal address: the staff portal for teachers and office staff, the parents portal for parents and carers.",
   "Enter your email address and password, then choose <strong>Sign in</strong>.",
   "Choose <strong>Show</strong> next to the password box if you want to check what you typed.",
   "If you cannot remember your password, choose <strong>Forgot password?</strong> and follow the instructions.",
 ])}
 {shot("parent-signin.png", "The parent sign-in screen with email and password boxes")}
+{tip('No account yet? You can <a href="https://staging.colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a> with made-up sample data.')}
 <h2>Your account menu</h2>
 <p>Your name sits at the top right. Choose it to open your account menu.</p>
 {shot("account-menu.png", "The account menu showing Your view, Profile and Switch person")}

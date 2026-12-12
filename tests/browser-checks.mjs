@@ -148,8 +148,8 @@ try {
 
   // --- 3c. Portal links are present and point at the hosted portal
   const pLinks = await page.$$eval('footer a[href*="colourstrings-portal.pages.dev"]', as => as.map(a => a.getAttribute("href")));
-  check("footer links to the hosted staff and parents portals",
-    pLinks.includes("https://colourstrings-portal.pages.dev/staff/") && pLinks.includes("https://colourstrings-portal.pages.dev/parents/"),
+  check("footer links to the no-login explore page",
+    pLinks.includes("https://staging.colourstrings-portal.pages.dev/explore/"),
     pLinks.join(", "));
 
   await page.reload({ waitUntil: "load" });
