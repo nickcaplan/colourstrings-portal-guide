@@ -1,0 +1,126 @@
+// Browser regression checks for the guide: mobile touch menu and theme toggle.
+// Runs against a local static server by default; set BASE_URL to check a deployed site.
+// Requires: npm install && npx playwright install chromium
+import { chromium } from "playwright";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
+
+let server, baseURL = process.env.BASE_URL;
+if (!baseURL) {
+  server = http.createServer((req, res) => {
+    const url = new URL(req.url, "http://x");
+    let p = path.join(root, url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname));
+    if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end("nope"); return; }
+    res.writeHead(200, { "content-type": MIME[path.extname(p)] || "application/octet-stream" });
+    fs.createReadStream(p).pipe(res);
+  });
+  await new Promise(r => server.listen(0, r));
+  baseURL = `http://127.0.0.1:${server.address().port}/`;
+}
+
+const results = [];
+const check = (name, ok, detail = "") => {
+  results.push({ name, ok, detail });
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? " — " + detail : ""}`);
+  return ok;
+};
+
+const UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36";
+const browser = await chromium.launch();
+
+// Real touch swipe via CDP touch events (not synthetic JS scrolling).
+async function touchSwipe(page, x, yFrom, yTo) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: yFrom }] });
+  const steps = 12;
+  for (let i = 1; i <= steps; i++) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: yFrom + ((yTo - yFrom) * i) / steps }] });
+    await new Promise(r => setTimeout(r, 16));
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+}
+
+try {
+  // --- 1. Mobile menu: open by tap, scroll by real touch swipe, tap last item, reopen, close
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    userAgent: UA, colorScheme: "light",
+  });
+  const page = await ctx.newPage();
+  await page.goto(baseURL, { waitUntil: "load" });
+
+  await page.tap("#nav-toggle");
+  await page.waitForTimeout(200);
+  check("menu opens on tap", await page.$eval("#sidebar", el => el.classList.contains("open") && getComputedStyle(el).display !== "none"));
+  check("page behind is scroll-locked while open", await page.$eval("body", el => getComputedStyle(el).overflow === "hidden"));
+
+  const before = await page.$eval("#sidebar", el => el.scrollTop);
+  await touchSwipe(page, 200, 700, 150);
+  await page.waitForTimeout(250);
+  const after = await page.$eval("#sidebar", el => el.scrollTop);
+  check("menu scrolls with a real touch swipe", after > before + 100, `scrollTop ${before} -> ${after}`);
+
+  // swipe again if needed, then the last Parents link must be reachable and tappable
+  const last = page.locator('#sidebar a', { hasText: "Messages" }).last();
+  if (!(await last.isVisible())) { await touchSwipe(page, 200, 700, 150); await page.waitForTimeout(250); }
+  check("last menu item visible after swiping", await last.isVisible(), await last.textContent());
+  await last.tap();
+  await page.waitForTimeout(400);
+  check("tapping a menu page navigates", page.url().includes("parent-messages.html"), page.url());
+  check("menu closed after navigating", await page.$eval("#sidebar", el => !el.classList.contains("open")));
+
+  await page.tap("#nav-toggle");
+  await page.waitForTimeout(150);
+  const reopened = await page.$eval("#sidebar", el => el.classList.contains("open"));
+  await page.tap("#nav-toggle");
+  await page.waitForTimeout(150);
+  const closed = await page.$eval("#sidebar", el => !el.classList.contains("open"));
+  check("menu reopens and closes", reopened && closed);
+
+  // --- 2. Theme toggle on phone: drawn icons, both modes, persistence
+  const moonVisible = () => page.$eval("#theme-toggle .icon-moon", el => getComputedStyle(el).display !== "none");
+  const sunVisible = () => page.$eval("#theme-toggle .icon-sun", el => getComputedStyle(el).display !== "none");
+  check("light mode shows the moon icon", await moonVisible() && !(await sunVisible()));
+  check("no character fallback in the button", (await page.$eval("#theme-toggle", el => el.textContent.trim())) === "");
+  await page.tap("#theme-toggle");
+  await page.waitForTimeout(150);
+  check("tap switches to dark with the sun icon", (await page.$eval("html", el => el.getAttribute("data-theme"))) === "dark" && await sunVisible() && !(await moonVisible()));
+  await page.reload({ waitUntil: "load" });
+  check("theme persists across reload", (await page.$eval("html", el => el.getAttribute("data-theme"))) === "dark");
+  await ctx.close();
+
+  // --- 3. Dark default follows the device (fresh profile, no stored choice)
+  const ctxDark = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: UA, colorScheme: "dark" });
+  const pd = await ctxDark.newPage();
+  await pd.goto(baseURL, { waitUntil: "load" });
+  check("dark device starts in dark mode", (await pd.$eval("html", el => el.getAttribute("data-theme"))) === "dark", "prefers-color-scheme");
+  await ctxDark.close();
+
+  // --- 4. Desktop: no hamburger, sidebar visible, search filters
+  const ctxDesk = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light" });
+  const pk = await ctxDesk.newPage();
+  await pk.goto(baseURL, { waitUntil: "load" });
+  check("desktop shows the sidebar without the hamburger",
+    (await pk.$eval("#nav-toggle", el => getComputedStyle(el).display === "none")) &&
+    (await pk.$eval("#sidebar", el => getComputedStyle(el).display !== "none")));
+  await pk.fill("#nav-search", "absence");
+  await pk.waitForTimeout(150);
+  const hits = await pk.$$eval("#sidebar a", as => as.filter(a => getComputedStyle(a).display !== "none" && a.closest("li").offsetParent !== null).length);
+  check("search filters the menu", hits > 0 && hits < 6, `${hits} visible entries`);
+  await ctxDesk.close();
+} catch (e) {
+  console.error("ERROR", e.message);
+  results.push({ name: "run completed", ok: false, detail: e.message });
+}
+
+await browser.close();
+if (server) server.close();
+const failed = results.filter(r => !r.ok);
+console.log(failed.length ? `\n${failed.length} check(s) failed` : "\nAll browser checks passed");
+process.exit(failed.length ? 1 : 0);
