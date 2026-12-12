@@ -137,7 +137,8 @@ mark { background: var(--mark-bg); border-radius: 3px; padding: 0 1px; }
   .topbar { gap: 10px; padding: 10px 12px; }
   #sidebar {
     display: none; position: fixed; top: 55px; left: 0; right: 0; bottom: 0; z-index: 20;
-    background: var(--bg); max-height: none; border-right: 0; padding: 18px 22px 80px;
+    background: var(--bg); height: calc(100vh - 55px); max-height: calc(100vh - 55px);
+    border-right: 0; padding: 18px 22px 80px;
     overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   }
   #sidebar.open { display: block; }
