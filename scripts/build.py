@@ -3,12 +3,13 @@
 import html, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "This guide describes the live portal as hosted on 11 December 2026. Everything in it is invented sample data."
+VERSION = "Draft for the next portal version, checked against the upcoming portal on 12 December 2026. Everything in it is invented sample data. These pages go live when the portal update ships."
 
 NAV = [
     ("Start here", [
         ("index.html", "Welcome"),
         ("getting-started.html", "Signing in and your account"),
+        ("people-pages.html", "Pupil and teacher pages"),
         ("not-yet-live.html", "Not live yet"),
     ]),
     ("For teachers", [
@@ -21,11 +22,12 @@ NAV = [
     ("For the office", [
         ("office-dashboard.html", "The office dashboard"),
         ("office-registers.html", "Registers overview"),
+        ("office-finance.html", "Finance"),
         ("office-people.html", "People and roles"),
         ("office-onboarding.html", "Onboarding and invites"),
         ("office-rooms.html", "Rooms"),
         ("office-activity.html", "Activity log"),
-        ("office-reports.html", "Reports progress"),
+        ("office-reports.html", "Reports and notes"),
     ]),
     ("For parents", [
         ("parent-home.html", "Home and reporting an absence"),
@@ -99,7 +101,7 @@ PAGES["index.html"] = dict(
 <h2>Pick who you are</h2>
 <div class="cards">
   <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
-  <a class="card" href="office-dashboard.html"><h3>The office</h3><p>Registers across the school, people and roles, onboarding, rooms and the activity log.</p></a>
+  <a class="card" href="office-dashboard.html"><h3>The office</h3><p>Registers across the school, finance, people and roles, onboarding, rooms and the activity log.</p></a>
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
 <h2>How this guide works</h2>
@@ -129,16 +131,18 @@ PAGES["getting-started.html"] = dict(
 <p>Your name sits at the top right. Choose it to open your account menu.</p>
 {shot("account-menu.png", "The account menu showing Your view, Profile, Switch person and Sign out")}
 <ul>
-  <li><strong>Your view</strong> &mdash; if you have more than one role (for example a teacher who also works in the office), switch between your views here. You only see this if you have more than one role.</li>
   <li><strong>Profile</strong> &mdash; your details and password.</li>
   <li><strong>Switch person</strong> &mdash; while the portal is being prepared, this jumps between the sample people without signing out.</li>
   <li><strong>Sign out</strong> &mdash; always sign out on a shared computer.</li>
 </ul>
-<h2>Dark mode and notifications</h2>
+<p>If you hold more than one role (for example a teacher who also works in the office), your name at the top right lets you switch between your views.</p>
+<h2>Messages, dark mode and notifications</h2>
 <ul>
+  <li>The speech bubble at the top opens <strong>Messages</strong>. A number on it counts unread messages.</li>
   <li>The moon button at the top right switches between light and dark. The portal remembers your choice.</li>
   <li>Staff see a bell with notifications, for example when a parent reports an absence.</li>
 </ul>
+{tip("Tap a pupil or teacher name anywhere it appears to open their page &mdash; see <a href='people-pages.html'>Pupil and teacher pages</a>.")}
 """)
 
 PAGES["teacher-register.html"] = dict(
@@ -149,9 +153,11 @@ PAGES["teacher-register.html"] = dict(
 <p class="lede">Your register lists every lesson you teach that day, in time order. Mark each pupil as you go, or all at once.</p>
 <h2>Open the register</h2>
 {steps([
-  "Sign in to the staff portal and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
-  "Use the date chips at the top to move between days. <strong>Earlier</strong> shows days you still need to finish; future days are marked <strong>Future</strong>.",
+  "Sign in to the staff portal. <strong>Home</strong> shows today's register at the top &mdash; choose <strong>Open this register</strong>. You can also choose <strong>Register</strong> in the menu.",
+  "Home also lists your coming-up teaching days (including days with no lessons) and anything that needs your attention.",
+  "Use the date chips at the top to move between days. <strong>Earlier</strong> counts the days you still need to finish; future days are marked <strong>Future</strong>.",
 ])}
+{shot("teacher-home.png", "Teacher home with today's register, coming-up days and needs your attention")}
 {shot("teacher-register.png", "A teacher's register for Saturday 12th December, with a row per lesson")}
 <h2>Mark a pupil</h2>
 {steps([
@@ -171,6 +177,7 @@ PAGES["teacher-register.html"] = dict(
   <li><strong>Cancel a lesson</strong> marks a lesson as not happening, with a reason parents can see.</li>
 </ul>
 {tip("Group lessons (like choirs) appear as one row showing how many pupils are in the group. Open the row to mark each pupil.")}
+{tip("Choose a pupil's name on their row to open their page &mdash; attendance, notes and reports in one place. See <a href='people-pages.html'>Pupil and teacher pages</a>.")}
 """)
 
 PAGES["teacher-notes.html"] = dict(
@@ -191,6 +198,12 @@ PAGES["teacher-notes.html"] = dict(
 {steps([
   "On the pupil's row, choose <strong>Email</strong>.",
   "A message box opens addressed to that pupil's household. Write your message and send.",
+])}
+<h2>See every note you have written</h2>
+{steps([
+  "Choose <strong>Notes</strong> in the menu. Below your reports round, every note you have written is listed.",
+  "Filter <strong>All</strong>, <strong>Visible to parents</strong> or <strong>Staff only</strong>, or narrow to one pupil or class.",
+  "Choose <strong>Add note</strong> to write a note without opening the register.",
 ])}
 {tip("You never need to know or type a parent's email address &mdash; the portal addresses the message to the household for you. For wider messages, see <a href='teacher-messages.html'>Messages</a>.")}
 {warn("Messages are recorded in the office activity log, but no email is sent yet.")}
@@ -218,12 +231,12 @@ PAGES["teacher-reports.html"] = dict(
 <h1>End-of-year reports</h1>
 <p class="lede">Reports lists every pupil you teach and whether their report is written, so you can work through them one by one.</p>
 {steps([
-  "Choose <strong>Reports</strong> in the menu.",
-  "Open the report round (for example <strong>End of year reports 2026</strong>) to see your pupil list and how many you have written.",
+  "Choose <strong>Notes</strong> in the menu &mdash; while a report round is open, it sits at the top of the Notes screen.",
+  "Open the round (for example <strong>End of year reports 2026</strong>) to see your pupil list and how many you have written.",
   "Choose <strong>Write report</strong> next to a pupil, write your report and save.",
   "Come back any time with <strong>Edit report</strong> until reports are published.",
 ])}
-{shot("teacher-reports.png", "The expanded reports list with Write report and Edit report buttons")}
+{shot("teacher-notes-reports.png", "The reports round at the top of the Notes screen with Write report buttons")}
 {tip("The heading keeps a running count (for example 4 of 24 written), so you always know how much is left.")}
 """)
 
@@ -235,7 +248,7 @@ PAGES["teacher-messages.html"] = dict(
 <p class="lede">Messages is for more than one household: a whole class, picked pupils, or every family in your department.</p>
 <h2>Send a message</h2>
 {steps([
-  "Choose <strong>Messages</strong> in the menu, then <strong>New message</strong>.",
+  "Choose the speech bubble at the top of the screen, then <strong>New message</strong>.",
   "Choose <strong>Select recipients</strong> and tick who should get it: picked pupils, or a whole group such as all your department's families.",
   "Add a subject and write your message. Use the toolbar for bold, italic, lists and links.",
   "Choose <strong>Send</strong>.",
@@ -353,18 +366,24 @@ PAGES["office-activity.html"] = dict(
 """)
 
 PAGES["office-reports.html"] = dict(
-    title="Reports progress",
-    desc="How the office tracks end-of-year reports across every teacher.",
+    title="Reports and notes",
+    desc="How the office runs the reports round and reads every lesson note in the school.",
     body=f"""
-<h1>Reports progress</h1>
-<p class="lede">The office Reports screen shows how the whole school's end-of-year reports are coming along.</p>
+<h1>Reports and notes</h1>
+<p class="lede">Reports progress and every teacher's lesson notes live together under <strong>More &rarr; Notes</strong>.</p>
+<h2>Run the reports round</h2>
 {steps([
-  "Choose <strong>Reports</strong> in the office menu.",
-  "See the stage of the round and the total written. The <strong>Off / Writing / Published</strong> switch controls the round: Writing while teachers write, Published when reports go out to parents.",
-  "Each teacher has their own count, so you can see who needs a reminder.",
-  "Open <strong>Read reports</strong> to read what has been written.",
+  "Choose <strong>More</strong> in the office menu, then <strong>Notes</strong>. The reports round sits at the top.",
+  "The <strong>Off / Writing / Published</strong> switch controls the round: Writing while teachers write, Published when reports go out to parents.",
+  "Each teacher has their own count, so you can see who needs a reminder. Open <strong>Read reports</strong> to read what has been written.",
+  "Choosing <strong>Published</strong> asks you to confirm first. Families then see every report written so far, and reports written later appear as soon as they are saved.",
 ])}
-{shot("office-reports.png", "The office reports screen with per-teacher progress")}
+{shot("office-notes.png", "The office Notes screen with the reports round and the notes browser")}
+<h2>Find any note</h2>
+<ul>
+  <li>The notes browser lists every lesson note in the school, newest first.</li>
+  <li>Filter <strong>All</strong>, <strong>Visible to parents</strong> or <strong>Staff only</strong>, and narrow by teacher or by pupil or class.</li>
+</ul>
 """)
 
 PAGES["parent-home.html"] = dict(
@@ -377,8 +396,9 @@ PAGES["parent-home.html"] = dict(
 {steps([
   "Sign in to the parents portal. Home opens on its own.",
   "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across the tabs.",
+  "With one child, Home also shows the latest lesson notes and this term's attendance at a glance.",
 ])}
-{shot("parent-home.png", "The parent home page with next lessons and child chips")}
+{shot("parent-home-switcher.png", "The parent home page with next lessons and child chips")}
 <h2>Report an absence</h2>
 {steps([
   "Choose <strong>Report an absence</strong>.",
@@ -426,9 +446,10 @@ PAGES["parent-reports.html"] = dict(
 <h1>Reports</h1>
 <p class="lede">Reports collects every report the school has published for your children, year by year.</p>
 {steps([
-  "Choose <strong>Reports</strong> in the menu.",
+  "Choose <strong>Reports</strong> in the menu. It appears once the school has published a report for your child.",
   "Reports are grouped by year. Each one names the child, the class and the teacher.",
   "Use the child chips to read one child's reports at a time.",
+  "Choose a teacher's name to open their page &mdash; from there you can message them. See <a href='people-pages.html'>Pupil and teacher pages</a>.",
 ])}
 {shot("parent-reports.png", "The parent reports page grouped by year")}
 """)
@@ -441,7 +462,7 @@ PAGES["parent-messages.html"] = dict(
 <p class="lede">Messages keeps your conversations with teachers and the office in one place, about the right child.</p>
 <h2>Reply to a message</h2>
 {steps([
-  "Choose <strong>Messages</strong> in the menu. Each thread shows who it is from and which child it is about.",
+  "Choose the speech bubble at the top of the screen. Each thread shows who it is from and which child it is about; a number on the bubble counts unread messages.",
   "Choose <strong>Reply</strong> under the thread, write your reply and send.",
 ])}
 <h2>Start a new message</h2>
@@ -453,6 +474,82 @@ PAGES["parent-messages.html"] = dict(
 {warn("Messages stay inside the portal for now; no email is sent yet.")}
 """)
 
+PAGES["office-finance.html"] = dict(
+    title="Finance",
+    desc="How the office sees family balances, payment exceptions, reminders, deposits, extras, staff invoices and bursaries.",
+    body=f"""
+<h1>Finance</h1>
+<p class="lede">Finance brings the school's money picture into one place: what families owe, payments that need a person, reminders, deposits, extras, staff invoices and bursary awards.</p>
+{warn("Finance is for review and preparation. Money moves in the school's bank account, not in the portal, and nothing here emails families.")}
+<h2>Family balances</h2>
+{steps([
+  "Choose <strong>Finance</strong> in the office menu. <strong>Family balances</strong> opens first.",
+  "Search for a family or invoice, or filter <strong>All families</strong>, <strong>Outstanding</strong>, <strong>Due now</strong> or <strong>Paid</strong>.",
+  "Each family card shows the total, paid to date, outstanding, due now and the unpaid percentage.",
+  "Choose <strong>Open reminder</strong> on a card to jump straight to that family's reminder. <strong>Preview CSV</strong> at the bottom downloads the balances as a file.",
+])}
+{shot("office-finance.png", "Family balances with totals and a card per family")}
+<h2>Payment exceptions</h2>
+<ul>
+  <li>Bank payments that need a person are listed as <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong>.</li>
+  <li>This list is review only &mdash; exceptions do not change family balances.</li>
+</ul>
+<h2>Payment reminders</h2>
+{steps([
+  "Pick the family. Their invoice appears with an <strong>Invoice PDF</strong> you can open.",
+  "Choose <strong>Prepare reminder</strong>, check the message and tick <strong>Attach invoice</strong> if you want it included.",
+  "The draft is saved on this device until it is sent.",
+])}
+<h2>Deposits</h2>
+<ul>
+  <li>One card per pupil shows the deposit total, how much has been invoiced, any bursary amount, what is held and what is outstanding.</li>
+  <li><strong>Deposit transactions</strong> below lists each movement; filter <strong>Refunds only</strong> to check refunds.</li>
+  <li>Review only: held funds and refunds are decided outside this view.</li>
+</ul>
+{shot("finance-deposits.png", "Deposits with a card per pupil and the transactions list")}
+<h2>Extras invoices</h2>
+<ul>
+  <li>One-off items marked for the next invoice are listed here &mdash; for example a music book loan, an accompanist fee or an exam entry.</li>
+  <li>Each item has an <strong>Extras PDF</strong>. Adding or changing items happens outside this view.</li>
+</ul>
+{shot("finance-extras.png", "Extras marked for the next invoice")}
+<h2>Staff invoices</h2>
+{steps([
+  "Under <strong>Submit for a teacher</strong>, pick the teacher and the pay period, attach their invoice file (Word or PDF) and choose <strong>Add to review queue</strong>.",
+  "The <strong>Review queue</strong> tracks each invoice from <strong>Submitted</strong> to reviewed: <strong>Start review</strong>, then <strong>Mark reviewed</strong>, or <strong>Return to teacher</strong> if something needs fixing.",
+])}
+{tip("Checking, approval and payment happen outside the queue &mdash; the portal tracks where each invoice is, not the money.")}
+{shot("finance-staff-invoices.png", "The staff invoice review queue")}
+<h2>Bursary report</h2>
+<ul>
+  <li>Pick a year to see each bursary award and the total awarded.</li>
+  <li>Review only: awards are approved by trustees outside this report.</li>
+</ul>
+{shot("finance-bursary.png", "The bursary report for a year")}
+""")
+
+PAGES["people-pages.html"] = dict(
+    title="Pupil and teacher pages",
+    desc="How to open a pupil's or teacher's own page from anywhere their name appears.",
+    body=f"""
+<h1>Pupil and teacher pages</h1>
+<p class="lede">Names in the portal are doors. Choose a pupil or teacher name anywhere it appears and their own page opens.</p>
+<h2>A pupil's page (teachers and office)</h2>
+{steps([
+  "Choose a pupil's name in your register or on the Notes screen.",
+  "Their page shows today's lesson, their attendance, their notes and their reports.",
+  "Act from here too: <strong>Email parent or carer</strong>, <strong>Add note</strong> or <strong>Write report</strong>.",
+])}
+{shot("pupil-page.png", "A pupil's page with lesson, attendance, notes and reports")}
+<h2>A teacher's page (parents)</h2>
+{steps([
+  "Choose a teacher's name on a report or in the timetable.",
+  "Their page shows which of your children they teach.",
+  "Choose <strong>Message teacher</strong> to write to them directly.",
+])}
+{tip("The <strong>Back</strong> button at the top of a person page returns you to where you were.")}
+""")
+
 PAGES["not-yet-live.html"] = dict(
     title="Not live yet",
     desc="What the portal does not do yet, so you are not looking for buttons that are not there.",
@@ -462,10 +559,9 @@ PAGES["not-yet-live.html"] = dict(
 <ul>
   <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
   <li><strong>Real accounts and data.</strong> Everyone and everything you see in the hosted portal today is invented sample data. Real pupils, real sign-ins and imports come later.</li>
-  <li><strong>Invoices and payments.</strong> Fees and invoicing are not in the portal yet.</li>
+  <li><strong>More finance tools.</strong> <a href='office-finance.html'>Finance</a> shows balances, reminders, deposits, extras, staff invoices and bursaries, but creating invoices and taking payments in the portal comes later.</li>
   <li><strong>A guided tour.</strong> A &ldquo;Take a tour&rdquo; option in the account menu is on its way.</li>
   <li><strong>Staff-to-staff messages.</strong> Teachers and the office cannot message each other yet &mdash; only teachers, office and families.</li>
-  <li><strong>Person pages.</strong> Tapping a pupil or teacher name to open their own page is being built.</li>
 </ul>
 <p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>
 {tip("Something you expected is not on this list and not in the guide? Tell the office and they will pass it on.")}

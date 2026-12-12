@@ -1,5 +1,7 @@
 # colourstrings-portal-guide
 
+> **This is the `next-version` branch**: a staged draft of the guide for the next portal release, walked against the upcoming build on 12 December 2026. `main` stays matched to the currently hosted portal. Merge this branch only when that portal version ships, then re-verify every screen against the hosted portal and bump `VERSION`.
+
 The user guide for the Colourstrings Music School staff and parent portal, published as its own site:
 
 - Guide: https://nickcaplan.github.io/colourstrings-portal-guide/

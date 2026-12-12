@@ -15,3 +15,11 @@ Run this whenever a portal release changes a screen the guide covers, or adds a 
 8. **Push to `main`**, then verify the live guide site shows the change.
 
 The guide and portal version lines should never disagree by more than one portal release. If the guide falls behind, say so on the guide home page status note until it catches up.
+
+## Working ahead of a release
+
+When the next portal version is available on an upcoming build but not yet hosted, stage the guide changes on the `next-version` branch instead of `main`:
+
+1. Walk the upcoming build and make the edits there (same steps as above, but against the upcoming build).
+2. Keep `main` matched to the currently hosted portal — never publish upcoming-version steps to the live site early.
+3. When the portal update ships, merge `next-version` to `main`, re-walk every changed screen on the hosted portal, bump `VERSION`, and re-shoot anything that drifted.

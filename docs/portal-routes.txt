@@ -4,7 +4,6 @@
 /staff/register
 /staff/register/<date>
 /staff/timetable
-/staff/reports
 /staff/messages
 /staff/registers
 /staff/activity
@@ -12,6 +11,8 @@
 /staff/onboarding
 /staff/invites
 /staff/rooms
+/staff/finance
+/staff/notes
 /staff/profile
 /parents/
 /parents/timetable
@@ -19,7 +20,6 @@
 /parents/reports
 /parents/messages
 /parents/profile
-# In a preview build, not on the hosted test site yet:
 /staff/pupils/<id>
 /staff/teachers/<id>
 /parents/teachers/<id>
