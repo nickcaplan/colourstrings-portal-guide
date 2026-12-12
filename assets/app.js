@@ -39,6 +39,21 @@
     });
   }
 
+  // Screenshot view toggles: each figure can show its phone or desktop capture.
+  var shotMq = window.matchMedia('(max-width: 860px)');
+  document.querySelectorAll('.guide-shot').forEach(function (fig) {
+    var setView = function (view) {
+      fig.setAttribute('data-view', view);
+      fig.querySelectorAll('[data-shot-view]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-shot-view') === view ? 'true' : 'false');
+      });
+    };
+    setView(shotMq.matches ? 'mobile' : 'desktop');
+    fig.querySelectorAll('[data-shot-view]').forEach(function (b) {
+      b.addEventListener('click', function () { setView(b.getAttribute('data-shot-view')); });
+    });
+  });
+
   var themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
     var applyTheme = function (t) {

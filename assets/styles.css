@@ -177,12 +177,27 @@ mark { background: var(--mark-bg); border-radius: 3px; padding: 0 1px; }
 .guide-shot .shot-mobile, .guide-shot .shot-dark,
 [data-theme="dark"] .guide-shot .shot-light { display: none; }
 [data-theme="dark"] .guide-shot .shot-dark { display: block; }
-.guide-shot .shot-alternative { margin-top: 12px; }
-.guide-shot .shot-alternative summary { cursor: pointer; color: var(--accent); padding: 9px 0; }
-.guide-shot .shot-alternative a { margin-top: 5px; }
+.guide-shot .shot-toggle {
+  display: inline-flex; margin: 0 0 10px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); overflow: hidden;
+}
+.guide-shot .shot-toggle button {
+  appearance: none; border: 0; margin: 0; padding: 5px 16px;
+  background: transparent; color: var(--ink-soft);
+  font: inherit; font-size: .9rem; cursor: pointer;
+}
+.guide-shot .shot-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--bg); font-weight: 600; }
+.guide-shot .shot-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.guide-shot .shot-full { margin: 8px 0 0; font-size: .9rem; }
+.guide-shot .shot-mobile > img { width: 100%; max-width: 390px; }
+/* A view picked on the toggle beats the device default */
+.guide-shot[data-view="mobile"] .shot-desktop { display: none; }
+.guide-shot[data-view="mobile"] .shot-mobile { display: block; }
+.guide-shot[data-view="desktop"] .shot-mobile { display: none; }
+.guide-shot[data-view="desktop"] .shot-desktop { display: block; }
 .guide-shot img { display: block; }
 @media (max-width: 860px) {
   .guide-shot .shot-desktop { display: none; }
   .guide-shot .shot-mobile { display: block; }
-  .guide-shot .shot-mobile > img { width: 100%; max-width: 390px; }
 }

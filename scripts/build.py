@@ -140,11 +140,17 @@ def shot(src, alt):
     def pair(layout):
         return "".join(f'<img class="shot-{mode}" src="{files[f"{layout}-{mode}"]}" alt="{desc}" loading="lazy">'
                        for mode in ("light", "dark"))
-    return (f'<figure class="guide-shot"><div class="shot-mobile">{pair("mobile")}'
-            '<details class="shot-alternative"><summary>Show desktop screenshot</summary>'
-            f'{pair("desktop")}<a class="shot-light" href="{files["desktop-light"]}">Open full-size desktop screenshot</a>'
-            f'<a class="shot-dark" href="{files["desktop-dark"]}">Open full-size desktop screenshot</a></details>'
-            f'</div><div class="shot-desktop">{pair("desktop")}</div></figure>')
+    def full(layout):
+        return (f'<p class="shot-full"><a class="shot-light" href="{files[f"{layout}-light"]}">Open full-size screenshot</a>'
+                f'<a class="shot-dark" href="{files[f"{layout}-dark"]}">Open full-size screenshot</a></p>')
+    return (f'<figure class="guide-shot">'
+            '<div class="shot-toggle" role="group" aria-label="Screenshot view">'
+            '<button type="button" data-shot-view="mobile" aria-pressed="false">Mobile</button>'
+            '<button type="button" data-shot-view="desktop" aria-pressed="true">Desktop</button>'
+            '</div>'
+            f'<div class="shot-mobile">{pair("mobile")}{full("mobile")}</div>'
+            f'<div class="shot-desktop">{pair("desktop")}{full("desktop")}</div>'
+            '</figure>')
 
 def steps(items):
     return "<ol class=\"steps\">\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ol>"

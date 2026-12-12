@@ -165,10 +165,14 @@ try {
     return img.naturalWidth > 0 && img.getBoundingClientRect().width > 0;
   });
   check("phone shows its light screenshot first", await activeImage(figure.locator('.shot-mobile'), 'mobile-light') && !(await figure.locator('.shot-desktop').isVisible()));
-  await figure.locator('summary').tap();
-  check("phone can expand the desktop screenshot", await activeImage(figure.locator('details'), 'desktop-light'));
+  await figure.locator('[data-shot-view="desktop"]').tap();
+  check("phone can switch to the desktop screenshot", await activeImage(figure.locator('.shot-desktop'), 'desktop-light') && !(await figure.locator('.shot-mobile').isVisible()));
+  await figure.locator('[data-shot-view="mobile"]').tap();
+  check("phone can switch back to the mobile screenshot", await activeImage(figure.locator('.shot-mobile'), 'mobile-light'));
   await page.tap('#theme-toggle');
-  check("theme switch picks dark phone and desktop captures", await activeImage(figure.locator('.shot-mobile'), 'mobile-dark') && await activeImage(figure.locator('details'), 'desktop-dark'));
+  check("theme switch picks the dark phone capture", await activeImage(figure.locator('.shot-mobile'), 'mobile-dark'));
+  await figure.locator('[data-shot-view="desktop"]').tap();
+  check("theme switch picks the dark desktop capture", await activeImage(figure.locator('.shot-desktop'), 'desktop-dark'));
   await ctx.close();
 
   // --- 3. Dark default follows the device (fresh profile, no stored choice)
@@ -197,6 +201,8 @@ try {
   const desktopShot = pk.locator('.guide-shot').first();
   await desktopShot.scrollIntoViewIfNeeded();
   check("desktop shows its dark capture and not the phone alternate", await activeImage(desktopShot.locator('.shot-desktop'), 'desktop-dark') && !(await desktopShot.locator('.shot-mobile').isVisible()));
+  await desktopShot.locator('[data-shot-view="mobile"]').click();
+  check("desktop can switch to the phone capture", await activeImage(desktopShot.locator('.shot-mobile'), 'mobile-dark') && !(await desktopShot.locator('.shot-desktop').isVisible()));
   await ctxDesk.close();
 } catch (e) {
   console.error("ERROR", e.message);
