@@ -53,6 +53,8 @@ a { color: var(--accent); }
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand img { height: 34px; width: auto; border-radius: 6px; }
+.brand .brand-dark, [data-theme="dark"] .brand .brand-light { display: none; }
+[data-theme="dark"] .brand .brand-dark { display: block; }
 .brand span { font-family: Georgia, serif; font-size: 1.15rem; }
 #nav-search {
   margin-left: auto; padding: 8px 14px; width: 220px;
@@ -165,4 +167,18 @@ mark { background: var(--mark-bg); border-radius: 3px; padding: 0 1px; }
   main { padding: 24px 20px 60px; }
   .cards { grid-template-columns: 1fr; }
   h1 { font-size: 1.6rem; }
+}
+
+/* The captures show the Portal's own layout and theme, not a colour filter. */
+.guide-shot .shot-mobile, .guide-shot .shot-dark,
+[data-theme="dark"] .guide-shot .shot-light { display: none; }
+[data-theme="dark"] .guide-shot .shot-dark { display: block; }
+.guide-shot .shot-alternative { margin-top: 12px; }
+.guide-shot .shot-alternative summary { cursor: pointer; color: var(--accent); padding: 9px 0; }
+.guide-shot .shot-alternative a { margin-top: 5px; }
+.guide-shot img { display: block; }
+@media (max-width: 860px) {
+  .guide-shot .shot-desktop { display: none; }
+  .guide-shot .shot-mobile { display: block; }
+  .guide-shot .shot-mobile > img { width: 100%; max-width: 390px; }
 }

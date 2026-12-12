@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signing in and your account · Colourstrings Portal guide</title>
 <meta name="description" content="How to sign in, switch roles, use dark mode and sign out.">
-<link rel="stylesheet" href="assets/styles.css?v=0607e8a">
+<link rel="stylesheet" href="assets/styles.css?v=733daf2">
 <script>
 try {
   var t = localStorage.getItem('guide-theme');
@@ -17,7 +17,7 @@ try {
 <body>
 <header class="topbar">
   <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
-  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
+  <a class="brand" href="index.html"><img class="brand-light" src="assets/logo.jpg" alt="Colourstrings Music School"><img class="brand-dark" src="assets/logo-dark.png" alt="Colourstrings Music School"><span>Portal guide</span></a>
   <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
 <div id="search-suggestions" role="listbox" aria-label="Matching pages" hidden></div>
   <button id="theme-toggle" aria-label="Switch to dark mode">
@@ -72,7 +72,7 @@ try {
 <figure><img src="assets/shots/parent-signin.png" alt="The parent sign-in screen with email and password boxes" loading="lazy"></figure>
 <h2>Your account menu</h2>
 <p>Your name sits at the top right. Choose it to open your account menu.</p>
-<figure><img src="assets/shots/account-menu.png" alt="The account menu showing Your view, Profile, Switch person and Sign out" loading="lazy"></figure>
+<figure><img src="assets/shots/account-menu.png" alt="The account menu showing Your view, Profile and Switch person" loading="lazy"></figure>
 <ul>
   <li><strong>Profile</strong> &mdash; your details and password.</li>
   <li><strong>Switch person</strong> &mdash; while the portal is being prepared, this jumps between the sample people without signing out.</li>
@@ -87,7 +87,7 @@ try {
 <li>Move on with <strong>Next</strong>, go back with <strong>Back</strong>, or leave any time with <strong>Skip tour</strong>. The last card ends with <strong>Done</strong>.</li>
 <li>Run it again whenever you like from the same menu.</li>
 </ol>
-<figure><img src="assets/shots/take-a-tour.png" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"></figure>
+<figure class="guide-shot"><div class="shot-mobile"><img class="shot-light" src="assets/shots/next/take-a-tour--mobile-light.webp" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"><img class="shot-dark" src="assets/shots/next/take-a-tour--mobile-dark.webp" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"><details class="shot-alternative"><summary>Show desktop screenshot</summary><img class="shot-light" src="assets/shots/next/take-a-tour--desktop-light.webp" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"><img class="shot-dark" src="assets/shots/next/take-a-tour--desktop-dark.webp" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"><a class="shot-light" href="assets/shots/next/take-a-tour--desktop-light.webp">Open full-size desktop screenshot</a><a class="shot-dark" href="assets/shots/next/take-a-tour--desktop-dark.webp">Open full-size desktop screenshot</a></details></div><div class="shot-desktop"><img class="shot-light" src="assets/shots/next/take-a-tour--desktop-light.webp" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"><img class="shot-dark" src="assets/shots/next/take-a-tour--desktop-dark.webp" alt="The first tour card over the office home screen, with Skip tour and Next" loading="lazy"></div></figure>
 <aside class="tip"><strong>Good to know:</strong> The tour matches your view: teachers see their sections, the office sees theirs (including Finance), and parents see theirs (including Report an absence).</aside>
 <h2>Messages, dark mode and notifications</h2>
 <ul>
@@ -100,7 +100,7 @@ try {
     <footer class="page-footer">Draft for the next portal version, checked against the upcoming portal on 12 December 2026. Everything in it is invented sample data. These pages go live when the portal update ships.<br>Portal: <a href="https://colourstrings-portal.pages.dev/staff/">staff</a> &middot; <a href="https://colourstrings-portal.pages.dev/parents/">parents and carers</a></footer>
   </main>
 </div>
-<script src="assets/search-index.js?v=0607e8a"></script>
-<script src="assets/app.js?v=0607e8a"></script>
+<script src="assets/search-index.js?v=733daf2"></script>
+<script src="assets/app.js?v=733daf2"></script>
 </body>
 </html>

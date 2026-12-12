@@ -7,6 +7,7 @@ Read `README.md` first, then `docs/decisions.md`.
 - Edit page content in `scripts/build.py` and regenerate (`python3 scripts/build.py`). Never hand-edit the generated root HTML files; the next build overwrites them.
 - Every fact on a page must be verified against the current portal test build before publishing. Walk the screen, then write the steps.
 - Screenshots come only from the portal test build (invented demo data). Never show real names, real contact details, internal access details, or QA/test wording. Reject any screenshot showing test entries.
+- Capture real Portal screenshots at phone and desktop widths in both themes. Keep variants from the same Portal release; never simulate dark mode with a filter. Remove any sample sign-in details or internal labels before committing.
 - Unreleased portal features go on `not-yet-live.html` as a bullet, with no instructions.
 - Keep the footer version line honest: bump `VERSION` in `scripts/build.py` when re-verifying against a new portal build.
 - Update `docs/SCREEN-MAP.md` with every page change.

@@ -103,7 +103,7 @@ try {{
 <body>
 <header class="topbar">
   <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
-  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
+  <a class="brand" href="index.html"><img class="brand-light" src="assets/logo.jpg" alt="Colourstrings Music School"><img class="brand-dark" src="assets/logo-dark.png" alt="Colourstrings Music School"><span>Portal guide</span></a>
   <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
 <div id="search-suggestions" role="listbox" aria-label="Matching pages" hidden></div>
   <button id="theme-toggle" aria-label="Switch to dark mode">
@@ -126,8 +126,24 @@ try {{
 </html>
 """
 
+# Only select variants captured against the same Portal release as this guide.
+SHOT_SET = "next"
+
 def shot(src, alt):
-    return f'<figure><img src="assets/shots/{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+    stem = pathlib.Path(src).stem
+    files = {f"{layout}-{mode}": f"assets/shots/{SHOT_SET}/{stem}--{layout}-{mode}.webp"
+             for layout in ("mobile", "desktop") for mode in ("light", "dark")}
+    if not all((ROOT / name).is_file() for name in files.values()):
+        return f'<figure><img src="assets/shots/{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+    desc = html.escape(alt, quote=True)
+    def pair(layout):
+        return "".join(f'<img class="shot-{mode}" src="{files[f"{layout}-{mode}"]}" alt="{desc}" loading="lazy">'
+                       for mode in ("light", "dark"))
+    return (f'<figure class="guide-shot"><div class="shot-mobile">{pair("mobile")}'
+            '<details class="shot-alternative"><summary>Show desktop screenshot</summary>'
+            f'{pair("desktop")}<a class="shot-light" href="{files["desktop-light"]}">Open full-size desktop screenshot</a>'
+            f'<a class="shot-dark" href="{files["desktop-dark"]}">Open full-size desktop screenshot</a></details>'
+            f'</div><div class="shot-desktop">{pair("desktop")}</div></figure>')
 
 def steps(items):
     return "<ol class=\"steps\">\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ol>"
@@ -180,7 +196,7 @@ PAGES["getting-started.html"] = dict(
 {shot("parent-signin.png", "The parent sign-in screen with email and password boxes")}
 <h2>Your account menu</h2>
 <p>Your name sits at the top right. Choose it to open your account menu.</p>
-{shot("account-menu.png", "The account menu showing Your view, Profile, Switch person and Sign out")}
+{shot("account-menu.png", "The account menu showing Your view, Profile and Switch person")}
 <ul>
   <li><strong>Profile</strong> &mdash; your details and password.</li>
   <li><strong>Switch person</strong> &mdash; while the portal is being prepared, this jumps between the sample people without signing out.</li>
