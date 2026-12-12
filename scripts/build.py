@@ -144,6 +144,7 @@ PAGES["getting-started.html"] = dict(
   "Move on with <strong>Next</strong>, go back with <strong>Back</strong>, or leave any time with <strong>Skip tour</strong>. The last card ends with <strong>Done</strong>.",
   "Run it again whenever you like from the same menu.",
 ])}
+{shot("take-a-tour.png", "The first tour card over the office home screen, with Skip tour and Next")}
 {tip("The tour matches your view: teachers see their sections, the office sees theirs (including Finance), and parents see theirs (including Report an absence).")}
 <h2>Messages, dark mode and notifications</h2>
 <ul>

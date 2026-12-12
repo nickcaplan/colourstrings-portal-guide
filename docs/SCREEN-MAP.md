@@ -10,7 +10,7 @@ When a portal release changes one of these screens, update its guide page and re
 | Sign-in (`/staff/`, `/parents/` signed out) | getting-started.html | 11 Dec 2026 |
 | Account menu: Your view, Profile, Switch person, Sign out | getting-started.html | 11 Dec 2026 |
 | Messages (speech bubble, unread count), dark mode toggle, notifications bell | getting-started.html | 12 Dec 2026 (next version) |
-| Take a tour (account menu; teacher 6 steps, office 5, parent 6, role-specific) | getting-started.html | 12 Dec 2026 (next version); text staged, screenshots pending the desktop layout fix |
+| Take a tour (account menu; teacher 6 steps, office 5, parent 6, role-specific) | getting-started.html | 12 Dec 2026 (next version), tour card screenshot from the 48ff367 build with the desktop layout fix |
 | Profile (`/staff/profile`, `/parents/profile`) | getting-started.html | 11 Dec 2026 |
 
 ## Staff — teacher view
