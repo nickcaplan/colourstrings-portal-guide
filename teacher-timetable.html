@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your timetable · Colourstrings Portal guide</title>
 <meta name="description" content="How teachers see their classes, lesson dates and rooms.">
-<link rel="stylesheet" href="assets/styles.css?v=d6fef1c">
+<link rel="stylesheet" href="assets/styles.css?v=0607e8a">
 <script>
 try {
   var t = localStorage.getItem('guide-theme');
@@ -18,7 +18,8 @@ try {
 <header class="topbar">
   <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
   <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
-  <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide">
+  <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
+<div id="search-suggestions" role="listbox" aria-label="Matching pages" hidden></div>
   <button id="theme-toggle" aria-label="Switch to dark mode">
     <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -69,9 +70,10 @@ try {
 </ol>
 <figure><img src="assets/shots/teacher-timetable.png" alt="A teacher timetable with classes on the left and lesson dates on the right" loading="lazy"></figure>
 
-    <footer class="page-footer">Draft for the next portal version, checked against the upcoming portal on 12 December 2026. Everything in it is invented sample data. These pages go live when the portal update ships.</footer>
+    <footer class="page-footer">Draft for the next portal version, checked against the upcoming portal on 12 December 2026. Everything in it is invented sample data. These pages go live when the portal update ships.<br>Portal: <a href="https://colourstrings-portal.pages.dev/staff/">staff</a> &middot; <a href="https://colourstrings-portal.pages.dev/parents/">parents and carers</a></footer>
   </main>
 </div>
-<script src="assets/app.js?v=d6fef1c"></script>
+<script src="assets/search-index.js?v=0607e8a"></script>
+<script src="assets/app.js?v=0607e8a"></script>
 </body>
 </html>

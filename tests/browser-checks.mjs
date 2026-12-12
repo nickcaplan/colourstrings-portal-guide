@@ -93,6 +93,41 @@ try {
   check("tap switches to dark with the sun icon", (await page.$eval("html", el => el.getAttribute("data-theme"))) === "dark" && await sunVisible() && !(await moonVisible()));
   await page.reload({ waitUntil: "load" });
   check("theme persists across reload", (await page.$eval("html", el => el.getAttribute("data-theme"))) === "dark");
+  // --- 3b. Search suggestions as you type (keyboard on the same phone profile)
+  await page.goto(baseURL, { waitUntil: "load" });
+  await page.click("#nav-search");
+  await page.locator("#nav-search").pressSequentially("absen", { delay: 20 });
+  await page.waitForTimeout(200);
+  check("suggestions appear as you type", await page.$eval("#search-suggestions", el => !el.hidden && el.querySelectorAll(".suggestion").length > 0));
+  const firstSug = await page.$eval("#search-suggestions .suggestion .sug-title", el => el.textContent);
+  check("best suggestion matches the query", /absence/i.test(firstSug), firstSug);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(400);
+  check("keyboard Enter opens the highlighted suggestion", page.url().includes("parent-home.html"), page.url());
+  await page.click("#nav-search");
+  await page.locator("#nav-search").pressSequentially("regis", { delay: 20 });
+  await page.waitForTimeout(200);
+  const sugCount = await page.$eval("#search-suggestions", el => el.querySelectorAll(".suggestion").length);
+  check("register query offers several pages", sugCount >= 2, sugCount + " suggestions");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(100);
+  check("Escape closes the suggestions", await page.$eval("#search-suggestions", el => el.hidden));
+
+  // touch tap on a suggestion
+  await page.click("#nav-search");
+  await page.locator("#nav-search").pressSequentially("room", { delay: 20 });
+  await page.waitForTimeout(200);
+  await page.tap("#search-suggestions .suggestion >> nth=0");
+  await page.waitForTimeout(400);
+  check("tapping a suggestion navigates", /office-rooms|teacher-timetable|parent-timetable/.test(page.url()), page.url());
+
+  // --- 3c. Portal links are present and point at the hosted portal
+  const pLinks = await page.$$eval('footer a[href*="colourstrings-portal.pages.dev"]', as => as.map(a => a.getAttribute("href")));
+  check("footer links to the hosted staff and parents portals",
+    pLinks.includes("https://colourstrings-portal.pages.dev/staff/") && pLinks.includes("https://colourstrings-portal.pages.dev/parents/"),
+    pLinks.join(", "));
+
   await ctx.close();
 
   // --- 3. Dark default follows the device (fresh profile, no stored choice)
