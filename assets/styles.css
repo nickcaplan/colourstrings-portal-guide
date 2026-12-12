@@ -80,9 +80,12 @@ a { color: var(--accent); }
 }
 #nav-toggle {
   display: none; border: 1px solid var(--line); background: var(--panel);
-  border-radius: 10px; font-size: 1.1rem; padding: 6px 12px; cursor: pointer;
+  border-radius: 10px; width: 44px; height: 44px; flex: 0 0 44px;
+  align-items: center; justify-content: center; padding: 0; cursor: pointer;
   color: var(--ink);
 }
+#nav-toggle .menu-close-icon, #nav-toggle[aria-expanded="true"] .menu-open-icon { display: none; }
+#nav-toggle[aria-expanded="true"] .menu-close-icon { display: block; }
 #theme-toggle {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink);
   border-radius: 10px; padding: 6px 10px; cursor: pointer;
@@ -153,7 +156,7 @@ mark { background: var(--mark-bg); border-radius: 3px; padding: 0 1px; }
 
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
-  #nav-toggle { display: block; }
+  #nav-toggle { display: inline-flex; }
   #nav-search { flex: 1; min-width: 0; }
   .brand span { display: none; }
   .topbar { gap: 10px; padding: 10px 12px; }

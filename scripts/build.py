@@ -100,7 +100,10 @@ try {{
 </head>
 <body>
 <header class="topbar">
-  <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
+  <button type="button" id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false" aria-controls="sidebar">
+    <svg class="menu-open-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <svg class="menu-close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
   <a class="brand" href="index.html"><img class="brand-light" src="assets/logo.jpg" alt="Colourstrings Music School"><img class="brand-dark" src="assets/logo-dark.png" alt="Colourstrings Music School"><span>Portal guide</span></a>
   <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
 <div id="search-suggestions" role="listbox" aria-label="Matching pages" hidden></div>

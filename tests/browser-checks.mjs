@@ -86,6 +86,14 @@ try {
   });
   if (!(await lastInPanel())) { await touchSwipe(page, 200, 700, 150); await page.waitForTimeout(250); }
   check("last menu item wholly visible after swiping", await lastInPanel(), await last.textContent());
+  const closeMenu = page.getByRole('button', {name: 'Close the guide menu'});
+  check("drawn X stays visible after swiping", await closeMenu.locator('.menu-close-icon').isVisible() && !(await closeMenu.locator('.menu-open-icon').isVisible()));
+  await closeMenu.tap();
+  check("tap on X closes the scrolled menu and releases page scroll", !(await page.locator('#sidebar').isVisible()) && await page.locator('body').evaluate(el => !el.classList.contains('nav-open')));
+  await page.getByRole('button', {name: 'Open the guide menu'}).tap();
+  check("reopening returns to the first item", await last.evaluate(el => el.closest('nav').scrollTop === 0) && await headerClear());
+  await touchSwipe(page, 200, 700, 150);
+  await page.waitForTimeout(250);
   await last.tap();
   await page.waitForTimeout(400);
   check("tapping a menu page navigates", page.url().includes("parent-messages.html"), page.url());
