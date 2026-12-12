@@ -40,6 +40,38 @@ NAV = [
     ]),
 ]
 
+KEYWORDS = {
+    "index.html": "welcome start help guide",
+    "getting-started.html": "password sign in login logout account dark mode light tour",
+    "people-pages.html": "pupil student teacher profile page dob birthday",
+    "not-yet-live.html": "coming soon invoices payments tour email missing",
+    "teacher-register.html": "attendance present late absent cancelled mark today",
+    "teacher-notes.html": "note email parents practise practice visible",
+    "teacher-timetable.html": "week classes room dates term",
+    "teacher-reports.html": "end of year write reports progress",
+    "teacher-messages.html": "send message class group families recipients",
+    "office-dashboard.html": "home today attention registers absences",
+    "office-registers.html": "live registers edit past fix incomplete",
+    "office-finance.html": "money balances invoices deposits bursary reminders payments extras staff",
+    "office-people.html": "roles director head of department permissions",
+    "office-onboarding.html": "invite invites sign up link expired chase",
+    "office-rooms.html": "room change where",
+    "office-activity.html": "log history who did what trail",
+    "office-reports.html": "reports notes publish writing stage progress",
+    "parent-home.html": "absent absence away sick report next lessons",
+    "parent-timetable.html": "week lessons room teacher dates",
+    "parent-register.html": "attendance late absent term percentage",
+    "parent-reports.html": "end of year reports read teacher",
+    "parent-messages.html": "message teacher reply conversation",
+}
+
+def search_index():
+    rows = []
+    for group, items in NAV:
+        for href, label in items:
+            rows.append({"url": href, "title": label, "section": group, "keywords": KEYWORDS.get(href, "")})
+    return rows
+
 def nav_html(current):
     out = []
     for group, items in NAV:
@@ -70,7 +102,8 @@ try {{
 <header class="topbar">
   <button id="nav-toggle" aria-label="Open the guide menu" aria-expanded="false">&#9776;</button>
   <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="Colourstrings Music School"><span>Portal guide</span></a>
-  <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide">
+  <input id="nav-search" type="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
+<div id="search-suggestions" role="listbox" aria-label="Matching pages" hidden></div>
   <button id="theme-toggle" aria-label="Switch to dark mode">
     <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -82,9 +115,10 @@ try {{
   </nav>
   <main>
 {body}
-    <footer class="page-footer">{version}</footer>
+    <footer class="page-footer">{version}<br>Portal: <a href="https://colourstrings-portal.pages.dev/staff/">staff</a> &middot; <a href="https://colourstrings-portal.pages.dev/parents/">parents and carers</a></footer>
   </main>
 </div>
+<script src="assets/search-index.js?v={stamp}"></script>
 <script src="assets/app.js?v={stamp}"></script>
 </body>
 </html>
@@ -117,6 +151,8 @@ PAGES["index.html"] = dict(
   <a class="card" href="office-dashboard.html"><h3>The office</h3><p>Registers across the school, people and roles, onboarding, rooms and the activity log.</p></a>
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
+<h2>Open the portal</h2>
+<p>Teachers and office staff use the <a href="https://colourstrings-portal.pages.dev/staff/">staff portal</a>; parents and carers use the <a href="https://colourstrings-portal.pages.dev/parents/">parents portal</a>.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -134,7 +170,7 @@ PAGES["getting-started.html"] = dict(
 <p class="lede">Staff and parents sign in on separate addresses. Your email and password are the same on any device.</p>
 <h2>Sign in</h2>
 {steps([
-  "Go to your portal address. Teachers and office staff use the <strong>staff</strong> address; parents and carers use the <strong>parents</strong> address. The office will send you the right one.",
+  "Go to your portal address: the <a href='https://colourstrings-portal.pages.dev/staff/'>staff portal</a> for teachers and office staff, the <a href='https://colourstrings-portal.pages.dev/parents/'>parents portal</a> for parents and carers.",
   "Enter your email address and password, then choose <strong>Sign in</strong>.",
   "Choose <strong>Show</strong> next to the password box if you want to check what you typed.",
   "If you cannot remember your password, choose <strong>Forgot password?</strong> and follow the instructions.",
@@ -497,6 +533,9 @@ def main():
             version=VERSION,
         )
         (ROOT / name).write_text(out, encoding="utf-8")
+    import json
+    (ROOT / "assets" / "search-index.js").write_text(
+        "window.GUIDE_INDEX = " + json.dumps(search_index()) + ";\n", encoding="utf-8")
     print(f"wrote {len(PAGES)} pages")
 
 if __name__ == "__main__":

@@ -33,6 +33,82 @@
     });
   }
 
+  var sugBox = document.getElementById('search-suggestions');
+  if (search && sugBox && window.GUIDE_INDEX) {
+    var active = -1, current = [];
+    var closeSug = function () {
+      sugBox.hidden = true;
+      sugBox.innerHTML = '';
+      active = -1; current = [];
+      search.setAttribute('aria-expanded', 'false');
+      search.removeAttribute('aria-activedescendant');
+    };
+    var renderSug = function () {
+      var q = search.value.trim().toLowerCase();
+      if (q.length < 2) { closeSug(); return; }
+      var scored = [];
+      window.GUIDE_INDEX.forEach(function (p) {
+        var t = p.title.toLowerCase(), k = (p.keywords || '').toLowerCase(), g = p.section.toLowerCase();
+        var score = -1;
+        if (t.indexOf(q) === 0) score = 3;
+        else if (t.indexOf(q) !== -1) score = 2;
+        else if (k.indexOf(q) !== -1 || g.indexOf(q) !== -1) score = 1;
+        if (score > 0) scored.push({ p: p, score: score });
+      });
+      scored.sort(function (a, b) { return b.score - a.score || a.p.title.localeCompare(b.p.title); });
+      current = scored.slice(0, 6).map(function (x) { return x.p; });
+      if (!current.length) { closeSug(); return; }
+      sugBox.innerHTML = '';
+      current.forEach(function (p, i) {
+        var opt = document.createElement('div');
+        opt.className = 'suggestion';
+        opt.id = 'sug-' + i;
+        opt.setAttribute('role', 'option');
+        opt.innerHTML = '<span class="sug-title"></span><span class="sug-section"></span>';
+        opt.querySelector('.sug-title').textContent = p.title;
+        opt.querySelector('.sug-section').textContent = p.section;
+        opt.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          location.href = p.url;
+        });
+        sugBox.appendChild(opt);
+      });
+      active = -1;
+      sugBox.hidden = false;
+      search.setAttribute('aria-expanded', 'true');
+    };
+    var highlight = function () {
+      var opts = sugBox.querySelectorAll('.suggestion');
+      opts.forEach(function (o, i) { o.classList.toggle('active', i === active); });
+      if (active >= 0 && opts[active]) search.setAttribute('aria-activedescendant', opts[active].id);
+      else search.removeAttribute('aria-activedescendant');
+    };
+    search.addEventListener('input', renderSug);
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || (e.key === 'Enter' && current.length && active === -1)) {
+        if (sugBox.hidden) renderSug();
+        if (!current.length) return;
+        e.preventDefault();
+        if (e.key === 'Enter') { location.href = current[0].url; return; }
+        active = Math.min(active + 1, current.length - 1);
+        highlight();
+      } else if (e.key === 'ArrowUp' && !sugBox.hidden) {
+        e.preventDefault();
+        active = Math.max(active - 1, -1);
+        highlight();
+      } else if (e.key === 'Enter' && active >= 0) {
+        e.preventDefault();
+        location.href = current[active].url;
+      } else if (e.key === 'Escape') {
+        closeSug();
+      }
+    });
+    search.addEventListener('blur', function () { setTimeout(closeSug, 150); });
+    document.addEventListener('click', function (e) {
+      if (e.target !== search && !sugBox.contains(e.target)) closeSug();
+    });
+  }
+
   if (search && sidebar) {
     search.addEventListener('input', function () {
       var q = search.value.trim().toLowerCase();
