@@ -204,6 +204,13 @@ PAGES["getting-started.html"] = dict(
   "Tap around freely: every name, lesson and message is made up for illustration.",
   "To look around as someone else, open the account menu (your name, top right) and choose <strong>Choose a role</strong> to come back to the chooser.",
 ])}
+<h2>Find a section on a phone</h2>
+{steps([
+  "Choose <strong>Menu</strong> at the top left of the portal. One list shows all the sections available to your role and marks the one you are on.",
+  "Choose a section. The list closes and the page opens at full width.",
+  "To close the list without changing sections, choose <strong>Close</strong> or press <kbd>Escape</kbd>.",
+])}
+<p>On a computer, use the tabs across the top as before. The separate Finance view still uses <strong>Finance section</strong> on a phone.</p>
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
 {shot("account-menu.png", "The account menu showing Switch person, the view choices, Take a tour, User guide and Choose a role")}
@@ -300,12 +307,13 @@ PAGES["teacher-reports.html"] = dict(
 <h1>End-of-year reports</h1>
 <p class="lede">Reports lists every pupil you teach and whether their report is written, so you can work through them one by one.</p>
 {steps([
-  "Choose <strong>Reports</strong> in the menu.",
+  "Open <strong>Notes</strong> (on a phone, choose <strong>Menu</strong> first). The report card appears when the office opens the round for writing. It is hidden in the default Off state.",
   "Open the report round (for example <strong>End of year reports 2026</strong>) to see your pupil list and how many you have written.",
   "Choose <strong>Write report</strong> next to a pupil, write your report and save.",
   "Come back any time with <strong>Edit report</strong> until reports are published.",
 ])}
-{shot("teacher-reports.png", "The expanded reports list with Write report and Edit report buttons")}
+<p class="tip">This older screenshot illustrates an open report round. It does not show the current menu or the default Off state.</p>
+{shot("teacher-reports.png", "An earlier example of an open teacher report round")}
 {tip("The heading keeps a running count (for example 4 of 24 written), so you always know how much is left.")}
 """)
 
@@ -317,10 +325,10 @@ PAGES["teacher-messages.html"] = dict(
 <p class="lede">Messages is for more than one household: a whole class, picked pupils, or every family in your department.</p>
 <h2>Send a message</h2>
 {steps([
-  "Choose <strong>Messages</strong> in the menu, then <strong>New message</strong>.",
-  "Choose <strong>Select recipients</strong> and tick who should get it: picked pupils, or a whole group such as all your department's families.",
+  "Choose <strong>Messages</strong> in the header, then <strong>New message</strong>.",
+  "Choose <strong>Choose recipients</strong> and pick the sample recipients.",
   "Add a subject and write your message. Use the toolbar for bold, italic, lists and links.",
-  "Choose <strong>Send</strong>.",
+  "Choose <strong>Save message</strong> to save the example in this browser.",
 ])}
 {shot("message-composer.png", "The new message box with recipients, subject, message and formatting toolbar")}
 {shot("recipient-picker.png", "The recipient picker with Selected pupils and All Piano families")}
@@ -384,9 +392,8 @@ PAGES["office-onboarding.html"] = dict(
     desc="How the office invites teachers and families and tracks who has signed up.",
     body=f"""
 <h1>Onboarding and invites</h1>
-<p class="lede">Onboarding tracks every teacher and family from <em>not invited</em> to <em>logged in</em>, so nobody gets missed.</p>
+<p class="lede">Onboarding and invites are not available in the no-login tour. The steps and screenshot below illustrate an earlier setup. You cannot create or send invites in the tour.</p>
 {steps([
-  "Choose <strong>Onboarding</strong> in the office menu.",
   "The counters at the top show how many people are at each stage: <strong>Not invited</strong>, <strong>Invited</strong>, <strong>Link expired</strong>, <strong>Signed up</strong> and <strong>Logged in</strong>.",
   "Filter the list by stage or by who (teachers or families) to see exactly who needs a nudge.",
 ])}
@@ -441,12 +448,13 @@ PAGES["office-reports.html"] = dict(
 <h1>Reports progress</h1>
 <p class="lede">The office Reports screen shows how the whole school's end-of-year reports are coming along.</p>
 {steps([
-  "Choose <strong>Reports</strong> in the office menu.",
+  "Open <strong>Notes</strong> in the Office view (on a phone, choose <strong>Menu</strong> first). Find <strong>End of year reports</strong>. The sample round starts <strong>Off</strong>.",
   "See the stage of the round and the total written. The <strong>Off / Writing / Published</strong> switch controls the round: Writing while teachers write, Published when reports go out to parents.",
   "Each teacher has their own count, so you can see who needs a reminder.",
   "Open <strong>Read reports</strong> to read what has been written.",
 ])}
-{shot("office-reports.png", "The office reports screen with per-teacher progress")}
+<p class="tip">The older screenshot below illustrates report progress, not the current Notes layout.</p>
+{shot("office-reports.png", "An earlier example of office report progress")}
 """)
 
 PAGES["parent-home.html"] = dict(
@@ -458,7 +466,7 @@ PAGES["parent-home.html"] = dict(
 <h2>See next lessons</h2>
 {steps([
   "Open the portal as a parent (choose <strong>Parent</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>). Home opens on its own.",
-  "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across the tabs.",
+  "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across sections.",
 ])}
 {shot("parent-home.png", "The parent home page with next lessons and child chips")}
 <h2>Report an absence</h2>
@@ -508,11 +516,12 @@ PAGES["parent-reports.html"] = dict(
 <h1>Reports</h1>
 <p class="lede">Reports collects every report the school has published for your children, year by year.</p>
 {steps([
-  "Choose <strong>Reports</strong> in the menu.",
+  "Choose <strong>Reports</strong> when it appears for your family (under <strong>Menu</strong> on a phone). It is available only if there is a report you can read.",
   "Reports are grouped by year. Each one names the child, the class and the teacher.",
   "Use the child chips to read one child's reports at a time.",
 ])}
-{shot("parent-reports.png", "The parent reports page grouped by year")}
+<p class="tip">This older screenshot shows an example family with reports. The family that opens by default in the tour has none, so Reports does not appear.</p>
+{shot("parent-reports.png", "An earlier example of parent reports grouped by year")}
 """)
 
 PAGES["parent-messages.html"] = dict(
