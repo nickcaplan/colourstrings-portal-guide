@@ -182,7 +182,7 @@ PAGES["index.html"] = dict(
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
 <h2>Try the portal</h2>
-<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: look around as a teacher, the office or a parent, all with made-up sample data.</p>
+<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance or Parent. All four use fictional data.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -200,10 +200,11 @@ PAGES["getting-started.html"] = dict(
 <p class="lede">Today the portal is a preview you can explore without signing in. When the school goes live, everyone will sign in with their own account.</p>
 <h2>Explore the portal</h2>
 {steps([
-  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong> or <strong>Parent</strong>.",
+  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong> or <strong>Parent</strong>.",
   "Tap around freely: every name, lesson and message is made up for illustration.",
   "To look around as someone else, open the account menu (your name, top right) and choose <strong>Choose a role</strong> to come back to the chooser.",
 ])}
+{shot("role-chooser.png", "The no-login chooser with four icon-labelled buttons: Teacher, Office, Finance and Parent")}
 <h2>Find a section on a phone</h2>
 {steps([
   "Choose <strong>Menu</strong> at the top left of the portal. One list shows all the sections available to your role and marks the one you are on.",

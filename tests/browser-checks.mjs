@@ -183,6 +183,13 @@ try {
   check("theme switch picks the dark phone capture", await activeImage(figure.locator('.shot-mobile'), 'mobile-dark'));
   await figure.locator('[data-shot-view="desktop"]').tap();
   check("theme switch picks the dark desktop capture", await activeImage(figure.locator('.shot-desktop'), 'desktop-dark'));
+  await page.goto(new URL('getting-started.html', baseURL).href);
+  const chooser = page.locator('.guide-shot').filter({ has: page.getByAltText(/no-login chooser/) });
+  check("Getting started shows the chooser and separate account-menu figure", await chooser.count() === 1 && await page.locator('.guide-shot').filter({ has: page.getByAltText(/account menu showing/) }).count() === 1);
+  check("chooser guide lists all four roles", (await page.locator('main .steps').first().innerText()).includes('Teacher, Office, Finance or Parent'));
+  check("chooser mobile image decodes", await activeImage(chooser.locator('.shot-mobile'), 'mobile-dark'));
+  await chooser.locator('[data-shot-view="desktop"]').tap();
+  check("chooser desktop image decodes", await activeImage(chooser.locator('.shot-desktop'), 'desktop-dark'));
   await ctx.close();
 
   // --- 3. Dark default follows the device (fresh profile, no stored choice)
