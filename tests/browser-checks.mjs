@@ -146,11 +146,23 @@ try {
   await page.waitForTimeout(400);
   check("tapping a suggestion navigates", /office-rooms|teacher-timetable|parent-timetable/.test(page.url()), page.url());
 
-  // --- 3c. Portal links are present and point at the hosted portal
-  const pLinks = await page.$$eval('footer a[href*="colourstrings-portal.pages.dev"]', as => as.map(a => a.getAttribute("href")));
-  check("footer links to the no-login explore page",
-    pLinks.includes("https://staging.colourstrings-portal.pages.dev/explore/"),
-    pLinks.join(", "));
+  // --- 3c. Guide readers must follow the same public build these steps describe.
+  const publicChooser = "https://colourstrings-portal.pages.dev/explore/";
+  const publicFinance = `${publicChooser}finance/`;
+  const portalPages = ["index.html", "getting-started.html", "teacher-register.html", "office-dashboard.html", "parent-home.html", "teacher-invoices.html", "parent-invoices.html", "office-finance.html"];
+  const linkProbe = await ctx.newPage();
+  for (const file of portalPages) {
+    await linkProbe.goto(new URL(file, baseURL).href);
+    const { footer, body } = await linkProbe.$$eval('main a[href*="colourstrings-portal.pages.dev"]', links => ({
+      footer: links.filter(a => a.closest('footer')).map(a => a.href),
+      body: links.filter(a => !a.closest('footer')).map(a => a.href),
+    }));
+    const expected = file === "office-finance.html" ? publicFinance : publicChooser;
+    check(`${file} uses the canonical public demo`,
+      footer.length === 1 && footer[0] === publicChooser && body.length > 0 && body.every(u => u === expected),
+      [...footer, ...body].join(", "));
+  }
+  await linkProbe.close();
 
   await page.reload({ waitUntil: "load" });
   const brandIs = (view, mode) => view.locator(`.brand-${mode}`).evaluate((el, mode) => el.complete && el.naturalWidth > 0 && el.getBoundingClientRect().width > 0 && el.parentElement.querySelector(`.brand-${mode === "dark" ? "light" : "dark"}`).getBoundingClientRect().width === 0, mode);

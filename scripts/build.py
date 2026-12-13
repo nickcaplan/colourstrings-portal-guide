@@ -123,7 +123,7 @@ try {{
   </nav>
   <main>
 {body}
-    <footer class="page-footer">{version}<br>Portal: <a href="https://staging.colourstrings-portal.pages.dev/explore/">explore without signing in</a></footer>
+    <footer class="page-footer">{version}<br>Portal: <a href="https://colourstrings-portal.pages.dev/explore/">explore without signing in</a></footer>
   </main>
 </div>
 <script src="assets/search-index.js?v={stamp}"></script>
@@ -182,7 +182,7 @@ PAGES["index.html"] = dict(
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
 <h2>Try the portal</h2>
-<p>You can <a href="https://staging.colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: look around as a teacher, the office or a parent, all with made-up sample data.</p>
+<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: look around as a teacher, the office or a parent, all with made-up sample data.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -200,7 +200,7 @@ PAGES["getting-started.html"] = dict(
 <p class="lede">Today the portal is a preview you can explore without signing in. When the school goes live, everyone will sign in with their own account.</p>
 <h2>Explore the portal</h2>
 {steps([
-  "Open the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong> or <strong>Parent</strong>.",
+  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong> or <strong>Parent</strong>.",
   "Tap around freely: every name, lesson and message is made up for illustration.",
   "To look around as someone else, open the account menu (your name, top right) and choose <strong>Choose a role</strong> to come back to the chooser.",
 ])}
@@ -238,7 +238,7 @@ PAGES["teacher-register.html"] = dict(
 <p class="lede">Your register lists every lesson you teach that day, in time order. Mark each pupil as you go, or all at once.</p>
 <h2>Open the register</h2>
 {steps([
-  "Open the portal as a teacher (choose <strong>Teacher</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>) and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
+  "Open the portal as a teacher (choose <strong>Teacher</strong> on the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a>) and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
   "Use the date chips at the top to move between days. <strong>Earlier</strong> shows days you still need to finish; future days are marked <strong>Future</strong>.",
 ])}
 {shot("teacher-register.png", "A teacher's register for Saturday 12th December, with a row per lesson")}
@@ -346,7 +346,7 @@ PAGES["office-dashboard.html"] = dict(
 <h1>The office dashboard</h1>
 <p class="lede">The office home page answers &ldquo;what needs my attention today?&rdquo; at a glance.</p>
 {steps([
-  "Open the portal as the office (choose <strong>Office</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>). The dashboard opens straight away.",
+  "Open the portal as the office (choose <strong>Office</strong> on the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a>). The dashboard opens straight away.",
   "The four cards at the top count today's registers done, absences reported by parents, cancelled dates and emails logged.",
   "Below, <strong>Registers still to finish</strong> lists each teacher and how far they have got. Choose <strong>Open registers</strong> to jump to the registers overview.",
 ])}
@@ -465,7 +465,7 @@ PAGES["parent-home.html"] = dict(
 <p class="lede">Home shows your children's next lessons and is the quickest place to tell the school someone will be away.</p>
 <h2>See next lessons</h2>
 {steps([
-  "Open the portal as a parent (choose <strong>Parent</strong> on the <a href='https://staging.colourstrings-portal.pages.dev/explore/'>explore page</a>). Home opens on its own.",
+  "Open the portal as a parent (choose <strong>Parent</strong> on the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a>). Home opens on its own.",
   "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across sections.",
 ])}
 {shot("parent-home.png", "The parent home page with next lessons and child chips")}
