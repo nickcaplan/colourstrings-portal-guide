@@ -547,17 +547,17 @@ PAGES["parent-messages.html"] = dict(
 
 PAGES["teacher-invoices.html"] = dict(
     title="Submit a staff invoice",
-    desc="Try submitting a fictional staff invoice from Teacher Home.",
+    desc="Try submitting a staff invoice from Teacher Home.",
     body=f"""
 <h1>Submit a staff invoice</h1>
 <p class="lede">Try submitting a sample invoice from Teacher Home. It stays in this browser.</p>
 {steps([
   "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Teacher</strong>.",
   "On <strong>Home</strong>, scroll to <strong>Staff invoice</strong>. Choose a <strong>Pay period</strong>.",
-  "Choose <strong>Submit fictional invoice</strong> and note the reference in the confirmation. There is no file to upload.",
+  "Choose <strong>Submit invoice</strong> and note the reference in the confirmation. There is no file to upload.",
   "To see the same submission in the review queue, go back to the chooser and select <strong>Finance</strong> in the same browser. See <a href='office-finance.html#staff-invoices'>Review staff invoices</a>.",
 ])}
-{shot("teacher-staff-invoice.png", "Staff invoice on Teacher Home with a pay-period choice and the fictional submission button")}
+{shot("teacher-staff-invoice.png", "Staff invoice on Teacher Home with a pay-period choice and the Submit invoice button")}
 """)
 
 PAGES["office-finance.html"] = dict(
@@ -569,7 +569,7 @@ PAGES["office-finance.html"] = dict(
 <h2 id="staff-invoices">Review staff invoices</h2>
 {steps([
   "Open <strong>Staff invoices</strong> (under the <strong>menu button</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
-  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Fictional invoice. Do not pay.</strong>",
+  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Not a payment request. Do not pay.</strong>",
   "Choose <strong>Start review</strong>, then <strong>Mark reviewed</strong>. The status and sample PDF are still available after reloading in the same browser.",
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
