@@ -568,15 +568,15 @@ PAGES["office-finance.html"] = dict(
 <p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public demo</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
 <h2 id="staff-invoices">Review staff invoices</h2>
 {steps([
-  "Open <strong>Staff invoices</strong> (under <strong>Finance section</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
+  "Open <strong>Staff invoices</strong> (under <strong>Finance navigation</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
   "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Fictional invoice. Do not pay.</strong>",
   "Choose <strong>Start review</strong>, then <strong>Mark reviewed</strong>. The status and sample PDF are still available after reloading in the same browser.",
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
-<p>Finance selectors open a list inside the portal. Choose an option to apply it. To keep the current choice, use <strong>Close</strong> or press <kbd>Escape</kbd>.</p>
+<p>On a phone, <strong>Finance navigation</strong> opens the Finance sections in a drawer on the left. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
-<p>Open <strong>Payment exceptions</strong> (under <strong>Finance section</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
+<p>Open <strong>Payment exceptions</strong> (under <strong>Finance navigation</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2>Check instalments and prepare a reminder</h2>
 {steps([
