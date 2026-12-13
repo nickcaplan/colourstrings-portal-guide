@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples are fictional."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples are fictional."
 
 NAV = [
     ("Start here", [
@@ -575,6 +575,9 @@ PAGES["office-finance.html"] = dict(
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
 <p>Finance selectors open a list inside the portal. Choose an option to apply it. To keep the current choice, use <strong>Close</strong> or press <kbd>Escape</kbd>.</p>
+<h2 id="payment-exceptions">Filter payment exceptions</h2>
+<p>Open <strong>Payment exceptions</strong> (under <strong>Finance section</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
+{shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2>Check instalments and prepare a reminder</h2>
 {steps([
   "Open <strong>Family balances</strong> and find a sample invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
