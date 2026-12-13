@@ -38,7 +38,7 @@ When a portal release changes one of these screens, update its guide page and re
 | Onboarding and invites (unavailable in tour; legacy `/staff/onboarding`, `/staff/invites`) | office-onboarding.html | 11 Dec 2026 |
 | Rooms (`/staff/rooms`) | office-rooms.html | 11 Dec 2026 |
 | Report progress in Office Notes (`/staff/reports` legacy route) | office-reports.html | 11 Dec 2026 |
-| Finance review and reminders (`/explore/finance/`) | office-finance.html | 13 Dec 2026 |
+| Finance review, payment exceptions and reminders (`/explore/finance/`) | office-finance.html | 13 Dec 2026 |
 
 ## Parents app
 
