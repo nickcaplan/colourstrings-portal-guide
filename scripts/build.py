@@ -564,7 +564,7 @@ PAGES["office-finance.html"] = dict(
     desc="Review sample staff invoices, see instalments and simulate a reminder in the Finance preview.",
     body=f"""
 <h1>Finance: invoices and reminders</h1>
-<p class="lede">Use the <a href="https://colourstrings-portal.pages.dev/explore/finance/">Finance preview</a> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
+<p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public demo</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
 <h2 id="staff-invoices">Review staff invoices</h2>
 {steps([
   "Open <strong>Staff invoices</strong> (under <strong>Finance section</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",

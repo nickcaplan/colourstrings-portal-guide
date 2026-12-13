@@ -148,7 +148,6 @@ try {
 
   // --- 3c. Guide readers must follow the same public build these steps describe.
   const publicChooser = "https://colourstrings-portal.pages.dev/explore/";
-  const publicFinance = `${publicChooser}finance/`;
   const portalPages = ["index.html", "getting-started.html", "teacher-register.html", "office-dashboard.html", "parent-home.html", "teacher-invoices.html", "parent-invoices.html", "office-finance.html"];
   const linkProbe = await ctx.newPage();
   for (const file of portalPages) {
@@ -157,9 +156,8 @@ try {
       footer: links.filter(a => a.closest('footer')).map(a => a.href),
       body: links.filter(a => !a.closest('footer')).map(a => a.href),
     }));
-    const expected = file === "office-finance.html" ? publicFinance : publicChooser;
     check(`${file} uses the canonical public demo`,
-      footer.length === 1 && footer[0] === publicChooser && body.length > 0 && body.every(u => u === expected),
+      footer.length === 1 && footer[0] === publicChooser && body.length > 0 && body.every(u => u === publicChooser),
       [...footer, ...body].join(", "));
   }
   await linkProbe.close();
