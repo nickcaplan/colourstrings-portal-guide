@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples are fictional."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples use invented records."
 
 NAV = [
     ("Start here", [
@@ -52,7 +52,7 @@ KEYWORDS = {
     "teacher-notes.html": "note email parents practise practice visible",
     "teacher-timetable.html": "week classes room dates term",
     "teacher-reports.html": "end of year write reports progress",
-    "teacher-invoices.html": "invoice staff pay period submit fictional PDF",
+    "teacher-invoices.html": "invoice staff pay period submit invoice PDF",
     "teacher-messages.html": "send message class group families recipients",
     "office-dashboard.html": "home today attention registers absences",
     "office-registers.html": "live registers edit past fix incomplete",
@@ -182,7 +182,7 @@ PAGES["index.html"] = dict(
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
 <h2>Try the portal</h2>
-<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance or Parent. All four use fictional data.</p>
+<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance or Parent. All four use invented records.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -565,7 +565,7 @@ PAGES["office-finance.html"] = dict(
     desc="Review sample staff invoices, see instalments and simulate a reminder in the Finance preview.",
     body=f"""
 <h1>Finance: invoices and reminders</h1>
-<p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public demo</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
+<p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public portal</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
 <h2 id="staff-invoices">Review staff invoices</h2>
 {steps([
   "Open <strong>Staff invoices</strong> (under the <strong>menu button</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
@@ -582,7 +582,7 @@ PAGES["office-finance.html"] = dict(
 {steps([
   "Open <strong>Family balances</strong> and find a sample invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
   "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which example payments have been matched.",
-  "Choose <strong>Prepare reminder</strong>, choose a fictional contact, write the draft and optionally attach the sample invoice.",
+  "Choose <strong>Prepare reminder</strong>, choose a sample contact, write the draft and optionally attach the sample invoice.",
   "Choose <strong>Simulate reminder</strong> to record the draft in this browser. No email is sent.",
 ])}
 """)
@@ -592,7 +592,7 @@ PAGES["parent-invoices.html"] = dict(
     desc="Read sample invoices and try saving a question for Finance.",
     body=f"""
 <h1>View invoices</h1>
-<p class="lede">The Parent preview shows fictional invoices and their payment status. No payment can be taken.</p>
+<p class="lede">The Parent preview shows sample invoices and their payment status. No payment can be taken.</p>
 {steps([
   "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Parent</strong>, then <strong>Invoices</strong>.",
   "Choose an invoice to see what is due now or whether it is paid. On a phone, open <strong>Details</strong> to see the breakdown.",
