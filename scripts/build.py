@@ -564,6 +564,7 @@ PAGES["office-finance.html"] = dict(
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
+<p>Finance selectors open a list inside the portal. Choose an option to apply it. To keep the current choice, use <strong>Close</strong> or press <kbd>Escape</kbd>.</p>
 <h2>Check instalments and prepare a reminder</h2>
 {steps([
   "Open <strong>Family balances</strong> and find a sample invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
