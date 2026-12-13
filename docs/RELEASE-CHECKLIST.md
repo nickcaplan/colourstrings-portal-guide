@@ -1,6 +1,6 @@
 # Paired release checklist — portal change → guide update
 
-Run this whenever a portal release changes a screen the guide covers, or adds a screen.
+Run this whenever a user-facing change alters a screen, a label or a task. Prepare the guide update for the same release and have both changes ready for review before publishing either one. If they cannot go out together, stop and flag the gap before publishing the portal change.
 
 1. **Walk the changed screen** on the deployed portal build (desktop and phone widths). Note exactly what changed: labels, steps, buttons, routes.
 2. **Update the guide page** in `scripts/build.py`:
@@ -12,6 +12,7 @@ Run this whenever a portal release changes a screen the guide covers, or adds a 
 5. **Bump `VERSION`** in `scripts/build.py` to the portal build you verified against.
 6. **Regenerate and check**: `python3 scripts/build.py && npm test`.
 7. **Look at the pages** at desktop and phone widths before pushing.
-8. **Push to `main`**, then verify the live guide site shows the change.
+8. **Get the guide PR reviewed and approved** under the normal merge rules. Pair the guide publication with the portal release.
+9. **Check both public sites after release**: replay the changed task from the guide link and record the verified portal revision and guide PR together. Do not report the release complete before both match.
 
-The guide and portal version lines should never disagree by more than one portal release. If the guide falls behind, say so on the guide home page status note until it catches up.
+Keep the guide and portal on the same user-facing release. If the guide falls behind, say so on the guide home page status note until it catches up.

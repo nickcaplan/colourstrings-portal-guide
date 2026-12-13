@@ -3,7 +3,7 @@
 The user guide for the Colourstrings Music School staff and parent portal, published as its own site:
 
 - Guide: https://nickcaplan.github.io/colourstrings-portal-guide/
-- Portal it documents (test build, demo data): https://colourstrings-portal.pages.dev/staff/ and https://colourstrings-portal.pages.dev/parents/
+- Portal it documents (no-login demo with fictional data): https://colourstrings-portal.pages.dev/explore/
 
 Static HTML/CSS/JS, no build step needed for hosting. GitHub Pages serves the repo root from `main`.
 
