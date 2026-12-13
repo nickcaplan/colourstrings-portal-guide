@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Screenshots may show an earlier version. All examples are fictional."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples are fictional."
 
 NAV = [
     ("Start here", [
@@ -21,6 +21,7 @@ NAV = [
         ("teacher-timetable.html", "Your timetable"),
         ("teacher-reports.html", "End-of-year reports"),
         ("teacher-messages.html", "Messages"),
+        ("teacher-invoices.html", "Submit a staff invoice"),
     ]),
     ("For the office", [
         ("office-dashboard.html", "The office dashboard"),
@@ -30,11 +31,13 @@ NAV = [
         ("office-rooms.html", "Rooms"),
         ("office-activity.html", "Activity log"),
         ("office-reports.html", "Reports progress"),
+        ("office-finance.html", "Finance: invoices and reminders"),
     ]),
     ("For parents", [
         ("parent-home.html", "Home and reporting an absence"),
         ("parent-timetable.html", "Timetable"),
         ("parent-register.html", "Attendance"),
+        ("parent-invoices.html", "View invoices"),
         ("parent-reports.html", "Reports"),
         ("parent-messages.html", "Messages"),
     ]),
@@ -49,6 +52,7 @@ KEYWORDS = {
     "teacher-notes.html": "note email parents practise practice visible",
     "teacher-timetable.html": "week classes room dates term",
     "teacher-reports.html": "end of year write reports progress",
+    "teacher-invoices.html": "invoice staff pay period submit fictional PDF",
     "teacher-messages.html": "send message class group families recipients",
     "office-dashboard.html": "home today attention registers absences",
     "office-registers.html": "live registers edit past fix incomplete",
@@ -63,6 +67,7 @@ KEYWORDS = {
     "parent-register.html": "attendance late absent term percentage",
     "parent-reports.html": "end of year reports read teacher",
     "parent-messages.html": "message teacher reply conversation",
+    "parent-invoices.html": "invoice parent payment paid due breakdown ask finance",
 }
 
 def search_index():
@@ -530,6 +535,58 @@ PAGES["parent-messages.html"] = dict(
 {warn("Messages stay inside the portal for now; no email is sent yet.")}
 """)
 
+PAGES["teacher-invoices.html"] = dict(
+    title="Submit a staff invoice",
+    desc="Try submitting a fictional staff invoice from Teacher Home.",
+    body=f"""
+<h1>Submit a staff invoice</h1>
+<p class="lede">Try submitting a sample invoice from Teacher Home. It stays in this browser.</p>
+{steps([
+  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Teacher</strong>.",
+  "On <strong>Home</strong>, scroll to <strong>Staff invoice</strong>. Choose a <strong>Pay period</strong>.",
+  "Choose <strong>Submit fictional invoice</strong> and note the reference in the confirmation. There is no file to upload.",
+  "To see the same submission in the review queue, go back to the chooser and select <strong>Finance</strong> in the same browser. See <a href='office-finance.html#staff-invoices'>Review staff invoices</a>.",
+])}
+{shot("teacher-staff-invoice.png", "Staff invoice on Teacher Home with a pay-period choice and the fictional submission button")}
+""")
+
+PAGES["office-finance.html"] = dict(
+    title="Finance: invoices and reminders",
+    desc="Review sample staff invoices, see instalments and simulate a reminder in the Finance preview.",
+    body=f"""
+<h1>Finance: invoices and reminders</h1>
+<p class="lede">Use the <a href="https://colourstrings-portal.pages.dev/explore/finance/">Finance preview</a> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
+<h2 id="staff-invoices">Review staff invoices</h2>
+{steps([
+  "Open <strong>Staff invoices</strong> (under <strong>Finance section</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
+  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Fictional invoice. Do not pay.</strong>",
+  "Choose <strong>Start review</strong>, then <strong>Mark reviewed</strong>. The status and sample PDF are still available after reloading in the same browser.",
+])}
+{shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
+{tip("Marking an invoice reviewed does not approve or make a payment.")}
+<h2>Check instalments and prepare a reminder</h2>
+{steps([
+  "Open <strong>Family balances</strong> and find a sample invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
+  "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which example payments have been matched.",
+  "Choose <strong>Prepare reminder</strong>, choose a fictional contact, write the draft and optionally attach the sample invoice.",
+  "Choose <strong>Simulate reminder</strong> to record the draft in this browser. No email is sent.",
+])}
+""")
+
+PAGES["parent-invoices.html"] = dict(
+    title="View invoices",
+    desc="Read sample invoices and try saving a question for Finance.",
+    body=f"""
+<h1>View invoices</h1>
+<p class="lede">The Parent preview shows fictional invoices and their payment status. No payment can be taken.</p>
+{steps([
+  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Parent</strong>, then <strong>Invoices</strong>.",
+  "Choose an invoice to see what is due now or whether it is paid. On a phone, open <strong>Details</strong> to see the breakdown.",
+  "Choose <strong>Ask Finance</strong> to try writing a question about the invoice. <strong>Save message locally</strong> keeps it in this browser and does not notify Finance.",
+])}
+{shot("parent-billing.png", "A sample Parent invoice showing the amount due, Details and Ask Finance")}
+""")
+
 PAGES["not-yet-live.html"] = dict(
     title="Not live yet",
     desc="What the portal does not do yet, so you are not looking for buttons that are not there.",
@@ -539,7 +596,7 @@ PAGES["not-yet-live.html"] = dict(
 <ul>
   <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
   <li><strong>Real accounts and data.</strong> Everyone and everything you see in the hosted portal today is invented sample data. Real pupils, real sign-ins and imports come later.</li>
-  <li><strong>Real billing and payments.</strong> Parents can see sample invoices and payment status. The office can explore sample balances and finance reports. No real invoices are issued and no payments are taken in the prototype.</li>
+  <li><strong>Real billing and payments.</strong> Parents can <a href="parent-invoices.html">see sample invoices and payment status</a>. The office can explore <a href="office-finance.html">sample balances, invoice review and reminders</a>. No real invoices are issued and no payments are taken in the prototype.</li>
   <li><strong>Teacher-to-teacher messages.</strong> Teachers cannot message one another in the hosted prototype yet.</li>
   <li><strong>Person pages.</strong> Tapping a pupil or teacher name to open their own page is being built.</li>
 </ul>

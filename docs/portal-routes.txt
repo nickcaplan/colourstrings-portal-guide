@@ -23,3 +23,6 @@
 /staff/pupils/<id>
 /staff/teachers/<id>
 /parents/teachers/<id>
+/explore/staff/
+/explore/finance/
+/explore/parents/invoices

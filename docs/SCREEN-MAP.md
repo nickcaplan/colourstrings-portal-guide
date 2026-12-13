@@ -25,6 +25,7 @@ When a portal release changes one of these screens, update its guide page and re
 | Timetable (`/staff/timetable`) | teacher-timetable.html | 11 Dec 2026 |
 | Reports (`/staff/reports`) | teacher-reports.html | 11 Dec 2026 |
 | Messages + New message + recipient picker (`/staff/messages`) | teacher-messages.html | 11 Dec 2026 |
+| Teacher Home staff invoice (`/explore/staff/`) | teacher-invoices.html | 13 Dec 2026 |
 
 ## Staff — office view
 
@@ -37,6 +38,7 @@ When a portal release changes one of these screens, update its guide page and re
 | Onboarding and invites (`/staff/onboarding`, `/staff/invites`) | office-onboarding.html | 11 Dec 2026 |
 | Rooms (`/staff/rooms`) | office-rooms.html | 11 Dec 2026 |
 | Reports progress (`/staff/reports`) | office-reports.html | 11 Dec 2026 |
+| Finance review and reminders (`/explore/finance/`) | office-finance.html | 13 Dec 2026 |
 
 ## Parents app
 
@@ -46,12 +48,13 @@ When a portal release changes one of these screens, update its guide page and re
 | Report an absence dialog | parent-home.html | 11 Dec 2026 |
 | Timetable (`/parents/timetable`) | parent-timetable.html | 11 Dec 2026 |
 | Register / attendance (`/parents/register`) | parent-register.html | 11 Dec 2026 |
+| Sample invoices (`/explore/parents/invoices`) | parent-invoices.html | 13 Dec 2026 |
 | Reports (`/parents/reports`) | parent-reports.html | 11 Dec 2026 |
 | Messages + New message (`/parents/messages`) | parent-messages.html | 11 Dec 2026 |
 
 ## Known not live (documented on not-yet-live.html)
 
-Real email sending; real accounts and data; invoices/finance; in-app guided tour; staff-to-staff messaging.
+Real email sending; real accounts and data; real billing and payments; teacher-to-teacher messaging.
 
 ## In preview, not on the hosted test build (builder branch portal-feedback-all, local commits through 03e99ee, 11 Dec 2026)
 
