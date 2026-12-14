@@ -211,7 +211,7 @@ PAGES["getting-started.html"] = dict(
   "Choose a section. The list closes and the page opens at full width.",
   "To close the list without changing sections, choose <strong>Close</strong> or press <kbd>Escape</kbd>.",
 ])}
-<p>On a computer, use the tabs across the top. In the separate Finance view, use the <strong>Menu</strong> button at the top left to open the Finance sections.</p>
+<p>On a computer, choose from the tabs across the top, including in the separate Finance view.</p>
 {shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
