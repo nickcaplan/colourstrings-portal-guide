@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples are fictional."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples use invented records."
 
 NAV = [
     ("Start here", [
@@ -52,7 +52,7 @@ KEYWORDS = {
     "teacher-notes.html": "note email parents practise practice visible",
     "teacher-timetable.html": "week classes room dates term",
     "teacher-reports.html": "end of year write reports progress",
-    "teacher-invoices.html": "invoice staff pay period submit fictional PDF",
+    "teacher-invoices.html": "invoice staff pay period submit invoice PDF",
     "teacher-messages.html": "send message class group families recipients",
     "office-dashboard.html": "home today attention registers absences",
     "office-registers.html": "live registers edit past fix incomplete",
@@ -182,7 +182,7 @@ PAGES["index.html"] = dict(
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
 <h2>Try the portal</h2>
-<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance or Parent. All four use fictional data.</p>
+<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance or Parent. All four use invented records.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -202,25 +202,24 @@ PAGES["getting-started.html"] = dict(
 {steps([
   "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong> or <strong>Parent</strong>.",
   "Tap around freely: every name, lesson and message is made up for illustration.",
-  "To look around as someone else, open the account menu (your name, top right) and choose <strong>Choose a role</strong> to come back to the chooser.",
+  "To look around as someone else, open the account menu at the top right and choose <strong>Switch view</strong>, then choose a role.",
 ])}
 {shot("role-chooser.png", "The no-login chooser with four icon-labelled buttons: Teacher, Office, Finance and Parent")}
 <h2>Find a section on a phone</h2>
 {steps([
-  "Choose <strong>Menu</strong> at the top left of the portal. One list shows all the sections available to your role and marks the one you are on.",
+  "Choose the <strong>Menu</strong> button (three lines) in the top controls. A navy drawer shows all the sections available to your role and marks the one you are on.",
   "Choose a section. The list closes and the page opens at full width.",
   "To close the list without changing sections, choose <strong>Close</strong> or press <kbd>Escape</kbd>.",
 ])}
-<p>On a computer, use the tabs across the top as before. The separate Finance view still uses <strong>Finance section</strong> on a phone.</p>
+<p>On a computer, use the tabs across the top. In Finance, the <strong>Menu</strong> button in the top controls opens the Finance sections.</p>
+{shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
-{shot("account-menu.png", "The account menu showing Switch person, the view choices, Take a tour, User guide and Choose a role")}
+{shot("account-menu.png", "The Teacher account menu showing Switch view, Take a tour and User guide")}
 <ul>
-  <li><strong>Switch person</strong> &mdash; in the staff and office previews, jump between the sample people.</li>
-  <li><strong>Staff / Parents / Office</strong> &mdash; under <strong>View</strong>, jump between the three previews.</li>
+  <li><strong>Switch view</strong>: choose Teacher, Office, Finance or Parent. In the Teacher view, you can also choose another teacher.</li>
   <li><strong>Take a tour</strong> &mdash; a quick guided look at the controls. Nothing you press changes a record.</li>
   <li><strong>User guide</strong> &mdash; opens this guide.</li>
-  <li><strong>Choose a role</strong> &mdash; back to the chooser, to look around as someone else.</li>
 </ul>
 <h2>Dark mode and notifications</h2>
 <ul>
@@ -517,7 +516,7 @@ PAGES["parent-reports.html"] = dict(
 <h1>Reports</h1>
 <p class="lede">Reports collects every report the school has published for your children, year by year.</p>
 {steps([
-  "Choose <strong>Reports</strong> when it appears for your family (under <strong>Menu</strong> on a phone). It is available only if there is a report you can read.",
+  "Choose <strong>Reports</strong> when it appears for your family (under the <strong>menu button</strong> on a phone). It is available only if there is a report you can read.",
   "Reports are grouped by year. Each one names the child, the class and the teacher.",
   "Use the child chips to read one child's reports at a time.",
 ])}
@@ -547,17 +546,17 @@ PAGES["parent-messages.html"] = dict(
 
 PAGES["teacher-invoices.html"] = dict(
     title="Submit a staff invoice",
-    desc="Try submitting a fictional staff invoice from Teacher Home.",
+    desc="Try submitting a staff invoice from Teacher Home.",
     body=f"""
 <h1>Submit a staff invoice</h1>
 <p class="lede">Try submitting a sample invoice from Teacher Home. It stays in this browser.</p>
 {steps([
   "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Teacher</strong>.",
   "On <strong>Home</strong>, scroll to <strong>Staff invoice</strong>. Choose a <strong>Pay period</strong>.",
-  "Choose <strong>Submit fictional invoice</strong> and note the reference in the confirmation. There is no file to upload.",
+  "Choose <strong>Submit invoice</strong> and note the reference in the confirmation. There is no file to upload.",
   "To see the same submission in the review queue, go back to the chooser and select <strong>Finance</strong> in the same browser. See <a href='office-finance.html#staff-invoices'>Review staff invoices</a>.",
 ])}
-{shot("teacher-staff-invoice.png", "Staff invoice on Teacher Home with a pay-period choice and the fictional submission button")}
+{shot("teacher-staff-invoice.png", "Staff invoice on Teacher Home with a pay-period choice and the Submit invoice button")}
 """)
 
 PAGES["office-finance.html"] = dict(
@@ -565,24 +564,25 @@ PAGES["office-finance.html"] = dict(
     desc="Review sample staff invoices, see instalments and simulate a reminder in the Finance preview.",
     body=f"""
 <h1>Finance: invoices and reminders</h1>
-<p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public demo</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
+<p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public portal</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
 <h2 id="staff-invoices">Review staff invoices</h2>
 {steps([
-  "Open <strong>Staff invoices</strong> (under <strong>Finance navigation</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
-  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Fictional invoice. Do not pay.</strong>",
+  "Open <strong>Staff invoices</strong> (under the <strong>menu button</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
+  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Not a payment request. Do not pay.</strong>",
   "Choose <strong>Start review</strong>, then <strong>Mark reviewed</strong>. The status and sample PDF are still available after reloading in the same browser.",
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
-<p>On a phone, <strong>Finance navigation</strong> opens the Finance sections in a drawer on the left. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
+<p>On a phone, the <strong>Menu</strong> button (three lines) in the top controls opens the Finance sections in a drawer on the left. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
+{shot("finance-menu.png", "Finance section navigation: a drawer on a phone and tabs on a computer")}
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
-<p>Open <strong>Payment exceptions</strong> (under <strong>Finance navigation</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
+<p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2>Check instalments and prepare a reminder</h2>
 {steps([
   "Open <strong>Family balances</strong> and find a sample invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
   "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which example payments have been matched.",
-  "Choose <strong>Prepare reminder</strong>, choose a fictional contact, write the draft and optionally attach the sample invoice.",
+  "Choose <strong>Prepare reminder</strong>, choose a sample contact, write the draft and optionally attach the sample invoice.",
   "Choose <strong>Simulate reminder</strong> to record the draft in this browser. No email is sent.",
 ])}
 """)
@@ -592,7 +592,7 @@ PAGES["parent-invoices.html"] = dict(
     desc="Read sample invoices and try saving a question for Finance.",
     body=f"""
 <h1>View invoices</h1>
-<p class="lede">The Parent preview shows fictional invoices and their payment status. No payment can be taken.</p>
+<p class="lede">The Parent preview shows sample invoices and their payment status. No payment can be taken.</p>
 {steps([
   "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Parent</strong>, then <strong>Invoices</strong>.",
   "Choose an invoice to see what is due now or whether it is paid. On a phone, open <strong>Details</strong> to see the breakdown.",
