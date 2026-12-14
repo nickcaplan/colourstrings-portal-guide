@@ -9,6 +9,7 @@ When a portal release changes one of these screens, update its guide page and re
 | --- | --- | --- |
 | Role chooser (`/explore/`, no sign-in; Teacher, Office, Finance and Parent) | getting-started.html | 13 Dec 2026 |
 | Account menu: Switch person, View, Take a tour, User guide, Choose a role | getting-started.html | 12 Dec 2026 |
+| Portal search (Teacher, Office and Parent): suggested pages in the desktop modal; inline on phones | getting-started.html | 14 Dec 2026 |
 | Dark mode toggle, notifications bell | getting-started.html | 11 Dec 2026 |
 | Profile (`/staff/profile`, `/parents/profile`) — not reachable in the no-login preview | not covered for now | 11 Dec 2026 |
 
