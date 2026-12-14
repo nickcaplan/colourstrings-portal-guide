@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Screenshots may show an earlier version. All examples use invented records."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Screenshots may show an earlier version. All examples use invented records."
 
 NAV = [
     ("Start here", [
@@ -213,6 +213,9 @@ PAGES["getting-started.html"] = dict(
 ])}
 <p>On a computer, choose from the tabs across the top, including in the separate Finance view.</p>
 {shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
+<h2>Search the Portal</h2>
+<p>In the Teacher, Office or Parent view, choose <strong>Search</strong> (the magnifying glass) at the top. On a computer, search opens in a window with suggested pages for your view. Choose a page or start typing to see matching results. On a phone, the search field opens under the header.</p>
+<p>Use the arrow keys and <kbd>Enter</kbd> to choose a result, or press <kbd>Escape</kbd> to close search.</p>
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
 {shot("account-menu.png", "The Teacher account menu showing Switch view, Take a tour and User guide")}
