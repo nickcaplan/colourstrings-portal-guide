@@ -207,11 +207,11 @@ PAGES["getting-started.html"] = dict(
 {shot("role-chooser.png", "The no-login chooser with four icon-labelled buttons: Teacher, Office, Finance and Parent")}
 <h2>Find a section on a phone</h2>
 {steps([
-  "Choose the <strong>Menu</strong> button (three lines) in the top controls. A navy drawer shows all the sections available to your role and marks the one you are on.",
+  "Choose the <strong>Menu</strong> button (three lines) at the top left, before the school logo. A navy drawer shows all the sections available to your role and marks the one you are on.",
   "Choose a section. The list closes and the page opens at full width.",
   "To close the list without changing sections, choose <strong>Close</strong> or press <kbd>Escape</kbd>.",
 ])}
-<p>On a computer, use the tabs across the top. In Finance, the <strong>Menu</strong> button in the top controls opens the Finance sections.</p>
+<p>On a computer, choose from the tabs across the top, including in the separate Finance view.</p>
 {shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
@@ -573,7 +573,7 @@ PAGES["office-finance.html"] = dict(
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
-<p>On a phone, the <strong>Menu</strong> button (three lines) in the top controls opens the Finance sections in a drawer on the left. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
+<p>On a phone, choose the <strong>Menu</strong> button (three lines) at the top left to open the Finance drawer. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
 {shot("finance-menu.png", "Finance section navigation: a drawer on a phone and tabs on a computer")}
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
 <p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
