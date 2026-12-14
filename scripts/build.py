@@ -214,7 +214,7 @@ PAGES["getting-started.html"] = dict(
 <p>On a computer, choose from the tabs across the top, including in the separate Finance view.</p>
 {shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
 <h2>Search the Portal</h2>
-<p>In the Teacher, Office or Parent view, choose <strong>Search</strong> (the magnifying glass) at the top. On a computer, search opens in a window with suggested pages for your view. Choose a page or start typing to see matching results. On a phone, the search field opens under the header.</p>
+<p>In the Teacher, Office or Parent view, choose <strong>Search</strong> (the magnifying glass) at the top. On a computer, search opens in a window with suggested pages for your view. Choose a page or start typing to see matching results. On a phone, Search opens a full-screen panel. Choose one of the suggested pages or tap the field to start typing. Choose <strong>Close</strong> to return to your page.</p>
 <p>Use the arrow keys and <kbd>Enter</kbd> to choose a result, or press <kbd>Escape</kbd> to close search.</p>
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
