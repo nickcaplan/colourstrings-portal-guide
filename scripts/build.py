@@ -202,25 +202,24 @@ PAGES["getting-started.html"] = dict(
 {steps([
   "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong> or <strong>Parent</strong>.",
   "Tap around freely: every name, lesson and message is made up for illustration.",
-  "To look around as someone else, open the account menu (your name, top right) and choose <strong>Choose a role</strong> to come back to the chooser.",
+  "To look around as someone else, open the account menu at the top right and choose <strong>Switch view</strong>, then choose a role.",
 ])}
 {shot("role-chooser.png", "The no-login chooser with four icon-labelled buttons: Teacher, Office, Finance and Parent")}
 <h2>Find a section on a phone</h2>
 {steps([
-  "Choose <strong>Menu</strong> at the top left of the portal. One list shows all the sections available to your role and marks the one you are on.",
+  "Choose the <strong>Menu</strong> button (three lines) in the top controls. A navy drawer shows all the sections available to your role and marks the one you are on.",
   "Choose a section. The list closes and the page opens at full width.",
   "To close the list without changing sections, choose <strong>Close</strong> or press <kbd>Escape</kbd>.",
 ])}
-<p>On a computer, use the tabs across the top as before. The separate Finance view still uses <strong>Finance section</strong> on a phone.</p>
+<p>On a computer, use the tabs across the top. In Finance, the <strong>Menu</strong> button in the top controls opens the Finance sections.</p>
+{shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
-{shot("account-menu.png", "The account menu showing Switch person, the view choices, Take a tour, User guide and Choose a role")}
+{shot("account-menu.png", "The Teacher account menu showing Switch view, Take a tour and User guide")}
 <ul>
-  <li><strong>Switch person</strong> &mdash; in the staff and office previews, jump between the sample people.</li>
-  <li><strong>Staff / Parents / Office</strong> &mdash; under <strong>View</strong>, jump between the three previews.</li>
+  <li><strong>Switch view</strong>: choose Teacher, Office, Finance or Parent. In the Teacher view, you can also choose another teacher.</li>
   <li><strong>Take a tour</strong> &mdash; a quick guided look at the controls. Nothing you press changes a record.</li>
   <li><strong>User guide</strong> &mdash; opens this guide.</li>
-  <li><strong>Choose a role</strong> &mdash; back to the chooser, to look around as someone else.</li>
 </ul>
 <h2>Dark mode and notifications</h2>
 <ul>
@@ -574,7 +573,8 @@ PAGES["office-finance.html"] = dict(
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
-<p>On a phone, the <strong>menu button</strong> (three lines) opens the Finance sections in a drawer on the left. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
+<p>On a phone, the <strong>Menu</strong> button (three lines) in the top controls opens the Finance sections in a drawer on the left. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
+{shot("finance-menu.png", "Finance section navigation: a drawer on a phone and tabs on a computer")}
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
 <p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
