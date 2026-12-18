@@ -22,8 +22,10 @@ Read `README.md` first, then `docs/decisions.md`.
 
 ## Deploy
 
-Push to `main`. GitHub Pages (deploy from branch, repo root) republishes automatically. No build minutes are used.
+Use a reviewed pull request with green checks. GitHub Pages republishes `main` automatically.
 
 ## Guide ↔ portal versions
+
+For every user-facing Portal change, prepare and check the matching guide update in a companion pull request. The app and matching guide always go out together as one release, without a separate approval for the guide while the Portal is pre-launch. Link the pair before release. Hold both if either is not ready. Verify both hosted pages before reporting the release complete. This does not approve a Production Portal release or a PR preview.
 
 `main` always matches the currently hosted portal. When the next portal version is only on a preview build, stage its guide changes on the `next-version` branch (see `docs/RELEASE-CHECKLIST.md`, "Working ahead of a release") and merge only when that portal version ships. The live site must never describe preview-only steps as available.

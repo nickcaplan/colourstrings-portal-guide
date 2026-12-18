@@ -12,7 +12,7 @@ Run this whenever a user-facing change alters a screen, a label or a task. Prepa
 5. **Bump `VERSION`** in `scripts/build.py` to the portal build you verified against.
 6. **Regenerate and check**: `python3 scripts/build.py && npm test`.
 7. **Look at the pages** at desktop and phone widths before pushing.
-8. **Get the guide PR reviewed and approved** under the normal merge rules. Pair the guide publication with the portal release.
+8. **Review and check both PRs**, then publish them as one release. The matching guide does not need separate approval while the Portal is pre-launch. Hold both if either is not ready. This rule does not approve a Production Portal release or a PR preview.
 9. **Check both public sites after release**: replay the changed task from the guide link and record the verified portal revision and guide PR together. Do not report the release complete before both match.
 
 Keep the guide and portal on the same user-facing release. If the guide falls behind, say so on the guide home page status note until it catches up.

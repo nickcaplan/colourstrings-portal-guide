@@ -13,11 +13,11 @@ Static HTML/CSS/JS, no build step needed for hosting. GitHub Pages serves the re
 2. Run `python3 scripts/build.py` to regenerate the HTML files in the repo root.
 3. Screenshots live in `assets/shots/`. Take them from the portal test build only: invented demo data, never real people, and no QA/test wording visible. Downscale to 1200px wide max.
 4. Run `node scripts/check-coverage.mjs` (or `npm test`) before committing.
-5. Commit and push to `main`; Pages republishes in about a minute.
+5. Open a pull request and wait for the normal review and checks. Merge the matching guide update as part of the Portal release; GitHub Pages republishes `main`.
 
 ## Keeping the guide in sync with the portal
 
-The portal changes often; the guide must change with it. See:
+The Portal and its matching guide updates always go out together. See:
 
 - `docs/SCREEN-MAP.md` — which portal screen each guide page covers, and when it was last verified.
 - `docs/RELEASE-CHECKLIST.md` — the paired-release checklist: what to do here when a portal release changes a screen.
