@@ -7,8 +7,8 @@ When a portal release changes one of these screens, update its guide page and re
 
 | Portal screen / route | Guide page | Verified |
 | --- | --- | --- |
-| Role chooser (`/explore/`, no sign-in; Teacher, Office, Finance and Parent) | getting-started.html | 13 Dec 2026 |
-| Account menu: Switch person, View, Take a tour, User guide, Choose a role | getting-started.html | 12 Dec 2026 |
+| Role chooser (`/explore/`, no sign-in; Teacher, Office, Finance, Parent and Admissions) | getting-started.html | 13 Dec 2026 |
+| Account menu: Switch view, Take a tour, User guide; Admissions has a role-only Profile | getting-started.html | 12 Dec 2026 |
 | Portal search (Teacher, Office and Parent): suggested pages in the desktop modal and full-screen phone panel | getting-started.html | 14 Dec 2026 |
 | Dark mode toggle, notifications bell | getting-started.html | 11 Dec 2026 |
 | Profile (`/staff/profile`, `/parents/profile`) — not reachable in the no-login preview | not covered for now | 11 Dec 2026 |
@@ -49,7 +49,7 @@ When a portal release changes one of these screens, update its guide page and re
 | Report an absence dialog | parent-home.html | 11 Dec 2026 |
 | Timetable (`/parents/timetable`) | parent-timetable.html | 11 Dec 2026 |
 | Register / attendance (`/parents/register`) | parent-register.html | 11 Dec 2026 |
-| Sample invoices (`/explore/parents/invoices`) | parent-invoices.html | 13 Dec 2026 |
+| Invoices (`/explore/parents/invoices`) | parent-invoices.html | 13 Dec 2026 |
 | Reports for families with visible reports (`/parents/reports`) | parent-reports.html | 11 Dec 2026 |
 | Messages + New message (`/parents/messages`) | parent-messages.html | 11 Dec 2026 |
 
@@ -64,3 +64,8 @@ Real email sending; real accounts and data; real billing and payments; teacher-t
 | Pupil page (`/staff/pupils/<id>`) | not-yet-live.html | preview only, do not document until deployed and re-verified |
 | Teacher page (`/staff/teachers/<id>`, `/parents/teachers/<id>`) | not-yet-live.html | preview only, do not document until deployed and re-verified |
 | Desktop layout refresh, picker without Done, Reports landing expanded, name-as-heading Home | teacher-register.html, teacher-reports.html, teacher-messages.html (when live) | preview only; re-walk these screens when the preview deploys and update the pages then |
+
+## Copy review
+
+- Welcome, Getting started, Teacher messages/reports/invoices, Office reports/registers, Finance, Parent reports/invoices and Not live yet use plain language about where edits are saved and which services are unavailable. Finance reminder steps are paired with the Portal copy PR; do not publish the guide ahead of that change.
+- The Admissions guide remains in the Portal and is linked from Getting started.
