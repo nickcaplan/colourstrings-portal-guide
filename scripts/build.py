@@ -562,19 +562,20 @@ PAGES["office-finance.html"] = dict(
 <p>On a phone, choose the <strong>Menu</strong> button (three lines) at the top left to open the Finance drawer. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the section list on the left.</p>
 {shot("finance-sections.png", "Finance section navigation: a drawer on a phone and a section list on the left on a computer")}
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
-<p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
+<p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again. On a phone, open a row to see its bank reference and date.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2 id="family-balances">Check instalments and prepare a reminder</h2>
+<p><strong>Due now</strong> is the amount due at the moment. <strong>Outstanding in total</strong> can include later instalments. <strong>Credit balance</strong> is a separate status. On a phone, open <strong>Totals</strong> for the combined amounts for the invoices in the filtered list.</p>
 {steps([
-  "Open <strong>Family balances</strong> and find an invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
+  "Open <strong>Family balances</strong> and find an invoice, such as <strong>EX-104</strong>. On a phone, open the invoice row first. Choose <strong>Open reminder</strong> when it is available.",
   "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which payments have been matched.",
   "Choose <strong>Prepare reminder</strong>, choose a contact, write the draft and optionally attach the invoice.",
   "Choose <strong>Save reminder</strong>. Nothing is sent.",
 ])}
 <h2 id="deposits">Deposits</h2>
-<p>Choose <strong>Deposits</strong> to see the deposit total and what was invoiced, covered by a bursary, held or still outstanding for each pupil. <strong>Deposit transactions</strong> lists the recorded activity. This page is for review only: decisions about held funds or refunds are made outside it.</p>
+<p>Choose <strong>Deposits</strong> to see the deposit total and what was invoiced, covered by a bursary, held or still outstanding for each pupil. On a phone, tap the pupil’s row for the full breakdown. <strong>Deposit transactions</strong> lists the recorded activity. This page is for review only: decisions about held funds or refunds are made outside it.</p>
 <h2 id="extras-invoices">Extras invoices</h2>
-<p>Choose <strong>Extras invoices</strong> to see the family, pupil, item, amount and whether each extra is marked for the next invoice or has already been added. Use <strong>Preview invoice PDF</strong> to inspect an entry’s invoice. You cannot add or change extras from this view.</p>
+<p>Choose <strong>Extras invoices</strong> to see the family, pupil, item, amount and whether each extra is marked for the next invoice or has already been added. On a phone, open the row for the full details. <strong>Extra amount</strong> is the value of the item, not the total of a linked invoice. Use <strong>Preview invoice PDF</strong> to inspect the example. You cannot add or change extras from this view.</p>
 <h2 id="bursary-report">Bursary report</h2>
 <p>Choose <strong>Bursary report</strong> and select a <strong>Year</strong> to see the number of awards, their combined total and the amount and note for each award. This is a review page. Trustees approve awards outside it.</p>
 """)
