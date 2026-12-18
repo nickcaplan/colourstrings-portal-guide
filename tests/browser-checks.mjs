@@ -191,11 +191,13 @@ try {
   await chooser.locator('[data-shot-view="desktop"]').tap();
   check("chooser desktop image decodes", await activeImage(chooser.locator('.shot-desktop'), 'desktop-dark'));
   const guideTruth=[
-    ['parent-messages.html','Save message locally','No recipient is notified.',2],
-    ['parent-home.html','Save absence locally','No notification is sent',1],
+    ['parent-messages.html','Save message','No recipient is notified.',1],
+    ['parent-messages.html','Save reply','No recipient is notified.',1],
+    ['parent-invoices.html','Save message','does not notify Finance',1],
+    ['parent-home.html','Save absence report','No notification is sent',1],
     ['teacher-messages.html','Save message','Nothing is sent.',1],
     ['teacher-notes.html','Save message','Nothing is delivered.',1],
-    ['office-finance.html','Record reminder in this browser','Nothing is sent.',1],
+    ['office-finance.html','Save reminder','Nothing is sent.',1],
   ];
   for(const [file,control,condition,count] of guideTruth){
     await page.goto(new URL(file,baseURL).href);

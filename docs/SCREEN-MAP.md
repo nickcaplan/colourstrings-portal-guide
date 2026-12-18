@@ -35,11 +35,11 @@ When a portal release changes one of these screens, update its guide page and re
 | Office home (`/staff/`) | office-dashboard.html | 11 Dec 2026 |
 | Registers overview (`/staff/registers`) | office-registers.html | 11 Dec 2026 |
 | Activity log (`/staff/activity`) | office-activity.html | 11 Dec 2026 |
-| People and roles (`/staff/people`) | office-people.html | 11 Dec 2026 |
+| People and roles, including opening a pupil page (`/staff/people`, `/staff/pupils/<id>`) | office-people.html | 18 Dec 2026 |
 | Onboarding and invites (unavailable in tour; legacy `/staff/onboarding`, `/staff/invites`) | office-onboarding.html | 11 Dec 2026 |
 | Rooms (`/staff/rooms`) | office-rooms.html | 11 Dec 2026 |
 | Report progress in Office Notes (`/staff/reports` legacy route) | office-reports.html | 11 Dec 2026 |
-| Finance review, payment exceptions and reminders (`/explore/finance/`) | office-finance.html | 13 Dec 2026 |
+| Finance: family balances, payment exceptions, payment reminders, deposits, extras invoices, staff invoices and bursary report (`/explore/finance/`) | office-finance.html | 18 Dec 2026 |
 
 ## Parents app
 
@@ -61,7 +61,6 @@ Real email sending; real accounts and data; real billing and payments; teacher-t
 
 | Portal screen / route | Guide page | Status |
 | --- | --- | --- |
-| Pupil page (`/staff/pupils/<id>`) | not-yet-live.html | preview only, do not document until deployed and re-verified |
 | Teacher page (`/staff/teachers/<id>`, `/parents/teachers/<id>`) | not-yet-live.html | preview only, do not document until deployed and re-verified |
 | Desktop layout refresh, picker without Done, Reports landing expanded, name-as-heading Home | teacher-register.html, teacher-reports.html, teacher-messages.html (when live) | preview only; re-walk these screens when the preview deploys and update the pages then |
 

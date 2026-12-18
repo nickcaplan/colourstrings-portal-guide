@@ -14,7 +14,8 @@ Read `README.md` first, then `docs/decisions.md`.
 
 ## Checks before saying done
 
-- `npm test` (the route coverage check) is green.
+- `npm test` (route coverage, guide anchors, screenshot variants and named exceptions) is green.
+- Update `guide-coverage.json` alongside the Portal candidate. The Portal pipeline checks the signed-off source digest, actual rendered inventory, exact guide files and screenshot surface signatures. Recapture a changed surface or explicitly document a valid exception in `docs/GUIDE-EXCEPTIONS.md`; do not bypass the gate.
 - `npm run test:browser` is green (Playwright: real touch swipe through the mobile menu, theme toggle icons both modes, desktop layout). CI runs the same suite; install once with `npm install && npx playwright install chromium`.
 - Open the changed pages at desktop (1440px) and phone (360px) widths, in light AND dark mode, and look at them.
 - CSS/JS changes must ride the asset stamp (`?v=` in `scripts/build.py`); never reference `assets/styles.css` or `assets/app.js` without it, or phones can mix a new page with an old stylesheet.
@@ -22,8 +23,10 @@ Read `README.md` first, then `docs/decisions.md`.
 
 ## Deploy
 
-Push to `main`. GitHub Pages (deploy from branch, repo root) republishes automatically. No build minutes are used.
+Use a reviewed pull request with green checks. GitHub Pages republishes `main` automatically.
 
 ## Guide ↔ portal versions
+
+For every user-facing Portal change, prepare and check the matching guide update in a companion pull request. The app and matching guide always go out together as one release, without a separate approval for the guide while the Portal is pre-launch. Link the pair before release. Hold both if either is not ready. Verify both hosted pages before reporting the release complete. This does not approve a Production Portal release or a PR preview.
 
 `main` always matches the currently hosted portal. When the next portal version is only on a preview build, stage its guide changes on the `next-version` branch (see `docs/RELEASE-CHECKLIST.md`, "Working ahead of a release") and merge only when that portal version ships. The live site must never describe preview-only steps as available.
