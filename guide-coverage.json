@@ -114,7 +114,7 @@
     },
     "admissions/board": {
       "page": "/explore/admissions/guide/",
-      "text": "Move an application through the board"
+      "text": "Cards show a separate label when they have a more specific status"
     },
     "admissions/application": {
       "page": "/explore/admissions/guide/",
@@ -238,5 +238,5 @@
       "surface": "ca01ff24eb22e7034cb81629bbe24bc719013ae633033da34b24b1e8e361dcce"
     }
   },
-  "appSource": "93a953e847635f5a7a2df3b8d9d33b1c0f1bb123d42e600cabb92510de6ea47f"
+  "appSource": "4001ecc055452f5c25fed9cca48f4a68cdbf2a74b4aac126ae43bec11329a971"
 }

@@ -222,6 +222,7 @@ PAGES["getting-started.html"] = dict(
   <li><strong>Switch view</strong>: choose Teacher, Office, Finance, Parent or Admissions. In the Teacher view, you can also choose another teacher.</li>
   <li><strong>Take a tour</strong> &mdash; a quick guided look at the controls. Nothing you press changes a record.</li>
   <li>In Teacher, Office and Parent, <strong>User guide</strong> opens this guide. In Admissions, it opens the <a href="https://colourstrings-portal-staging.pages.dev/explore/admissions/guide/">Admissions guide</a> in the same tab. For Finance, use <a href="office-finance.html">Finance: invoices and reminders</a> here.</li>
+  <li>On the Admissions board, choose <strong>Move</strong> to see the available actions. On a phone, the lane heading supplies the stage unless the card has a more specific status.</li>
 </ul>
 <h2>Dark mode and notifications</h2>
 <ul>
