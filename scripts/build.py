@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Role chooser, local actions and related screenshots checked on 18 December 2026. Other screenshots may show an earlier version."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Explore Colourstrings, local actions and related screenshots checked on 18 December 2026. Other screenshots may show an earlier version."
 
 NAV = [
     ("Start here", [
@@ -200,10 +200,10 @@ PAGES["getting-started.html"] = dict(
 <p class="lede">Open the Portal without signing in. School accounts and records are not available through this access.</p>
 <h2>Explore the portal</h2>
 {steps([
-  "Open the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong>, <strong>Parent</strong> or <strong>Admissions</strong>.",
+  "Open the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>Explore Colourstrings</a> and choose a role: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong>, <strong>Parent</strong> or <strong>Admissions</strong>.",
   "To look around as someone else, open the account menu at the top right and choose <strong>Switch view</strong>, then choose a role.",
 ])}
-{shot("role-chooser.png", "The role chooser")}
+{shot("explore-colourstrings.png", "Explore Colourstrings with Teacher, Office, Finance, Parent and Admissions choices")}
 <h2>Find a section on a phone</h2>
 {steps([
   "Choose the <strong>Menu</strong> button (three lines) at the top left, before the school logo. A navy drawer shows all the sections available to your role and marks the one you are on.",
