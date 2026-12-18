@@ -147,16 +147,16 @@ try {
   check("tapping a suggestion navigates", /office-rooms|teacher-timetable|parent-timetable/.test(page.url()), page.url());
 
   // --- 3c. Guide readers must follow the same public build these steps describe.
-  const publicChooser = "https://colourstrings-portal.pages.dev/explore/";
+  const publicChooser = "https://colourstrings-portal-staging.pages.dev/explore/";
   const portalPages = ["index.html", "getting-started.html", "teacher-register.html", "office-dashboard.html", "parent-home.html", "teacher-invoices.html", "parent-invoices.html", "office-finance.html"];
   const linkProbe = await ctx.newPage();
   for (const file of portalPages) {
     await linkProbe.goto(new URL(file, baseURL).href);
-    const { footer, body } = await linkProbe.$$eval('main a[href*="colourstrings-portal.pages.dev"]', links => ({
+    const { footer, body } = await linkProbe.$$eval('main a[href*="colourstrings-portal-staging.pages.dev"]', links => ({
       footer: links.filter(a => a.closest('footer')).map(a => a.href),
-      body: links.filter(a => !a.closest('footer')).map(a => a.href),
+      body: links.filter(a => !a.closest('footer') && new URL(a.href).pathname !== '/explore/admissions/guide/').map(a => a.href),
     }));
-    check(`${file} uses the canonical public demo`,
+    check(`${file} uses the checked Explore site`,
       footer.length === 1 && footer[0] === publicChooser && body.length > 0 && body.every(u => u === publicChooser),
       [...footer, ...body].join(", "));
   }
@@ -184,12 +184,26 @@ try {
   await figure.locator('[data-shot-view="desktop"]').tap();
   check("theme switch picks the dark desktop capture", await activeImage(figure.locator('.shot-desktop'), 'desktop-dark'));
   await page.goto(new URL('getting-started.html', baseURL).href);
-  const chooser = page.locator('.guide-shot').filter({ has: page.getByAltText(/no-login chooser/) });
+  const chooser = page.locator('.guide-shot').filter({ has: page.getByAltText(/The role chooser/) });
   check("Getting started shows the chooser and separate account-menu figure", await chooser.count() === 1 && await page.locator('.guide-shot').filter({ has: page.getByAltText(/account menu showing/) }).count() === 1);
-  check("chooser guide lists all four roles", (await page.locator('main .steps').first().innerText()).includes('Teacher, Office, Finance or Parent'));
+  check("chooser guide lists all five roles", (await page.locator('main .steps').first().innerText()).includes('Teacher, Office, Finance, Parent or Admissions'));
   check("chooser mobile image decodes", await activeImage(chooser.locator('.shot-mobile'), 'mobile-dark'));
   await chooser.locator('[data-shot-view="desktop"]').tap();
   check("chooser desktop image decodes", await activeImage(chooser.locator('.shot-desktop'), 'desktop-dark'));
+  const guideTruth=[
+    ['parent-messages.html','Save message locally','No recipient is notified.',2],
+    ['parent-home.html','Save absence locally','No notification is sent',1],
+    ['teacher-messages.html','Save message','Nothing is sent.',1],
+    ['teacher-notes.html','Save message','Nothing is delivered.',1],
+    ['office-finance.html','Record reminder in this browser','Nothing is sent.',1],
+  ];
+  for(const [file,control,condition,count] of guideTruth){
+    await page.goto(new URL(file,baseURL).href);
+    const main=page.locator('main');
+    const text=await main.innerText();
+    check(`${file} shows the actual local action and disclosure`, await main.getByText(control,{exact:true}).count()===count && text.includes(condition) && !/teachers? (are|is) told straight away|write your reply and send|then Send\b/.test(text));
+  }
+
   await ctx.close();
 
   // --- 3. Dark default follows the device (fresh profile, no stored choice)

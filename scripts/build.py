@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Screenshots may show an earlier version. All examples use invented records."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Role chooser, local actions and related screenshots checked on 18 December 2026. Other screenshots may show an earlier version."
 
 NAV = [
     ("Start here", [
@@ -123,7 +123,7 @@ try {{
   </nav>
   <main>
 {body}
-    <footer class="page-footer">{version}<br>Portal: <a href="https://colourstrings-portal.pages.dev/explore/">explore without signing in</a></footer>
+    <footer class="page-footer">{version}<br>Portal: <a href="https://colourstrings-portal-staging.pages.dev/explore/">explore without signing in</a></footer>
   </main>
 </div>
 <script src="assets/search-index.js?v={stamp}"></script>
@@ -174,7 +174,7 @@ PAGES["index.html"] = dict(
     body=f"""
 <h1>Welcome to the Portal guide</h1>
 <p class="lede">This guide shows you how to use the Colourstrings Music School portal, screen by screen: taking registers, reporting absences, messaging families, writing reports and more.</p>
-<aside class="status">This guide describes the portal prototype you can explore today without signing in. Screens may change as the portal grows. Features still being built are listed under <strong>Not live yet</strong>, so you never mistake them for something you can use now. {VERSION}</aside>
+<aside class="status">You can open the Portal without signing in. <strong>Not live yet</strong> lists services that are not available, including school records and payments. {VERSION}</aside>
 <h2>Pick who you are</h2>
 <div class="cards">
   <a class="card" href="teacher-register.html"><h3>Teachers</h3><p>Registers, lesson notes, your timetable, reports and messages.</p></a>
@@ -182,7 +182,7 @@ PAGES["index.html"] = dict(
   <a class="card" href="parent-home.html"><h3>Parents and carers</h3><p>Your child's lessons, attendance, reports, absence reports and messages.</p></a>
 </div>
 <h2>Try the portal</h2>
-<p>You can <a href="https://colourstrings-portal.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance or Parent. All four use invented records.</p>
+<p>You can <a href="https://colourstrings-portal-staging.pages.dev/explore/">explore the portal without signing in</a>: choose Teacher, Office, Finance, Parent or Admissions. This access is not connected to school records.</p>
 <h2>How this guide works</h2>
 {steps([
   "Find your task in the menu on the left (or the menu button on your phone), or use the search box at the top.",
@@ -197,14 +197,13 @@ PAGES["getting-started.html"] = dict(
     desc="How to explore the portal today, use the account menu and dark mode, and what changes when the school goes live.",
     body=f"""
 <h1>Getting started</h1>
-<p class="lede">Today the portal is a preview you can explore without signing in. When the school goes live, everyone will sign in with their own account.</p>
+<p class="lede">Open the Portal without signing in. School accounts and records are not available through this access.</p>
 <h2>Explore the portal</h2>
 {steps([
-  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong> or <strong>Parent</strong>.",
-  "Tap around freely: every name, lesson and message is made up for illustration.",
+  "Open the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>explore page</a> and choose who to look around as: <strong>Teacher</strong>, <strong>Office</strong>, <strong>Finance</strong>, <strong>Parent</strong> or <strong>Admissions</strong>.",
   "To look around as someone else, open the account menu at the top right and choose <strong>Switch view</strong>, then choose a role.",
 ])}
-{shot("role-chooser.png", "The no-login chooser with four icon-labelled buttons: Teacher, Office, Finance and Parent")}
+{shot("role-chooser.png", "The role chooser")}
 <h2>Find a section on a phone</h2>
 {steps([
   "Choose the <strong>Menu</strong> button (three lines) at the top left, before the school logo. A navy drawer shows all the sections available to your role and marks the one you are on.",
@@ -220,17 +219,17 @@ PAGES["getting-started.html"] = dict(
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
 {shot("account-menu.png", "The Teacher account menu showing Switch view, Take a tour and User guide")}
 <ul>
-  <li><strong>Switch view</strong>: choose Teacher, Office, Finance or Parent. In the Teacher view, you can also choose another teacher.</li>
+  <li><strong>Switch view</strong>: choose Teacher, Office, Finance, Parent or Admissions. In the Teacher view, you can also choose another teacher.</li>
   <li><strong>Take a tour</strong> &mdash; a quick guided look at the controls. Nothing you press changes a record.</li>
-  <li><strong>User guide</strong> &mdash; opens this guide.</li>
+  <li>In Teacher, Office and Parent, <strong>User guide</strong> opens this guide. In Admissions, it opens the <a href="https://colourstrings-portal-staging.pages.dev/explore/admissions/guide/">Admissions guide</a> in the same tab. For Finance, use <a href="office-finance.html">Finance: invoices and reminders</a> here.</li>
 </ul>
 <h2>Dark mode and notifications</h2>
 <ul>
-  <li>The moon button at the top right switches between light and dark. The portal remembers your choice.</li>
+  <li>On a computer, use the theme button at the top right. On a phone, open the menu at the top right to switch between light and dark. The Portal remembers your choice.</li>
   <li>Staff see a bell with notifications, for example when a parent reports an absence.</li>
 </ul>
 <h2>When the school goes live: signing in</h2>
-<p>Today there is nothing to sign into. When the portal goes live for the school, teachers, office staff, parents and carers will each sign in with their own account, and this guide will walk through it step by step. Until then, everything you can open is the made-up preview.</p>
+<p>Today there is nothing to sign into. When the portal goes live for the school, teachers, office staff, parents and carers will each sign in with their own account, and this guide will walk through it step by step. School records are not available through the Explore page.</p>
 """)
 
 PAGES["teacher-register.html"] = dict(
@@ -241,7 +240,7 @@ PAGES["teacher-register.html"] = dict(
 <p class="lede">Your register lists every lesson you teach that day, in time order. Mark each pupil as you go, or all at once.</p>
 <h2>Open the register</h2>
 {steps([
-  "Open the portal as a teacher (choose <strong>Teacher</strong> on the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a>) and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
+  "Open the portal as a teacher (choose <strong>Teacher</strong> on the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>explore page</a>) and choose <strong>Register</strong> in the menu. Today's register opens straight away.",
   "Use the date chips at the top to move between days. <strong>Earlier</strong> shows days you still need to finish; future days are marked <strong>Future</strong>.",
 ])}
 {shot("teacher-register.png", "A teacher's register for Saturday 12th December, with a row per lesson")}
@@ -267,10 +266,10 @@ PAGES["teacher-register.html"] = dict(
 
 PAGES["teacher-notes.html"] = dict(
     title="Lesson notes and emailing parents",
-    desc="How to write a lesson note for a pupil and email their parents from the register.",
+    desc="How to save a lesson note or a message for a pupil’s family from the register.",
     body=f"""
 <h1>Lesson notes and emailing parents</h1>
-<p class="lede">Every lesson row has a <strong>Note</strong> and an <strong>Email</strong> button, so you can write up the lesson or contact home without leaving the register.</p>
+<p class="lede">Use <strong>Note</strong> to write up a lesson or <strong>Email</strong> to open a message for the household. Neither action contacts a family from Explore.</p>
 <h2>Write a lesson note</h2>
 {steps([
   "On the pupil's row, choose <strong>Note</strong>.",
@@ -282,10 +281,10 @@ PAGES["teacher-notes.html"] = dict(
 <h2>Email a pupil's parents</h2>
 {steps([
   "On the pupil's row, choose <strong>Email</strong>.",
-  "A message box opens addressed to that pupil's household. Write your message and send.",
+  "Write the message, then choose <strong>Save message</strong>. The household is shown in the message but does not receive it.",
 ])}
 {tip("You never need to know or type a parent's email address &mdash; the portal addresses the message to the household for you. For wider messages, see <a href='teacher-messages.html'>Messages</a>.")}
-{warn("Messages are recorded in the office activity log, but no email is sent yet.")}
+{warn("Messages saved through Explore stay in the browser. Nothing is delivered.")}
 """)
 
 PAGES["teacher-timetable.html"] = dict(
@@ -322,24 +321,24 @@ PAGES["teacher-reports.html"] = dict(
 
 PAGES["teacher-messages.html"] = dict(
     title="Messages",
-    desc="How teachers send messages to picked pupils or whole groups of families.",
+    desc="How teachers save messages for selected pupils or groups of families.",
     body=f"""
 <h1>Messages</h1>
 <p class="lede">Messages is for more than one household: a whole class, picked pupils, or every family in your department.</p>
-<h2>Send a message</h2>
+<h2>Save a message</h2>
 {steps([
   "Choose <strong>Messages</strong> in the header, then <strong>New message</strong>.",
-  "Choose <strong>Choose recipients</strong> and pick the sample recipients.",
+  "Choose <strong>Choose recipients</strong> and select the recipients.",
   "Add a subject and write your message. Use the toolbar for bold, italic, lists and links.",
-  "Choose <strong>Save message</strong> to save the example in this browser.",
+  "Choose <strong>Save message</strong> to keep the message in this browser. Nothing is sent.",
 ])}
 {shot("message-composer.png", "The new message box with recipients, subject, message and formatting toolbar")}
 {shot("recipient-picker.png", "The recipient picker with Selected pupils and All Piano families")}
 <ul>
-  <li>Drafts stay on your device until you send, so you can come back to a half-written message.</li>
-  <li>Sent messages appear in your Messages list, addressed to the households &mdash; you never handle email addresses.</li>
+  <li>Drafts stay in this browser so you can return to an unfinished message.</li>
+  <li>Saved messages appear in your Messages list. The recipients shown there are not notified.</li>
 </ul>
-{warn("Messages are recorded in the office activity log, but no email is sent yet.")}
+{warn("Messages saved through Explore stay in the browser. Nothing is delivered.")}
 """)
 
 PAGES["office-dashboard.html"] = dict(
@@ -349,7 +348,7 @@ PAGES["office-dashboard.html"] = dict(
 <h1>The office dashboard</h1>
 <p class="lede">The office home page answers &ldquo;what needs my attention today?&rdquo; at a glance.</p>
 {steps([
-  "Open the portal as the office (choose <strong>Office</strong> on the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a>). The dashboard opens straight away.",
+  "Open the portal as the office (choose <strong>Office</strong> on the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>explore page</a>). The dashboard opens straight away.",
   "The four cards at the top count today's registers done, absences reported by parents, cancelled dates and emails logged.",
   "Below, <strong>Registers still to finish</strong> lists each teacher and how far they have got. Choose <strong>Open registers</strong> to jump to the registers overview.",
 ])}
@@ -373,7 +372,7 @@ PAGES["office-registers.html"] = dict(
   "Open <strong>Edit a past register</strong> on the right.",
   "Pick the teacher and the date, then choose <strong>Open register to edit</strong> and make the correction.",
 ])}
-{tip("Departments show their head (for example Piano, head: Szandra), which helps you chase the right person.")}
+{tip("Departments show their head (for example Piano, head: department lead), which helps you chase the right person.")}
 """)
 
 PAGES["office-people.html"] = dict(
@@ -392,27 +391,10 @@ PAGES["office-people.html"] = dict(
 
 PAGES["office-onboarding.html"] = dict(
     title="Onboarding and invites",
-    desc="How the office invites teachers and families and tracks who has signed up.",
+    desc="Onboarding and invites are not available through Explore.",
     body=f"""
 <h1>Onboarding and invites</h1>
-<p class="lede">Onboarding and invites are not available in the no-login tour. The steps and screenshot below illustrate an earlier setup. You cannot create or send invites in the tour.</p>
-{steps([
-  "The counters at the top show how many people are at each stage: <strong>Not invited</strong>, <strong>Invited</strong>, <strong>Link expired</strong>, <strong>Signed up</strong> and <strong>Logged in</strong>.",
-  "Filter the list by stage or by who (teachers or families) to see exactly who needs a nudge.",
-])}
-<h2>Invite a teacher or parent</h2>
-{steps([
-  "Open <strong>Invite a teacher or parent</strong> on the right and pick <strong>Teacher</strong> or <strong>Parent</strong>.",
-  "Enter their name and email address, then choose <strong>Create invite link</strong>.",
-  "Copy the link and send it to them yourself. Each link works once and expires after 7 days; creating a new link for the same address stops the old one.",
-])}
-<h2>Chase an invite</h2>
-<ul>
-  <li><strong>Invites sent</strong> lists each invite as <strong>Waiting</strong>, <strong>Expired</strong>, <strong>Joined</strong> or <strong>Cancelled</strong>.</li>
-  <li>Use <strong>New link</strong> or <strong>Invite again</strong> for anyone who needs a fresh link, or <strong>Cancel invite</strong> to withdraw one.</li>
-</ul>
-{shot("office-onboarding.png", "The onboarding screen with stage counters and filters")}
-{tip("Once the school goes live and people have their own accounts, a person counts as <strong>Logged in</strong> once they have signed in, so you know their account works.")}
+<p class="lede">Onboarding and invites are not available through Explore. You cannot create an account or send an invite here.</p>
 """)
 
 PAGES["office-rooms.html"] = dict(
@@ -451,8 +433,8 @@ PAGES["office-reports.html"] = dict(
 <h1>Reports progress</h1>
 <p class="lede">The office Reports screen shows how the whole school's end-of-year reports are coming along.</p>
 {steps([
-  "Open <strong>Notes</strong> in the Office view (on a phone, choose <strong>Menu</strong> first). Find <strong>End of year reports</strong>. The sample round starts <strong>Off</strong>.",
-  "See the stage of the round and the total written. The <strong>Off / Writing / Published</strong> switch controls the round: Writing while teachers write, Published when reports go out to parents.",
+  "Open <strong>Notes</strong> in the Office view (on a phone, choose <strong>Menu</strong> first). Find <strong>End of year reports</strong>. Check whether the round is <strong>Off</strong> or open.",
+  "See the stage of the round and the total written. The <strong>Off / Writing / Published</strong> switch controls the round: Writing while teachers write, Published to change the report stage in this browser. Nothing is sent to families.",
   "Each teacher has their own count, so you can see who needs a reminder.",
   "Open <strong>Read reports</strong> to read what has been written.",
 ])}
@@ -465,10 +447,10 @@ PAGES["parent-home.html"] = dict(
     desc="How parents see next lessons and report an absence.",
     body=f"""
 <h1>Home and reporting an absence</h1>
-<p class="lede">Home shows your children's next lessons and is the quickest place to tell the school someone will be away.</p>
+<p class="lede">Home shows your children's next lessons and any absences recorded in this browser.</p>
 <h2>See next lessons</h2>
 {steps([
-  "Open the portal as a parent (choose <strong>Parent</strong> on the <a href='https://colourstrings-portal.pages.dev/explore/'>explore page</a>). Home opens on its own.",
+  "Open the portal as a parent (choose <strong>Parent</strong> on the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>explore page</a>). Home opens on its own.",
   "If you have more than one child, use the child chips at the top (<strong>All children</strong> or one child's name) to filter everything you see. Your choice follows you across sections.",
 ])}
 {shot("parent-home.png", "The parent home page with next lessons and child chips")}
@@ -477,10 +459,10 @@ PAGES["parent-home.html"] = dict(
   "Choose <strong>Report an absence</strong>.",
   "Tick the child (or children) who will be away.",
   "Tick every date they will miss.",
-  "Add a reason if you like, then choose <strong>Send absence report</strong>.",
+  "Add a reason if you like, then choose <strong>Save absence locally</strong>.",
 ])}
 {shot("absence-dialog.png", "The report an absence box with child and date tick boxes")}
-{tip("The teacher and the office are told straight away, and the absence appears on your home page under Coming up.")}
+{tip("The absence appears under Coming up in this browser. No notification is sent to the teacher or office.")}
 """)
 
 PAGES["parent-timetable.html"] = dict(
@@ -523,28 +505,28 @@ PAGES["parent-reports.html"] = dict(
   "Reports are grouped by year. Each one names the child, the class and the teacher.",
   "Use the child chips to read one child's reports at a time.",
 ])}
-<p class="tip">This older screenshot shows an example family with reports. The family that opens by default in the tour has none, so Reports does not appear.</p>
+<p class="tip"><strong>Reports</strong> appears only when there are reports to show.</p>
 {shot("parent-reports.png", "An earlier example of parent reports grouped by year")}
 """)
 
 PAGES["parent-messages.html"] = dict(
     title="Messages",
-    desc="How parents message a teacher and reply to school messages.",
+    desc="How parents save messages and replies in their household view.",
     body=f"""
 <h1>Messages</h1>
-<p class="lede">Messages keeps your conversations with teachers and the office in one place, about the right child.</p>
+<p class="lede">Messages lists threads for your household. Messages and replies saved through Explore stay in this browser. No recipient is notified.</p>
 <h2>Reply to a message</h2>
 {steps([
   "Choose <strong>Messages</strong> in the menu. Each thread shows who it is from and which child it is about.",
-  "Choose <strong>Reply</strong> under the thread, write your reply and send.",
+  "Choose <strong>Reply</strong> under the thread, write your reply, then choose <strong>Save message locally</strong>. The reply appears in the same thread in this browser.",
 ])}
 <h2>Start a new message</h2>
 {steps([
   "Choose <strong>New message</strong>.",
   "Pick the teacher in the <strong>To</strong> list &mdash; the teachers of your children's classes are there.",
-  "Add a subject and your message, then <strong>Send</strong>.",
+  "Add a subject and your message, then choose <strong>Save message locally</strong>. The message appears in your household view in this browser.",
 ])}
-{warn("Messages stay inside the portal for now; no email is sent yet.")}
+{warn("Nothing is delivered to the school or an actual recipient. Other Portal views in this browser may show saved activity.")}
 """)
 
 PAGES["teacher-invoices.html"] = dict(
@@ -552,9 +534,9 @@ PAGES["teacher-invoices.html"] = dict(
     desc="Try submitting a staff invoice from Teacher Home.",
     body=f"""
 <h1>Submit a staff invoice</h1>
-<p class="lede">Try submitting a sample invoice from Teacher Home. It stays in this browser.</p>
+<p class="lede">Open Staff invoice from Teacher Home. The submission stays in this browser and is not sent to Finance.</p>
 {steps([
-  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Teacher</strong>.",
+  "Open the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>Portal</a> and choose <strong>Teacher</strong>.",
   "On <strong>Home</strong>, scroll to <strong>Staff invoice</strong>. Choose a <strong>Pay period</strong>.",
   "Choose <strong>Submit invoice</strong> and note the reference in the confirmation. There is no file to upload.",
   "To see the same submission in the review queue, go back to the chooser and select <strong>Finance</strong> in the same browser. See <a href='office-finance.html#staff-invoices'>Review staff invoices</a>.",
@@ -564,15 +546,15 @@ PAGES["teacher-invoices.html"] = dict(
 
 PAGES["office-finance.html"] = dict(
     title="Finance: invoices and reminders",
-    desc="Review sample staff invoices, see instalments and simulate a reminder in the Finance preview.",
+    desc="Review staff invoices, check instalments and record a reminder in this browser.",
     body=f"""
 <h1>Finance: invoices and reminders</h1>
-<p class="lede">Open the <a href="https://colourstrings-portal.pages.dev/explore/">public portal</a> and choose <strong>Finance</strong> to try reviewing a sample invoice or preparing a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
+<p class="lede">Open the <a href="https://colourstrings-portal-staging.pages.dev/explore/">public portal</a> and choose <strong>Finance</strong> to review invoices or prepare a reminder. Nothing is sent or paid, and changes stay in this browser.</p>
 <h2 id="staff-invoices">Review staff invoices</h2>
 {steps([
   "Open <strong>Staff invoices</strong> (under the <strong>menu button</strong> on a phone). Set <strong>Show pay period</strong> to the period the teacher selected.",
-  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Sample PDFs are marked <strong>Not a payment request. Do not pay.</strong>",
-  "Choose <strong>Start review</strong>, then <strong>Mark reviewed</strong>. The status and sample PDF are still available after reloading in the same browser.",
+  "Find the invoice using its reference. Open the PDF to check it is the right invoice. Invoice PDFs are marked <strong>Not a payment request. Do not pay.</strong>",
+  "Choose <strong>Start review</strong>, then <strong>Mark reviewed</strong>. The status and PDF are still available after reloading in the same browser.",
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
@@ -583,25 +565,25 @@ PAGES["office-finance.html"] = dict(
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2>Check instalments and prepare a reminder</h2>
 {steps([
-  "Open <strong>Family balances</strong> and find a sample invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
-  "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which example payments have been matched.",
-  "Choose <strong>Prepare reminder</strong>, choose a sample contact, write the draft and optionally attach the sample invoice.",
-  "Choose <strong>Simulate reminder</strong> to record the draft in this browser. No email is sent.",
+  "Open <strong>Family balances</strong> and find an invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
+  "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which payments have been matched.",
+  "Choose <strong>Prepare reminder</strong>, choose a contact, write the draft and optionally attach the invoice.",
+  "Choose <strong>Record reminder in this browser</strong>. Nothing is sent.",
 ])}
 """)
 
 PAGES["parent-invoices.html"] = dict(
     title="View invoices",
-    desc="Read sample invoices and try saving a question for Finance.",
+    desc="Read invoices and save a question in this browser.",
     body=f"""
 <h1>View invoices</h1>
-<p class="lede">The Parent preview shows sample invoices and their payment status. No payment can be taken.</p>
+<p class="lede">The Parent view shows invoices and their payment status. No payment can be taken.</p>
 {steps([
-  "Open the <a href='https://colourstrings-portal.pages.dev/explore/'>public prototype</a> and choose <strong>Parent</strong>, then <strong>Invoices</strong>.",
+  "Open the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>Portal</a> and choose <strong>Parent</strong>, then <strong>Invoices</strong>.",
   "Choose an invoice to see what is due now or whether it is paid. On a phone, open <strong>Details</strong> to see the breakdown.",
   "Choose <strong>Ask Finance</strong> to try writing a question about the invoice. <strong>Save message locally</strong> keeps it in this browser and does not notify Finance.",
 ])}
-{shot("parent-billing.png", "A sample Parent invoice showing the amount due, Details and Ask Finance")}
+{shot("parent-billing.png", "A Parent invoice showing the amount due, Details and Ask Finance")}
 """)
 
 PAGES["not-yet-live.html"] = dict(
@@ -612,9 +594,9 @@ PAGES["not-yet-live.html"] = dict(
 <p class="lede">The portal is being built piece by piece. These things are coming but are not in the portal yet, so you will not find buttons for them.</p>
 <ul>
   <li><strong>Real email.</strong> Messages are written and recorded in the portal, but no email is sent yet.</li>
-  <li><strong>Real accounts and data.</strong> Everyone and everything you see in the hosted portal today is invented sample data. Real pupils, real sign-ins and imports come later.</li>
-  <li><strong>Real billing and payments.</strong> Parents can <a href="parent-invoices.html">see sample invoices and payment status</a>. The office can explore <a href="office-finance.html">sample balances, invoice review and reminders</a>. No real invoices are issued and no payments are taken in the prototype.</li>
-  <li><strong>Teacher-to-teacher messages.</strong> Teachers cannot message one another in the hosted prototype yet.</li>
+  <li><strong>School accounts and records.</strong> The Explore page is not connected to school accounts or pupil records.</li>
+  <li><strong>Billing and payments.</strong> The <a href="parent-invoices.html">Parent</a> and <a href="office-finance.html">Finance</a> views do not issue invoices or take payments.</li>
+  <li><strong>Teacher-to-teacher messages.</strong> The Explore page does not deliver messages to other teachers.</li>
   <li><strong>Person pages.</strong> Tapping a pupil or teacher name to open their own page is being built.</li>
 </ul>
 <p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>
