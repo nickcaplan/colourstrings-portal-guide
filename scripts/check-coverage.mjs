@@ -51,3 +51,6 @@ if (fail.length) {
   process.exit(1);
 }
 console.log(`Coverage OK: ${routes.length} routes mapped, ${pageRefs.size} guide pages, ${pages.length} pages link-checked.`);
+
+// Check current guide coverage as part of the existing CI entry point.
+await import("./check-guide-contract.mjs");

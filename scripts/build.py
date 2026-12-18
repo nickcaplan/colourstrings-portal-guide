@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Explore Colourstrings, local actions and related screenshots checked on 18 December 2026. Other screenshots may show an earlier version."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Explore Colourstrings, Finance sections and Office pupil pages checked on 18 December 2026. Other screenshots may show an earlier version."
 
 NAV = [
     ("Start here", [
@@ -210,10 +210,10 @@ PAGES["getting-started.html"] = dict(
   "Choose a section. The list closes and the page opens at full width.",
   "To close the list without changing sections, choose <strong>Close</strong> or press <kbd>Escape</kbd>.",
 ])}
-<p>On a computer, choose from the tabs across the top, including in the separate Finance view.</p>
+<p>On a computer, choose from the tabs across the top in Teacher, Office and Parent. In Finance, use the section list on the left.</p>
 {shot("section-menu.png", "Teacher section navigation: a drawer on a phone and tabs on a computer")}
 <h2>Search the Portal</h2>
-<p>In the Teacher, Office or Parent view, choose <strong>Search</strong> (the magnifying glass) at the top. On a computer, search opens in a window with suggested pages for your view. Choose a page or start typing to see matching results. On a phone, Search opens a full-screen panel. Choose one of the suggested pages or tap the field to start typing. Choose <strong>Close</strong> to return to your page.</p>
+<p>In the Teacher, Office, Parent or Finance view, choose <strong>Search</strong> (the magnifying glass) at the top. On a computer, search opens in a window with suggested pages for your view. Choose a page or start typing to see matching results. On a phone, Search opens a full-screen panel. Choose one of the suggested pages or tap the field to start typing. Choose <strong>Close</strong> to return to your page.</p>
 <p>Use the arrow keys and <kbd>Enter</kbd> to choose a result, or press <kbd>Escape</kbd> to close search.</p>
 <h2>Your account menu</h2>
 <p>Your name (or the family name) sits at the top right. Choose it to open your account menu.</p>
@@ -315,7 +315,6 @@ PAGES["teacher-reports.html"] = dict(
   "Come back any time with <strong>Edit report</strong> until reports are published.",
 ])}
 <p class="tip">This older screenshot illustrates an open report round. It does not show the current menu or the default Off state.</p>
-{shot("teacher-reports.png", "An earlier example of an open teacher report round")}
 {tip("The heading keeps a running count (for example 4 of 24 written), so you always know how much is left.")}
 """)
 
@@ -384,9 +383,12 @@ PAGES["office-people.html"] = dict(
 {steps([
   "Choose <strong>People</strong> in the office menu.",
   "Each row shows the person's roles as pills &mdash; one person can hold several at once, like a teacher who is also a parent.",
-  "Choose <strong>Edit roles</strong> to change what someone can do.",
+  "Where <strong>Edit roles</strong> is available, use it to change what someone can do.",
+  "In the pupil list, choose a pupil’s name to open their page. Use Back to return to People.",
 ])}
-{shot("office-people.png", "The people list with role pills and Edit roles buttons")}
+{shot("office-people.png", "Office People with role labels and the Add pupil and Add teacher buttons")}
+<h2 id="add-pupil-or-teacher">Add a pupil or teacher in Explore</h2>
+<p>From <strong>People</strong>, choose <strong>Add pupil</strong> or <strong>Add teacher</strong>. Fill in the form and choose <strong>Save pupil</strong> or <strong>Save teacher</strong>. The new entry stays in this browser and does not create a school record or invite anyone. Use <strong>Cancel</strong> if you only want to look at the form.</p>
 """)
 
 PAGES["office-onboarding.html"] = dict(
@@ -439,7 +441,6 @@ PAGES["office-reports.html"] = dict(
   "Open <strong>Read reports</strong> to read what has been written.",
 ])}
 <p class="tip">The older screenshot below illustrates report progress, not the current Notes layout.</p>
-{shot("office-reports.png", "An earlier example of office report progress")}
 """)
 
 PAGES["parent-home.html"] = dict(
@@ -459,7 +460,7 @@ PAGES["parent-home.html"] = dict(
   "Choose <strong>Report an absence</strong>.",
   "Tick the child (or children) who will be away.",
   "Tick every date they will miss.",
-  "Add a reason if you like, then choose <strong>Save absence locally</strong>.",
+  "Add a reason if you like, then choose <strong>Save absence report</strong>.",
 ])}
 {shot("absence-dialog.png", "The report an absence box with child and date tick boxes")}
 {tip("The absence appears under Coming up in this browser. No notification is sent to the teacher or office.")}
@@ -506,7 +507,6 @@ PAGES["parent-reports.html"] = dict(
   "Use the child chips to read one child's reports at a time.",
 ])}
 <p class="tip"><strong>Reports</strong> appears only when there are reports to show.</p>
-{shot("parent-reports.png", "An earlier example of parent reports grouped by year")}
 """)
 
 PAGES["parent-messages.html"] = dict(
@@ -518,13 +518,13 @@ PAGES["parent-messages.html"] = dict(
 <h2>Reply to a message</h2>
 {steps([
   "Choose <strong>Messages</strong> in the menu. Each thread shows who it is from and which child it is about.",
-  "Choose <strong>Reply</strong> under the thread, write your reply, then choose <strong>Save message locally</strong>. The reply appears in the same thread in this browser.",
+  "Choose <strong>Reply</strong> under the thread, write your reply, then choose <strong>Save reply</strong>. The reply appears in the same thread in this browser.",
 ])}
 <h2>Start a new message</h2>
 {steps([
   "Choose <strong>New message</strong>.",
   "Pick the teacher in the <strong>To</strong> list &mdash; the teachers of your children's classes are there.",
-  "Add a subject and your message, then choose <strong>Save message locally</strong>. The message appears in your household view in this browser.",
+  "Add a subject and your message, then choose <strong>Save message</strong>. The message appears in your household view in this browser.",
 ])}
 {warn("Nothing is delivered to the school or an actual recipient. Other Portal views in this browser may show saved activity.")}
 """)
@@ -558,18 +558,24 @@ PAGES["office-finance.html"] = dict(
 ])}
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
-<p>On a phone, choose the <strong>Menu</strong> button (three lines) at the top left to open the Finance drawer. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the row of sections.</p>
-{shot("finance-menu.png", "Finance section navigation: a drawer on a phone and tabs on a computer")}
+<p>On a phone, choose the <strong>Menu</strong> button (three lines) at the top left to open the Finance drawer. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the section list on the left.</p>
+{shot("finance-sections.png", "Finance section navigation: a drawer on a phone and a section list on the left on a computer")}
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
 <p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
-<h2>Check instalments and prepare a reminder</h2>
+<h2 id="family-balances">Check instalments and prepare a reminder</h2>
 {steps([
   "Open <strong>Family balances</strong> and find an invoice, such as <strong>EX-104</strong>. Choose <strong>Open reminder</strong>.",
   "Expand <strong>Instalments and matched payments</strong> to see what is due now, what is due later and which payments have been matched.",
   "Choose <strong>Prepare reminder</strong>, choose a contact, write the draft and optionally attach the invoice.",
-  "Choose <strong>Record reminder in this browser</strong>. Nothing is sent.",
+  "Choose <strong>Save reminder</strong>. Nothing is sent.",
 ])}
+<h2 id="deposits">Deposits</h2>
+<p>Choose <strong>Deposits</strong> to see the deposit total and what was invoiced, covered by a bursary, held or still outstanding for each pupil. <strong>Deposit transactions</strong> lists the recorded activity. This page is for review only: decisions about held funds or refunds are made outside it.</p>
+<h2 id="extras-invoices">Extras invoices</h2>
+<p>Choose <strong>Extras invoices</strong> to see the family, pupil, item, amount and whether each extra is marked for the next invoice or has already been added. Use <strong>Preview invoice PDF</strong> to inspect an entry’s invoice. You cannot add or change extras from this view.</p>
+<h2 id="bursary-report">Bursary report</h2>
+<p>Choose <strong>Bursary report</strong> and select a <strong>Year</strong> to see the number of awards, their combined total and the amount and note for each award. This is a review page. Trustees approve awards outside it.</p>
 """)
 
 PAGES["parent-invoices.html"] = dict(
@@ -581,7 +587,7 @@ PAGES["parent-invoices.html"] = dict(
 {steps([
   "Open the <a href='https://colourstrings-portal-staging.pages.dev/explore/'>Portal</a> and choose <strong>Parent</strong>, then <strong>Invoices</strong>.",
   "Choose an invoice to see what is due now or whether it is paid. On a phone, open <strong>Details</strong> to see the breakdown.",
-  "Choose <strong>Ask Finance</strong> to try writing a question about the invoice. <strong>Save message locally</strong> keeps it in this browser and does not notify Finance.",
+  "Choose <strong>Ask Finance</strong> to try writing a question about the invoice. <strong>Save message</strong> keeps it in this browser and does not notify Finance.",
 ])}
 {shot("parent-billing.png", "A Parent invoice showing the amount due, Details and Ask Finance")}
 """)
@@ -597,7 +603,6 @@ PAGES["not-yet-live.html"] = dict(
   <li><strong>School accounts and records.</strong> The Explore page is not connected to school accounts or pupil records.</li>
   <li><strong>Billing and payments.</strong> The <a href="parent-invoices.html">Parent</a> and <a href="office-finance.html">Finance</a> views do not issue invoices or take payments.</li>
   <li><strong>Teacher-to-teacher messages.</strong> The Explore page does not deliver messages to other teachers.</li>
-  <li><strong>Person pages.</strong> Tapping a pupil or teacher name to open their own page is being built.</li>
 </ul>
 <p>When any of these goes live, this guide gets a new page for it and this list shrinks.</p>
 {tip("Something you expected is not on this list and not in the guide? Tell the office and they will pass it on.")}
