@@ -184,7 +184,7 @@ try {
   await figure.locator('[data-shot-view="desktop"]').tap();
   check("theme switch picks the dark desktop capture", await activeImage(figure.locator('.shot-desktop'), 'desktop-dark'));
   await page.goto(new URL('getting-started.html', baseURL).href);
-  const chooser = page.locator('.guide-shot').filter({ has: page.getByAltText(/The role chooser/) });
+  const chooser = page.locator('.guide-shot').filter({ has: page.getByAltText(/Explore Colourstrings/) });
   check("Getting started shows the chooser and separate account-menu figure", await chooser.count() === 1 && await page.locator('.guide-shot').filter({ has: page.getByAltText(/account menu showing/) }).count() === 1);
   check("chooser guide lists all five roles", (await page.locator('main .steps').first().innerText()).includes('Teacher, Office, Finance, Parent or Admissions'));
   check("chooser mobile image decodes", await activeImage(chooser.locator('.shot-mobile'), 'mobile-dark'));

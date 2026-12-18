@@ -7,7 +7,7 @@ When a portal release changes one of these screens, update its guide page and re
 
 | Portal screen / route | Guide page | Verified |
 | --- | --- | --- |
-| Role chooser (`/explore/`, no sign-in; Teacher, Office, Finance, Parent and Admissions) | getting-started.html | 13 Dec 2026 |
+| Explore Colourstrings (`/explore/`, no sign-in; Teacher, Office, Finance, Parent and Admissions) | getting-started.html | 18 Dec 2026 |
 | Account menu: Switch view, Take a tour, User guide; Admissions has a role-only Profile | getting-started.html | 12 Dec 2026 |
 | Portal search (Teacher, Office and Parent): suggested pages in the desktop modal and full-screen phone panel | getting-started.html | 14 Dec 2026 |
 | Dark mode toggle, notifications bell | getting-started.html | 11 Dec 2026 |
