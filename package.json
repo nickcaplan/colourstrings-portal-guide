@@ -3,10 +3,9 @@
   "private": true,
   "description": "User guide site for the Colourstrings Music School portal",
   "scripts": {
-    "build": "python3 scripts/build.py",
-    "test": "node scripts/check-coverage.mjs",
-    "test:coverage": "node scripts/check-coverage.mjs",
-    "test:browser": "node tests/browser-checks.mjs"
+    "build": "node scripts/build-redirects.mjs",
+    "test": "node scripts/build-redirects.mjs --check",
+    "test:browser": "node tests/redirects.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"
