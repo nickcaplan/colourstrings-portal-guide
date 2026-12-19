@@ -79,12 +79,12 @@
     },
     "finance/balances": {
       "page": "office-finance.html",
-      "text": "Family balances",
+      "text": "combined amounts for the invoices",
       "anchor": "family-balances"
     },
     "finance/exceptions": {
       "page": "office-finance.html",
-      "text": "Filter payment exceptions",
+      "text": "On a phone, open a row",
       "anchor": "payment-exceptions"
     },
     "finance/reminders": {
@@ -94,12 +94,12 @@
     },
     "finance/deposits": {
       "page": "office-finance.html",
-      "text": "Deposit transactions",
+      "text": "full breakdown",
       "anchor": "deposits"
     },
     "finance/extras": {
       "page": "office-finance.html",
-      "text": "Preview invoice PDF",
+      "text": "Extra amount",
       "anchor": "extras-invoices"
     },
     "finance/staff": {
@@ -175,7 +175,7 @@
     },
     "finance-sections": {
       "feature": "finance/balances",
-      "surface": "9dc8d9480110dc447757122cc406f2537828899c536bf8ce33a07959d551da03"
+      "surface": "472d24a6a4dbdf5b773c1f7df3523e4a66ade54f1e0c7ce0f2d7810edf856ab8"
     },
     "office-people": {
       "feature": "office/people",
@@ -238,5 +238,5 @@
       "surface": "ca01ff24eb22e7034cb81629bbe24bc719013ae633033da34b24b1e8e361dcce"
     }
   },
-  "appSource": "4001ecc055452f5c25fed9cca48f4a68cdbf2a74b4aac126ae43bec11329a971"
+  "appSource": "13e8583317b3aaae56c82ea7f7de409c764cce2f1c631ef507881020a41a60ad"
 }
