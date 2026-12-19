@@ -7,7 +7,7 @@ try:
     STAMP = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or str(int(time.time()))
 except Exception:
     STAMP = str(int(time.time()))
-VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Explore Colourstrings, Finance sections and Office pupil pages checked on 18 December 2026. Other screenshots may show an earlier version."
+VERSION = "Guest access and account-menu steps checked on 12 December 2026. Finance, payment exceptions and staff invoice steps checked on 13 December 2026. Portal search checked on 14 December 2026. Explore Colourstrings, Finance sections and Office pupil pages checked on 18 December 2026. Finance family balances controls checked on 19 December 2026. Other screenshots may show an earlier version."
 
 NAV = [
     ("Start here", [
@@ -135,14 +135,15 @@ try {{
 # Only select variants captured against the same Portal release as this guide.
 SHOT_SET = "current"
 
-def shot(src, alt):
+def shot(src, alt, *, mobile_alt=None, desktop_alt=None):
     stem = pathlib.Path(src).stem
     files = {f"{layout}-{mode}": f"assets/shots/{SHOT_SET}/{stem}--{layout}-{mode}.webp"
              for layout in ("mobile", "desktop") for mode in ("light", "dark")}
     if not all((ROOT / name).is_file() for name in files.values()):
         return f'<figure><img src="assets/shots/{src}" alt="{html.escape(alt)}" loading="lazy"></figure>'
-    desc = html.escape(alt, quote=True)
+    descriptions = {"mobile": mobile_alt or alt, "desktop": desktop_alt or alt}
     def pair(layout):
+        desc = html.escape(descriptions[layout], quote=True)
         return "".join(f'<img class="shot-{mode}" src="{files[f"{layout}-{mode}"]}" alt="{desc}" loading="lazy">'
                        for mode in ("light", "dark"))
     def full(layout):
@@ -560,13 +561,13 @@ PAGES["office-finance.html"] = dict(
 {shot("finance-review.png", "The Staff invoices section showing the pay-period filters and review queue")}
 {tip("Marking an invoice reviewed does not approve or make a payment.")}
 <p>On a phone, choose the <strong>Menu</strong> button (three lines) at the top left to open the Finance drawer. Choose a section to open it, or use <strong>Close</strong> or <kbd>Escape</kbd> to stay where you are. On a computer, choose from the section list on the left.</p>
-{shot("finance-sections.png", "Finance section navigation: a drawer on a phone and a section list on the left on a computer")}
+{shot("finance-sections.png", "Finance section navigation", mobile_alt="Phone: Finance section list in the open Menu drawer", desktop_alt="Desktop: Finance sections listed on the left beside Family balances")}
 <h2 id="payment-exceptions">Filter payment exceptions</h2>
 <p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again. On a phone, open a row to see its bank reference and date.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2 id="family-balances">Check instalments and prepare a reminder</h2>
 <p>Search by family name or invoice reference. Choose a status to narrow the list. On a phone, <strong>Totals</strong> sits beside the status control and opens below it.</p>
-{shot("finance-controls.png", "Family balances showing search, the status control and invoice totals on a phone and computer")}
+{shot("finance-controls.png", "Family balances search and status controls", mobile_alt="Phone: search above the status menu and collapsed Totals button", desktop_alt="Desktop: search and status controls above the totals summary and invoice cards")}
 <p><strong>Due now</strong> is the amount due at the moment. <strong>Outstanding in total</strong> can include later instalments. <strong>Credit balance</strong> is a separate status. On a phone, open <strong>Totals</strong> for the combined amounts for the invoices in the filtered list.</p>
 {steps([
   "Open <strong>Family balances</strong> and find an invoice, such as <strong>EX-104</strong>. On a phone, open the invoice row first. Choose <strong>Open reminder</strong> when it is available.",
