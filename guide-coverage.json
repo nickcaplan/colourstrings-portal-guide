@@ -175,7 +175,7 @@
     },
     "finance-sections": {
       "feature": "finance/balances",
-      "surface": "472d24a6a4dbdf5b773c1f7df3523e4a66ade54f1e0c7ce0f2d7810edf856ab8"
+      "surface": "ca831c8f1d784e2bebab4fe90959d5024320d9e32d94b4809728d147f897fad3"
     },
     "office-people": {
       "feature": "office/people",
@@ -236,7 +236,11 @@
     "teacher-timetable": {
       "feature": "teacher/timetable",
       "surface": "ca01ff24eb22e7034cb81629bbe24bc719013ae633033da34b24b1e8e361dcce"
+    },
+    "finance-controls": {
+      "feature": "finance/balances",
+      "surface": "ca831c8f1d784e2bebab4fe90959d5024320d9e32d94b4809728d147f897fad3"
     }
   },
-  "appSource": "46257a4cf1758ac9661a271d9a07d73edc290e2776b03db9b06bad93f50311f9"
+  "appSource": "56a5e6ec1cf5d7f2f707c8cb3a3cc1874a5a5a33a8167a8f39e91f1900ed676c"
 }

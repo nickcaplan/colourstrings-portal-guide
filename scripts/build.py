@@ -565,6 +565,8 @@ PAGES["office-finance.html"] = dict(
 <p>Open <strong>Payment exceptions</strong> (under the <strong>menu button</strong> on a phone). Choose <strong>Unmatched</strong>, <strong>Possible duplicate</strong> or <strong>Returned</strong> to narrow the list. Choose <strong>All exceptions</strong> to see it all again. On a phone, open a row to see its bank reference and date.</p>
 {shot("finance-exceptions.png", "Payment exceptions with the Returned filter selected and one matching result")}
 <h2 id="family-balances">Check instalments and prepare a reminder</h2>
+<p>Search by family name or invoice reference. Choose a status to narrow the list. On a phone, <strong>Totals</strong> sits beside the status control and opens below it.</p>
+{shot("finance-controls.png", "Family balances showing search, the status control and invoice totals on a phone and computer")}
 <p><strong>Due now</strong> is the amount due at the moment. <strong>Outstanding in total</strong> can include later instalments. <strong>Credit balance</strong> is a separate status. On a phone, open <strong>Totals</strong> for the combined amounts for the invoices in the filtered list.</p>
 {steps([
   "Open <strong>Family balances</strong> and find an invoice, such as <strong>EX-104</strong>. On a phone, open the invoice row first. Choose <strong>Open reminder</strong> when it is available.",
